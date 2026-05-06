@@ -241,6 +241,28 @@ function initProductDetail() {
   document.title = `${product.name} — RunGear France`;
   let selectedVariant = product.variants.options[0];
 
+  // Inject JSON-LD structured data for SEO (Google rich results)
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org/',
+    '@type': 'Product',
+    name: product.name,
+    image: [product.image],
+    description: product.description,
+    brand: { '@type': 'Brand', name: 'RunGear France' },
+    category: product.categoryLabel,
+    offers: {
+      '@type': 'Offer',
+      url: location.href,
+      priceCurrency: 'EUR',
+      price: product.price,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition'
+    }
+  });
+  document.head.appendChild(ld);
+
   root.innerHTML = `
     <nav class="breadcrumb">
       <a href="index.html">Accueil</a>
@@ -458,6 +480,79 @@ function handleCheckout() {
 }
 
 // ============================================================
+// Scroll runner (running shoe that follows scroll progress)
+// ============================================================
+function initScrollRunner() {
+  const runner = document.getElementById('scroll-runner');
+  if (!runner) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lastY = window.scrollY;
+  let stopTimer = null;
+  let ticking = false;
+
+  function update() {
+    const currentY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
+
+    const runnerWidth = runner.offsetWidth;
+    const maxX = Math.max(0, window.innerWidth - runnerWidth - 16);
+    runner.style.transform = `translate3d(${progress * maxX}px, 0, 0)`;
+
+    if (currentY > 60) runner.classList.add('visible');
+    else runner.classList.remove('visible');
+
+    if (!reduceMotion) {
+      if (currentY > lastY) {
+        runner.classList.add('running');
+        clearTimeout(stopTimer);
+        stopTimer = setTimeout(() => runner.classList.remove('running'), 180);
+      } else if (currentY < lastY) {
+        runner.classList.remove('running');
+        clearTimeout(stopTimer);
+      }
+    }
+    lastY = currentY;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', update);
+  update();
+}
+
+// ============================================================
+// Reveal on scroll (sections fade in as they enter viewport)
+// ============================================================
+function initRevealOnScroll() {
+  const elements = document.querySelectorAll('.reveal');
+  if (!elements.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    elements.forEach(el => el.classList.add('in-view'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  elements.forEach(el => observer.observe(el));
+}
+
+// ============================================================
 // Init on DOM ready
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -467,4 +562,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalog();
   initProductDetail();
   initCart();
+  initScrollRunner();
+  initRevealOnScroll();
 });
