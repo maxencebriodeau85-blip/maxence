@@ -1,237 +1,470 @@
 // ============================================================
-// Enable JS-dependent animations
+// RunGear France — Application logic
 // ============================================================
-document.documentElement.classList.add('js-loaded');
+
+// ⚠️ STRIPE CONFIG — À configurer
+// 1. Crée un compte Stripe : https://dashboard.stripe.com/register
+// 2. Crée chaque produit + prix dans Stripe Dashboard
+// 3. Crée un Payment Link par produit (Dashboard → Payment Links)
+// 4. Remplace les URLs ci-dessous par tes vrais Payment Links Stripe
+const STRIPE_PAYMENT_LINKS = {
+  'short-2en1': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SHORT',
+  'chaussettes-compression': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CHAUSSETTES'
+};
 
 // ============================================================
-// Countdown to 2026 reform (September 1, 2026)
+// Products catalog
 // ============================================================
-const countdownEl = document.getElementById('countdown-days');
-if (countdownEl) {
-  const reformDate = new Date('2026-09-01T00:00:00');
-  const now = new Date();
-  const diffMs = reformDate - now;
-  const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-  countdownEl.textContent = diffDays;
-}
+const PRODUCTS = [
+  {
+    id: 'short-2en1',
+    name: 'Short 2-en-1 running',
+    category: 'shorts',
+    categoryLabel: 'Shorts',
+    price: 55,
+    image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=800&q=80&auto=format&fit=crop',
+    badge: null,
+    short: 'Liner intégré, poche zippée, tissu respirant.',
+    description: 'Short 2-en-1 conçu pour les sorties longues : sous-short compressif intégré, ceinture élastique anti-glissement, deux poches latérales et une poche zippée à l\'arrière pour clé ou gel.',
+    details: [
+      'Tissu polyester recyclé respirant et séchage rapide',
+      'Sous-short liner compressif anti-frottement',
+      'Ceinture large avec passage cordon de serrage',
+      'Poche zippée à l\'arrière + 2 poches latérales',
+      'Bandes réfléchissantes pour visibilité nocturne'
+    ],
+    advice: 'Idéal pour les sorties de 10 km à semi-marathon. Lavage à 30°C, pas de sèche-linge. Conservez la performance du tissu en évitant les adoucissants.',
+    variants: { type: 'Taille', options: ['M', 'L'] },
+    featured: true
+  },
+  {
+    id: 'chaussettes-compression',
+    name: 'Chaussettes compression x6',
+    category: 'chaussettes',
+    categoryLabel: 'Chaussettes',
+    price: 18,
+    image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=800&q=80&auto=format&fit=crop',
+    badge: 'Lot de 6',
+    short: 'Compression graduelle. Maintien de la voûte plantaire.',
+    description: 'Lot de 6 paires de chaussettes de compression spécifiquement conçues pour le running. Compression graduelle (15-20 mmHg) pour favoriser le retour veineux et réduire la fatigue musculaire.',
+    details: [
+      'Compression graduelle 15-20 mmHg',
+      'Renfort sur le talon et l\'avant-pied',
+      'Maintien de la voûte plantaire',
+      'Tissu anti-bactérien, respirant',
+      'Sans coutures pour éviter les ampoules',
+      'Lot de 6 paires assorties'
+    ],
+    advice: 'Recommandées pour les sorties longues, les courses et la récupération. Convient aux pointures 39 à 47. Lavage en machine à 30°C.',
+    variants: { type: 'Taille', options: ['39-47'] },
+    featured: true
+  }
+];
 
 // ============================================================
-// Urgency banner close
+// Cart utilities (localStorage)
 // ============================================================
-const urgencyBanner = document.getElementById('urgency-banner');
-const urgencyClose = document.getElementById('urgency-close');
-
-if (urgencyBanner && urgencyClose) {
-  urgencyClose.addEventListener('click', () => {
-    urgencyBanner.classList.add('hidden');
-  });
-}
-
-// ============================================================
-// Smooth scroll navigation
-// ============================================================
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    const href = link.getAttribute('href');
-    if (href === '#') return;
-    const target = document.querySelector(href);
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth' });
-      // Close mobile nav if open
-      closeMobileNav();
+const cart = {
+  key: 'rungear_cart',
+  get() {
+    try { return JSON.parse(localStorage.getItem(this.key) || '[]'); }
+    catch (e) { return []; }
+  },
+  set(items) {
+    localStorage.setItem(this.key, JSON.stringify(items));
+    this.updateBadge();
+  },
+  add(productId, variant, quantity = 1) {
+    const items = this.get();
+    const existing = items.find(i => i.id === productId && i.variant === variant);
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      items.push({ id: productId, variant, quantity });
     }
-  });
-});
+    this.set(items);
+  },
+  remove(productId, variant) {
+    this.set(this.get().filter(i => !(i.id === productId && i.variant === variant)));
+  },
+  updateQuantity(productId, variant, quantity) {
+    const items = this.get();
+    const item = items.find(i => i.id === productId && i.variant === variant);
+    if (!item) return;
+    if (quantity <= 0) this.remove(productId, variant);
+    else { item.quantity = quantity; this.set(items); }
+  },
+  total() {
+    return this.get().reduce((sum, item) => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      return sum + (product ? product.price * item.quantity : 0);
+    }, 0);
+  },
+  count() {
+    return this.get().reduce((sum, i) => sum + i.quantity, 0);
+  },
+  clear() {
+    this.set([]);
+  },
+  updateBadge() {
+    const badge = document.getElementById('cart-badge');
+    if (!badge) return;
+    const count = this.count();
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'inline-flex' : 'none';
+  }
+};
 
 // ============================================================
-// Sticky navbar shadow on scroll
+// Toast notifications
 // ============================================================
-const navbar = document.getElementById('navbar');
-
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 10);
-}, { passive: true });
-
-// ============================================================
-// Mobile hamburger menu
-// ============================================================
-const hamburger = document.getElementById('hamburger');
-const mobileOverlay = document.getElementById('mobile-nav-overlay');
-
-hamburger.addEventListener('click', () => {
-  const isActive = hamburger.classList.toggle('active');
-  mobileOverlay.classList.toggle('active', isActive);
-  document.body.style.overflow = isActive ? 'hidden' : '';
-});
-
-function closeMobileNav() {
-  hamburger.classList.remove('active');
-  mobileOverlay.classList.remove('active');
-  document.body.style.overflow = '';
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const msg = document.getElementById('toast-message');
+  if (!toast || !msg) return;
+  msg.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
-// Close mobile nav when clicking a link
-document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta').forEach(link => {
-  link.addEventListener('click', closeMobileNav);
-});
-
 // ============================================================
-// Scroll fade-in animations (Intersection Observer)
+// Mobile menu
 // ============================================================
-const fadeElements = document.querySelectorAll('.fade-in');
-
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      fadeObserver.unobserve(entry.target);
-    }
+function initMobileMenu() {
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (!hamburger || !mobileNav) return;
+  hamburger.addEventListener('click', () => {
+    const active = hamburger.classList.toggle('active');
+    mobileNav.classList.toggle('active', active);
+    document.body.style.overflow = active ? 'hidden' : '';
   });
-}, {
-  threshold: 0.1,
-  rootMargin: '0px 0px -40px 0px'
-});
-
-fadeElements.forEach(el => fadeObserver.observe(el));
-
-// ============================================================
-// FAQ Accordion
-// ============================================================
-document.querySelectorAll('.faq-question').forEach(button => {
-  button.addEventListener('click', () => {
-    const item = button.parentElement;
-    const isActive = item.classList.contains('active');
-
-    // Close all other items
-    document.querySelectorAll('.faq-item.active').forEach(activeItem => {
-      activeItem.classList.remove('active');
-      activeItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('active');
+      document.body.style.overflow = '';
     });
-
-    // Toggle current
-    if (!isActive) {
-      item.classList.add('active');
-      button.setAttribute('aria-expanded', 'true');
-    }
   });
-});
+}
 
 // ============================================================
-// Contact form validation & submission
+// Render product card
 // ============================================================
-const contactForm = document.getElementById('contact-form');
-const formSuccess = document.getElementById('form-success');
-const btnSubmit = document.getElementById('btn-submit');
-let lastSubmitTime = 0;
-
-function validateEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+function renderProductCard(product) {
+  const badge = product.badge ? `<div class="product-badge">${product.badge}</div>` : '';
+  return `
+    <a href="produit.html?id=${product.id}" class="product-card">
+      <div class="product-image">
+        ${badge}
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+      </div>
+      <div class="product-body">
+        <span class="product-category">${product.categoryLabel}</span>
+        <h3 class="product-name">${product.name}</h3>
+        <p class="product-meta">${product.short}</p>
+        <div class="product-footer">
+          <span class="product-price">${product.price}€</span>
+          <span class="btn btn-ghost" style="padding:8px 16px;font-size:0.8125rem;">Voir
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </div>
+    </a>
+  `;
 }
 
-function showFieldError(fieldId, message) {
-  const field = document.getElementById(fieldId);
-  const errorEl = document.getElementById('error-' + fieldId);
-  field.classList.add('error');
-  if (errorEl) errorEl.textContent = message;
+// ============================================================
+// Home: featured products
+// ============================================================
+function initHome() {
+  const root = document.getElementById('featured-products');
+  if (!root) return;
+  const featured = PRODUCTS.filter(p => p.featured);
+  root.innerHTML = featured.map(renderProductCard).join('');
 }
 
-function clearFieldError(fieldId) {
-  const field = document.getElementById(fieldId);
-  const errorEl = document.getElementById('error-' + fieldId);
-  field.classList.remove('error');
-  if (errorEl) errorEl.textContent = '';
+// ============================================================
+// Catalog page
+// ============================================================
+function initCatalog() {
+  const root = document.getElementById('catalog-products');
+  const filterButtons = document.querySelectorAll('#catalog-filters .filter-btn');
+  if (!root) return;
+
+  function render(category) {
+    const list = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+    if (list.length === 0) {
+      root.innerHTML = '<p style="color:var(--gray-500);grid-column:1/-1;">Aucun produit dans cette catégorie pour le moment.</p>';
+    } else {
+      root.innerHTML = list.map(renderProductCard).join('');
+    }
+  }
+
+  // Initial filter from URL
+  const params = new URLSearchParams(location.search);
+  const initialCat = params.get('cat') || 'all';
+  filterButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === initialCat));
+  render(initialCat);
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.cat);
+    });
+  });
 }
 
-function clearAllErrors() {
-  ['firstname', 'lastname', 'email', 'company-type', 'message'].forEach(clearFieldError);
-}
+// ============================================================
+// Product detail page
+// ============================================================
+function initProductDetail() {
+  const root = document.getElementById('product-detail-root');
+  if (!root) return;
 
-contactForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  clearAllErrors();
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const product = PRODUCTS.find(p => p.id === id);
 
-  // Security: honeypot check
-  const honeypot = document.getElementById('website');
-  if (honeypot && honeypot.value) return;
-
-  // Security: rate limiting (30s between submissions)
-  const now = Date.now();
-  if (now - lastSubmitTime < 30000) {
-    const formSubmitError = document.getElementById('form-submit-error');
-    formSubmitError.textContent = 'Veuillez patienter avant de renvoyer le formulaire.';
-    formSubmitError.style.display = 'block';
+  if (!product) {
+    root.innerHTML = `
+      <div style="text-align:center;padding:80px 0;">
+        <h1 style="font-size:2rem;margin-bottom:16px;">Produit introuvable</h1>
+        <p style="color:var(--gray-500);margin-bottom:32px;">Le produit que vous cherchez n'existe pas ou n'est plus disponible.</p>
+        <a href="produits.html" class="btn btn-black">Voir tous les produits</a>
+      </div>`;
     return;
   }
 
-  const firstname = document.getElementById('firstname').value.trim();
-  const lastname = document.getElementById('lastname').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const companyType = document.getElementById('company-type').value;
-  const message = document.getElementById('message').value.trim();
+  document.title = `${product.name} — RunGear France`;
+  let selectedVariant = product.variants.options[0];
 
-  let hasError = false;
+  root.innerHTML = `
+    <nav class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>/</span>
+      <a href="produits.html">Produits</a>
+      <span>/</span>
+      <span style="color:var(--black);">${product.name}</span>
+    </nav>
+    <div class="product-detail-grid">
+      <div class="product-detail-image">
+        <img src="${product.image}" alt="${product.name}">
+      </div>
+      <div class="product-detail-body">
+        <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
+        <h1 class="product-detail-title">${product.name}</h1>
+        <div class="product-detail-price">${product.price}€</div>
+        <p class="product-detail-desc">${product.description}</p>
+        <div class="variant-group">
+          <label class="variant-label">${product.variants.type}</label>
+          <div class="variant-options" id="variant-options">
+            ${product.variants.options.map((opt, i) => `
+              <button class="variant-option ${i === 0 ? 'selected' : ''}" data-variant="${opt}">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="product-detail-actions">
+          <button class="btn btn-black btn-lg" id="add-to-cart" style="flex:1;min-width:200px;">Ajouter au panier</button>
+          <button class="btn btn-green btn-lg" id="buy-now" style="flex:1;min-width:200px;">Acheter maintenant</button>
+        </div>
+        <div class="product-detail-info">
+          <div class="info-line">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Livraison sous 48h en France</span>
+          </div>
+          <div class="info-line">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Paiement sécurisé via Stripe</span>
+          </div>
+          <div class="info-line">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Retour gratuit sous 14 jours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="product-detail-tabs">
+      <div class="tab-content">
+        <h3>Caractéristiques</h3>
+        <ul>${product.details.map(d => `<li>${d}</li>`).join('')}</ul>
+        <h3 style="margin-top:32px;">Conseils d'utilisation</h3>
+        <p>${product.advice}</p>
+      </div>
+    </div>
+  `;
 
-  if (!firstname) {
-    showFieldError('firstname', 'Le prénom est requis.');
-    hasError = true;
-  }
-  if (!lastname) {
-    showFieldError('lastname', 'Le nom est requis.');
-    hasError = true;
-  }
-  if (!email) {
-    showFieldError('email', "L'email est requis.");
-    hasError = true;
-  } else if (!validateEmail(email)) {
-    showFieldError('email', 'Veuillez entrer un email valide.');
-    hasError = true;
-  }
-  if (!companyType) {
-    showFieldError('company-type', 'Veuillez sélectionner votre profil.');
-    hasError = true;
-  }
-  if (!message) {
-    showFieldError('message', 'Veuillez décrire votre besoin.');
-    hasError = true;
-  }
+  // Variant selection
+  root.querySelectorAll('.variant-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.variant-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedVariant = btn.dataset.variant;
+    });
+  });
 
-  if (hasError) return;
+  // Add to cart
+  document.getElementById('add-to-cart').addEventListener('click', () => {
+    cart.add(product.id, selectedVariant, 1);
+    showToast(`${product.name} ajouté au panier`);
+  });
 
-  // Disable button
-  btnSubmit.disabled = true;
-  btnSubmit.textContent = 'Envoi en cours...';
-  lastSubmitTime = now;
+  // Buy now → Stripe Payment Link
+  document.getElementById('buy-now').addEventListener('click', () => {
+    const link = STRIPE_PAYMENT_LINKS[product.id];
+    if (!link || link.includes('REMPLACE')) {
+      showToast('Paiement à configurer (Stripe).');
+      return;
+    }
+    window.location.href = link;
+  });
+}
 
-  const formSubmitError = document.getElementById('form-submit-error');
-  formSubmitError.style.display = 'none';
+// ============================================================
+// Cart page
+// ============================================================
+function initCart() {
+  const root = document.getElementById('cart-root');
+  if (!root) return;
 
-  try {
-    const formData = new FormData(contactForm);
-    // Remove honeypot from submitted data
-    formData.delete('website');
+  function render() {
+    const items = cart.get();
+    if (items.length === 0) {
+      root.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-empty-icon">&#128722;</div>
+          <h2>Votre panier est vide</h2>
+          <p>Ajoutez des produits pour passer commande.</p>
+          <a href="produits.html" class="btn btn-black btn-lg">Voir les produits</a>
+        </div>`;
+      return;
+    }
 
-    const response = await fetch(contactForm.action, {
-      method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
+    const itemsHtml = items.map(item => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      if (!product) return '';
+      const lineTotal = product.price * item.quantity;
+      return `
+        <div class="cart-item" data-id="${item.id}" data-variant="${item.variant}">
+          <div class="cart-item-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+          </div>
+          <div class="cart-item-info">
+            <span class="cart-item-name">${product.name}</span>
+            <span class="cart-item-variant">${product.variants.type} : ${item.variant}</span>
+            <span class="cart-item-price">${lineTotal}€</span>
+          </div>
+          <div class="cart-item-controls">
+            <div class="qty-control">
+              <button class="qty-btn" data-action="decrease">&minus;</button>
+              <span class="qty-value">${item.quantity}</span>
+              <button class="qty-btn" data-action="increase">+</button>
+            </div>
+            <button class="cart-remove" data-action="remove" aria-label="Supprimer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const total = cart.total();
+    const shipping = total >= 50 ? 0 : 4.90;
+    const finalTotal = total + shipping;
+
+    root.innerHTML = `
+      <h1>Votre panier</h1>
+      <div class="cart-grid">
+        <div class="cart-items">${itemsHtml}</div>
+        <aside class="cart-summary">
+          <h2 class="summary-title">Récapitulatif</h2>
+          <div class="summary-line">
+            <span>Sous-total</span>
+            <span>${total.toFixed(2)}€</span>
+          </div>
+          <div class="summary-line">
+            <span>Livraison</span>
+            <span>${shipping === 0 ? 'Offerte' : shipping.toFixed(2) + '€'}</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>${finalTotal.toFixed(2)}€</span>
+          </div>
+          <button class="btn btn-green btn-lg btn-block" id="checkout-btn" style="margin-top:24px;">
+            Passer la commande
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <p class="checkout-note">Paiement sécurisé via Stripe.<br>Visa, Mastercard, Apple Pay, Google Pay acceptés.</p>
+        </aside>
+      </div>
+    `;
+
+    // Wire up controls
+    root.querySelectorAll('.cart-item').forEach(el => {
+      const id = el.dataset.id;
+      const variant = el.dataset.variant;
+      const item = cart.get().find(i => i.id === id && i.variant === variant);
+      if (!item) return;
+
+      el.querySelector('[data-action="increase"]').addEventListener('click', () => {
+        cart.updateQuantity(id, variant, item.quantity + 1);
+        render();
+      });
+      el.querySelector('[data-action="decrease"]').addEventListener('click', () => {
+        cart.updateQuantity(id, variant, item.quantity - 1);
+        render();
+      });
+      el.querySelector('[data-action="remove"]').addEventListener('click', () => {
+        cart.remove(id, variant);
+        render();
+        showToast('Article retiré du panier');
+      });
     });
 
-    if (!response.ok) throw new Error('Formspree error');
-
-    // Show success
-    contactForm.style.display = 'none';
-    formSuccess.style.display = 'block';
-  } catch (err) {
-    console.error('Form submission error:', err);
-    btnSubmit.disabled = false;
-    btnSubmit.innerHTML = 'Envoyer ma demande <span class="arrow">&rarr;</span>';
-    formSubmitError.style.display = 'block';
+    document.getElementById('checkout-btn').addEventListener('click', handleCheckout);
   }
-});
 
-// Clear individual field errors on input
-['firstname', 'lastname', 'email', 'message'].forEach(id => {
-  document.getElementById(id).addEventListener('input', () => clearFieldError(id));
+  render();
+}
+
+// ============================================================
+// Checkout (Stripe Payment Links)
+// ============================================================
+function handleCheckout() {
+  const items = cart.get();
+  if (items.length === 0) return;
+
+  // Cas 1 : un seul type d'article → redirection vers Stripe Payment Link
+  if (items.length === 1) {
+    const item = items[0];
+    const link = STRIPE_PAYMENT_LINKS[item.id];
+    if (link && !link.includes('REMPLACE')) {
+      // Stripe Payment Links supportent ?prefilled_quantity=N (si configuré côté Stripe)
+      const url = item.quantity > 1 ? `${link}?prefilled_quantity=${item.quantity}` : link;
+      window.location.href = url;
+      return;
+    }
+  }
+
+  // Cas 2 : panier multi-articles ou config Stripe absente
+  // Pour gérer un vrai checkout multi-articles, il faut un backend qui crée une Stripe Session.
+  // En attendant la config, on affiche un message et on propose le paiement par lien individuel.
+  const message = items.length === 1
+    ? '⚠️ Stripe non configuré. Remplace les Payment Links dans app.js (STRIPE_PAYMENT_LINKS).'
+    : '⚠️ Pour un checkout multi-articles, configure Stripe Checkout avec un backend (Cloudflare Worker, Vercel Function, etc).';
+  alert(message);
+}
+
+// ============================================================
+// Init on DOM ready
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  cart.updateBadge();
+  initMobileMenu();
+  initHome();
+  initCatalog();
+  initProductDetail();
+  initCart();
 });
-document.getElementById('company-type').addEventListener('change', () => clearFieldError('company-type'));

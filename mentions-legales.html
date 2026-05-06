@@ -3,84 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mentions légales — Proxeo</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%23FF5500'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900' font-size='24'>P</text></svg>">
+  <title>Mentions légales — RunGear France</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%2300E676'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%230A0A0A' font-family='sans-serif' font-weight='900' font-size='18'>RG</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main" class="skip-to-content">Aller au contenu principal</a>
 
   <header class="navbar">
     <div class="navbar-inner">
-      <a href="/" class="logo" aria-label="Proxeo accueil">
-        <div class="logo-icon-block">P</div>
-        <div class="logo-wordmark">
-          <span class="logo-wordmark-text">PRO<span class="text-orange">X</span>EO</span>
-          <span class="logo-underline"></span>
-        </div>
+      <a href="index.html" class="logo" aria-label="RunGear accueil">
+        <div class="logo-mark">RG</div>
+        <span class="logo-text">RUN<span class="logo-text-green">GEAR</span></span>
       </a>
-      <a href="/" class="btn btn-orange" style="font-size:0.875rem;padding:10px 20px;">Retour au site</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="produits.html" class="nav-link">Produits</a>
+        <a href="index.html#about" class="nav-link">À propos</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="panier.html" class="cart-btn" aria-label="Panier">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <section class="legal-page">
-    <div class="container">
-      <h1 class="legal-title">Mentions légales</h1>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Accueil</a>
+    <a href="produits.html">Produits</a>
+    <a href="index.html#about">À propos</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
 
-      <div class="legal-section">
-        <h2>Éditeur du site</h2>
-        <p><strong>Nom :</strong> Maxence Briodeau</p>
-        <p><strong>Statut :</strong> Consultant comptable indépendant</p>
-        <p><strong>Adresse :</strong> Vendée, France</p>
-        <p><strong>Email :</strong> <a href="mailto:contact@proxeo.fr" style="color:#FF5500;">contact@proxeo.fr</a></p>
-      </div>
+  <main id="main">
+    <section class="legal-page">
+      <div class="container">
+        <h1 class="legal-title">Mentions légales</h1>
 
-      <div class="legal-section">
-        <h2>Hébergement</h2>
-        <p>Le site est hébergé par GitHub Pages — GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
-      </div>
+        <div class="legal-section">
+          <h2>Éditeur du site</h2>
+          <p><strong>Raison sociale :</strong> RunGear France</p>
+          <p><strong>Responsable :</strong> Maxence Briodeau</p>
+          <p><strong>Statut :</strong> Entrepreneur individuel</p>
+          <p><strong>Adresse :</strong> Vendée, France</p>
+          <p><strong>Email :</strong> <a href="mailto:contact@rungear.fr">contact@rungear.fr</a></p>
+        </div>
 
-      <div class="legal-section">
-        <h2>Propriété intellectuelle</h2>
-        <p>L'ensemble du contenu de ce site (textes, visuels, logo) est la propriété exclusive de Proxeo. Toute reproduction sans autorisation écrite est interdite.</p>
-      </div>
+        <div class="legal-section">
+          <h2>Hébergement</h2>
+          <p>Le site est hébergé par GitHub Pages — GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+        </div>
 
-      <div class="legal-section" id="rgpd">
-        <h2>Données personnelles (RGPD)</h2>
-        <p>Les données collectées via le formulaire de contact (nom, email, message) sont utilisées uniquement pour répondre à vos demandes. Elles ne sont jamais transmises à des tiers.</p>
-        <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression en écrivant à <a href="mailto:contact@proxeo.fr" style="color:#FF5500;">contact@proxeo.fr</a>.</p>
-      </div>
+        <div class="legal-section">
+          <h2>Propriété intellectuelle</h2>
+          <p>L'ensemble du contenu de ce site (textes, visuels, logo, charte graphique) est la propriété exclusive de RunGear France. Toute reproduction, représentation ou diffusion, même partielle, sans autorisation écrite préalable est interdite.</p>
+        </div>
 
-      <div class="legal-section">
-        <h2>Cookies</h2>
-        <p>Ce site n'utilise aucun cookie de traçage ou publicitaire.</p>
-      </div>
-    </div>
-  </section>
+        <div class="legal-section" id="rgpd">
+          <h2>Données personnelles (RGPD)</h2>
+          <p>RunGear France collecte des données personnelles uniquement dans le cadre du traitement de vos commandes (nom, adresse, email, téléphone) et du service client.</p>
+          <p>Ces données sont nécessaires à l'exécution du contrat de vente et ne sont jamais transmises à des tiers, à l'exception du prestataire de paiement (Stripe) et du transporteur (Colissimo/La Poste) pour la livraison de vos commandes.</p>
+          <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données. Pour exercer ces droits, écrivez à <a href="mailto:contact@rungear.fr">contact@rungear.fr</a>.</p>
+          <p>Durée de conservation : vos données sont conservées pendant la durée nécessaire au traitement de votre commande et aux obligations légales (5 ans pour les factures).</p>
+        </div>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-logo">
-        <div class="logo" style="gap:10px;">
-          <div class="logo-icon-block logo-icon-block-sm">P</div>
-          <div class="logo-wordmark">
-            <span class="logo-wordmark-text logo-text-white">PRO<span class="text-orange">X</span>EO</span>
-            <span class="logo-underline"></span>
-          </div>
+        <div class="legal-section">
+          <h2>Cookies</h2>
+          <p>Ce site utilise le stockage local (localStorage) de votre navigateur uniquement pour conserver le contenu de votre panier. Aucun cookie de traçage, publicitaire ou analytique n'est utilisé.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Médiation</h2>
+          <p>Conformément à l'article L612-1 du Code de la consommation, en cas de litige non résolu, vous pouvez recourir gratuitement au service de médiation de la consommation. Médiateur : Centre de médiation de la consommation de conciliateurs de justice (CM2C).</p>
         </div>
       </div>
-      <div class="footer-center">
-        <div class="footer-center-row">&copy; 2026 Proxeo &middot; Tous droits réservés</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="RunGear accueil">
+            <div class="logo-mark">RG</div>
+            <span class="logo-text">RUN<span class="logo-text-green">GEAR</span></span>
+          </a>
+          <p>L'équipement running pour coureurs exigeants. Sélection française, livraison rapide, conseils d'experts.</p>
+        </div>
+        <div>
+          <h4>Boutique</h4>
+          <ul>
+            <li><a href="produits.html">Tous les produits</a></li>
+            <li><a href="produits.html?cat=shorts">Shorts</a></li>
+            <li><a href="produits.html?cat=chaussettes">Chaussettes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="index.html#contact">Nous contacter</a></li>
+            <li><a href="cgv.html">Livraison &amp; retours</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="cgv.html">CGV</a></li>
+            <li><a href="mentions-legales.html#rgpd">Données personnelles</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-right">
-        <span class="footer-location">Vendée, France</span>
-        <a href="mentions-legales.html" class="footer-link">Mentions légales</a>
-        <a href="cgv.html" class="footer-link">CGV</a>
+      <div class="footer-bottom">
+        <span>&copy; 2026 RunGear France &middot; Tous droits réservés</span>
+        <span>Made with care in France</span>
       </div>
     </div>
   </footer>
 
+  <script src="app.js"></script>
 </body>
 </html>
