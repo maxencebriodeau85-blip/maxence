@@ -158,6 +158,7 @@ function renderProductCard(product) {
     <a href="produit.html?id=${product.id}" class="product-card">
       <div class="product-image">
         ${badge}
+        <div class="stock-tag"><span class="stock-dot"></span>En stock</div>
         <img src="${product.image}" alt="${product.name}" loading="lazy">
       </div>
       <div class="product-body">
@@ -239,6 +240,27 @@ function initProductDetail() {
   }
 
   document.title = `${product.name} — RunGear France`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', product.short);
+
+  // Set canonical + OG URL/title for this product
+  const canonicalUrl = `https://rungear.fr/produit.html?id=${product.id}`;
+  const setMeta = (selector, attr, value) => {
+    let tag = document.head.querySelector(selector);
+    if (!tag) {
+      tag = document.createElement(selector.startsWith('link') ? 'link' : 'meta');
+      const [, key, val] = selector.match(/\[(.*?)="(.*?)"\]/) || [];
+      if (key && val) tag.setAttribute(key, val);
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute(attr, value);
+  };
+  setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+  setMeta('meta[property="og:title"]', 'content', `${product.name} — RunGear France`);
+  setMeta('meta[property="og:description"]', 'content', product.short);
+  setMeta('meta[name="twitter:title"]', 'content', `${product.name} — RunGear France`);
+  setMeta('meta[name="twitter:description"]', 'content', product.short);
+
   let selectedVariant = product.variants.options[0];
 
   // Inject JSON-LD structured data for SEO (Google rich results)
@@ -279,6 +301,7 @@ function initProductDetail() {
         <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
         <h1 class="product-detail-title">${product.name}</h1>
         <div class="product-detail-price">${product.price}€</div>
+        <div class="stock-indicator"><span class="stock-dot"></span>En stock — Expédié sous 24h</div>
         <p class="product-detail-desc">${product.description}</p>
         <div class="variant-group">
           <label class="variant-label">${product.variants.type}</label>
@@ -316,7 +339,27 @@ function initProductDetail() {
         <p>${product.advice}</p>
       </div>
     </div>
+    ${(() => {
+      const related = PRODUCTS.filter(p => p.id !== product.id);
+      if (!related.length) return '';
+      return `
+        <section class="related-products">
+          <div class="section-header" style="margin-bottom:24px;">
+            <div>
+              <div class="section-label">Aussi disponible</div>
+              <h2 class="section-title" style="font-size:1.75rem;">Vous pourriez aimer</h2>
+            </div>
+          </div>
+          <div class="product-grid">${related.map(renderProductCard).join('')}</div>
+        </section>
+      `;
+    })()}
+    <div class="mobile-sticky-cta" id="mobile-sticky-cta">
+      <div class="mobile-sticky-price">${product.price}€</div>
+      <button class="btn btn-green" id="mobile-add-to-cart">Ajouter au panier</button>
+    </div>
   `;
+  document.body.classList.add('has-sticky-cta');
 
   // Variant selection
   root.querySelectorAll('.variant-option').forEach(btn => {
@@ -327,11 +370,13 @@ function initProductDetail() {
     });
   });
 
-  // Add to cart
-  document.getElementById('add-to-cart').addEventListener('click', () => {
+  // Add to cart (desktop + mobile sticky)
+  const addToCart = () => {
     cart.add(product.id, selectedVariant, 1);
     showToast(`${product.name} ajouté au panier`);
-  });
+  };
+  document.getElementById('add-to-cart').addEventListener('click', addToCart);
+  document.getElementById('mobile-add-to-cart')?.addEventListener('click', addToCart);
 
   // Buy now → Stripe Payment Link
   document.getElementById('buy-now').addEventListener('click', () => {
