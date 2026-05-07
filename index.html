@@ -39,7 +39,7 @@
     </div>
   </div>
 
-  <header class="navbar">
+  <header class="navbar navbar-transparent" id="navbar">
     <div class="navbar-inner">
       <a href="index.html" class="logo" aria-label="RunGear accueil">
         <div class="logo-mark">RG</div>
@@ -75,17 +75,51 @@
   </div>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero-pinned" id="hero-pinned">
+      <div class="hero-parallax-text" aria-hidden="true">RUN</div>
+      <div class="hero-shoe" id="hero-shoe">
+        <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M12 120 L12 104 Q12 88 28 84 L48 76 Q80 52 128 44 L208 36 Q264 36 296 56 L312 88 Q312 120 292 120 Z" fill="#0A0A0A"/>
+          <path d="M12 120 L312 120 L312 128 Q312 132 304 132 L20 132 Q12 132 12 128 Z" fill="#00E676"/>
+          <path d="M80 88 Q144 68 240 72" stroke="#00E676" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="144" cy="64" r="3" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="168" cy="56" r="3" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="192" cy="52" r="3" fill="#FFFFFF" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="hero-panels" id="hero-panels">
+        <div class="hero-panel active" data-panel="0">
+          <span class="hero-panel-label">Testé sur route.</span>
+        </div>
+        <div class="hero-panel" data-panel="1">
+          <span class="hero-panel-label">Pas de bullshit.</span>
+        </div>
+        <div class="hero-panel" data-panel="2">
+          <span class="hero-panel-label">Juste ce qui performe.</span>
+        </div>
+      </div>
+      <div class="hero-cta-row" id="hero-cta-row">
+        <a href="produits.html" class="btn btn-green btn-lg">Voir les produits
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#about" class="btn btn-outline btn-lg">Notre approche</a>
+      </div>
+    </section>
+
+    <section class="section" id="stats-section">
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">Livraison sous 48h en France</div>
-          <h1 class="hero-title">L'équipement running qui <span class="text-green">performe.</span></h1>
-          <p class="hero-subtitle">Shorts, chaussettes de compression, accessoires testés sur route. Pas de gadgets, juste ce qui fonctionne pour aller plus loin.</p>
-          <div class="hero-ctas">
-            <a href="produits.html" class="btn btn-green btn-lg">Voir les produits
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="#about" class="btn btn-outline btn-lg">Notre approche</a>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" data-target="48" data-suffix="H">0H</span>
+            <span class="stat-label">Livraison express</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" data-target="100" data-suffix="%">0%</span>
+            <span class="stat-label">Testés sur route</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" data-target="14" data-suffix="J">0J</span>
+            <span class="stat-label">Retour gratuit</span>
           </div>
         </div>
       </div>
@@ -256,6 +290,8 @@
     </svg>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
