@@ -75,52 +75,60 @@
   </div>
 
   <main id="main">
-    <section class="hero-pinned" id="hero-pinned">
-      <div class="hero-parallax-text" aria-hidden="true">RUN</div>
-      <div class="hero-shoe" id="hero-shoe">
-        <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" fill="none">
-          <path d="M12 120 L12 104 Q12 88 28 84 L48 76 Q80 52 128 44 L208 36 Q264 36 296 56 L312 88 Q312 120 292 120 Z" fill="#0A0A0A"/>
-          <path d="M12 120 L312 120 L312 128 Q312 132 304 132 L20 132 Q12 132 12 128 Z" fill="#00E676"/>
-          <path d="M80 88 Q144 68 240 72" stroke="#00E676" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="144" cy="64" r="3" fill="#FFFFFF" opacity="0.6"/>
-          <circle cx="168" cy="56" r="3" fill="#FFFFFF" opacity="0.6"/>
-          <circle cx="192" cy="52" r="3" fill="#FFFFFF" opacity="0.6"/>
-        </svg>
-      </div>
-      <div class="hero-panels" id="hero-panels">
-        <div class="hero-panel active" data-panel="0">
-          <span class="hero-panel-label">Testé sur route.</span>
-        </div>
-        <div class="hero-panel" data-panel="1">
-          <span class="hero-panel-label">Pas de bullshit.</span>
-        </div>
-        <div class="hero-panel" data-panel="2">
-          <span class="hero-panel-label">Juste ce qui performe.</span>
-        </div>
-      </div>
-      <div class="hero-cta-row" id="hero-cta-row">
-        <a href="produits.html" class="btn btn-green btn-lg">Voir les produits
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-        <a href="#about" class="btn btn-outline btn-lg">Notre approche</a>
-      </div>
-    </section>
-
-    <section class="section" id="stats-section">
+    <section class="hero" id="hero">
+      <div class="hero-bg-text" aria-hidden="true">RUN</div>
       <div class="container">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-number" data-target="48" data-suffix="H">0H</span>
-            <span class="stat-label">Livraison express</span>
+        <div class="hero-grid">
+          <div class="hero-content" id="hero-content">
+            <div class="hero-badge">Livraison sous 48h en France</div>
+            <h1 class="hero-title">L'équipement running qui <span class="text-green">performe.</span></h1>
+            <p class="hero-subtitle">Shorts, chaussettes de compression, accessoires testés sur route. Pas de gadgets, juste ce qui fonctionne.</p>
+            <div class="hero-ctas">
+              <a href="produits.html" class="btn btn-green btn-lg">Voir les produits
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#about" class="btn btn-outline btn-lg">Notre approche</a>
+            </div>
           </div>
-          <div class="stat-card">
-            <span class="stat-number" data-target="100" data-suffix="%">0%</span>
-            <span class="stat-label">Testés sur route</span>
+          <div class="hero-visual" id="hero-visual">
+            <svg class="hero-shoe-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+              <defs>
+                <linearGradient id="shoeBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2A2A3E"/>
+                  <stop offset="100%" stop-color="#1A1A2E"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path d="M20 140 L20 120 Q20 100 40 96 L60 86 Q100 58 155 48 L240 38 Q300 38 335 62 L352 100 Q352 140 328 140 Z" fill="url(#shoeBody)" stroke="#3A3A5E" stroke-width="1"/>
+              <path d="M20 140 L352 140 L352 152 Q352 158 344 158 L28 158 Q20 158 20 152 Z" fill="#00E676"/>
+              <path d="M90 104 Q170 78 280 84" stroke="#00E676" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+              <path d="M60 115 Q80 108 110 110" stroke="#00E676" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="170" cy="72" r="3" fill="#FFFFFF" opacity="0.4"/>
+              <circle cx="200" cy="64" r="3" fill="#FFFFFF" opacity="0.4"/>
+              <circle cx="230" cy="58" r="3" fill="#FFFFFF" opacity="0.4"/>
+              <circle cx="260" cy="56" r="2" fill="#FFFFFF" opacity="0.3"/>
+              <path d="M300 65 Q320 72 335 90" stroke="#3A3A5E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
-          <div class="stat-card">
-            <span class="stat-number" data-target="14" data-suffix="J">0J</span>
-            <span class="stat-label">Retour gratuit</span>
-          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="48" data-suffix="H">0H</span>
+          <span class="hero-stat-label">Livraison</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="100" data-suffix="%">0%</span>
+          <span class="hero-stat-label">Testés sur route</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-number" data-target="14" data-suffix="J">0J</span>
+          <span class="hero-stat-label">Retour gratuit</span>
         </div>
       </div>
     </section>
@@ -281,7 +289,7 @@
 
   <div class="scroll-runner" id="scroll-runner" aria-hidden="true">
     <svg class="runner-shoe" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" fill="none">
-      <path d="M3 30 L3 26 Q3 22 7 21 L12 19 Q20 13 32 11 L52 9 Q66 9 74 14 L78 22 Q78 30 73 30 Z" fill="#0A0A0A"/>
+      <path d="M3 30 L3 26 Q3 22 7 21 L12 19 Q20 13 32 11 L52 9 Q66 9 74 14 L78 22 Q78 30 73 30 Z" fill="#2A2A3E"/>
       <path d="M3 30 L78 30 L78 32 Q78 33 76 33 L5 33 Q3 33 3 32 Z" fill="#00E676"/>
       <path d="M20 22 Q36 17 60 18" stroke="#00E676" stroke-width="2.5" stroke-linecap="round"/>
       <circle cx="36" cy="16" r="0.9" fill="#FFFFFF"/>

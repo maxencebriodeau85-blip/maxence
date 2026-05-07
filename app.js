@@ -611,7 +611,7 @@ function initStaggeredCards() {
 // Stats counter animation
 // ============================================================
 function initStatsCounter() {
-  const numbers = document.querySelectorAll('.stat-number[data-target]');
+  const numbers = document.querySelectorAll('.hero-stat-number[data-target]');
   if (!numbers.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
@@ -677,104 +677,64 @@ function initStickyNav() {
 }
 
 // ============================================================
-// GSAP Hero pinned shoe sequence
+// GSAP Hero entrance + parallax
 // ============================================================
-function initHeroPinned() {
-  const section = document.getElementById('hero-pinned');
-  const shoe = document.getElementById('hero-shoe');
-  const panels = document.querySelectorAll('.hero-panel');
-  const ctaRow = document.getElementById('hero-cta-row');
-  const parallaxText = document.querySelector('.hero-parallax-text');
+function initHeroAnimations() {
+  const hero = document.getElementById('hero');
+  const visual = document.getElementById('hero-visual');
+  const content = document.getElementById('hero-content');
+  const bgText = document.querySelector('.hero-bg-text');
 
-  if (!section || !shoe || !panels.length || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (!hero || typeof gsap === 'undefined') return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    shoe.style.right = 'auto';
-    shoe.style.left = '50%';
-    shoe.style.transform = 'translate(-50%, -50%) scale(0.6)';
-    panels.forEach(p => p.classList.remove('active'));
-    panels[panels.length - 1].classList.add('active');
-    if (ctaRow) ctaRow.style.opacity = '1';
-    return;
-  }
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: section,
-      start: 'top top',
-      end: '+=300%',
-      pin: true,
-      scrub: 0.8,
-      anticipatePin: 1
-    }
+  gsap.from(content, {
+    opacity: 0,
+    y: 40,
+    duration: 0.9,
+    ease: 'power3.out',
+    delay: 0.1
   });
 
-  // Phase 1: Shoe slides in from right to center (0 → 0.15)
-  tl.fromTo(shoe, {
-    right: '-40%',
-    top: '50%',
-    y: '-50%',
-    scale: 1,
-    opacity: 1
-  }, {
-    right: 'auto',
-    left: '50%',
-    xPercent: -50,
-    duration: 0.15,
-    ease: 'power2.out'
-  }, 0);
-
-  // Phase 2: Text panels cycle (0.15 → 0.75)
-  const panelDuration = 0.6 / panels.length;
-  panels.forEach((panel, i) => {
-    const startTime = 0.15 + i * panelDuration;
-    tl.to(panel, {
-      opacity: 1,
-      y: 0,
-      duration: panelDuration * 0.4,
-      ease: 'power2.out'
-    }, startTime);
-    if (i < panels.length - 1) {
-      tl.to(panel, {
-        opacity: 0,
-        y: -20,
-        duration: panelDuration * 0.3,
-        ease: 'power2.in'
-      }, startTime + panelDuration * 0.6);
-    }
-  });
-
-  // Phase 3: Shoe scales down, CTA appears (0.75 → 1)
-  tl.to(shoe, {
-    scale: 0.35,
-    y: '-120%',
-    opacity: 0.6,
-    duration: 0.25,
-    ease: 'power2.inOut'
-  }, 0.75);
-
-  tl.to(ctaRow, {
-    opacity: 1,
-    duration: 0.15,
-    ease: 'power2.out'
-  }, 0.85);
-
-  // Parallax text scrolls slower
-  if (parallaxText) {
-    tl.to(parallaxText, {
-      y: '-30%',
+  if (visual) {
+    gsap.from(visual, {
+      opacity: 0,
+      x: 80,
+      rotation: 5,
       duration: 1,
-      ease: 'none'
-    }, 0);
+      ease: 'power3.out',
+      delay: 0.3
+    });
   }
 
-  // Remove .active from panels (GSAP controls opacity)
-  panels.forEach(p => {
-    p.classList.remove('active');
-    gsap.set(p, { opacity: 0, y: 30 });
-  });
+  if (bgText) {
+    gsap.to(bgText, {
+      y: '-20%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  }
+
+  if (visual) {
+    gsap.to(visual, {
+      y: 60,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  }
 }
 
 // ============================================================
@@ -791,5 +751,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealOnScroll();
   initStatsCounter();
   initStickyNav();
-  initHeroPinned();
+  initHeroAnimations();
 });
