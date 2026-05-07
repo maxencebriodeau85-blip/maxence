@@ -1,14 +1,34 @@
-# Maxence
+# RunGear France
 
-## Boring Money
+L'équipement running qui performe. Boutique en ligne d'accessoires running pour coureurs exigeants.
 
-An interactive generator of unsexy, unglamorous, deeply profitable businesses you can actually start.
+**Site :** [rungear.fr](https://rungear.fr)
 
-**Live site:** [boring-money.html](boring-money.html)
+## Stack
 
-### Features
-- 30 boring businesses with real margins, startup costs, and step-by-step plans
-- Filtering by industry, budget, team size + shuffle
-- Pro Pack ($19) with cold email templates, ROI calculators, and startup checklists
-- Brutalist newspaper aesthetic
-- Single HTML file, zero dependencies
+- HTML / CSS / JavaScript vanilla
+- Hébergé sur GitHub Pages
+- Paiement via Stripe Payment Links
+- Panier localStorage (pas de backend)
+
+## Produits
+
+- Short 2-en-1 running — 55€
+- Chaussettes compression x6 — 18€
+
+## Structure
+
+```
+index.html          Accueil + produits phares + FAQ
+produits.html       Catalogue avec filtres
+produit.html        Page détail produit (dynamique via ?id=)
+panier.html         Panier (localStorage)
+cgv.html            Conditions Générales de Vente
+mentions-legales.html   Mentions légales + RGPD
+404.html            Page d'erreur
+app.js              Logique panier, catalogue, Stripe
+style.css           Design system (noir #0A0A0A + vert #00E676)
+sitemap.xml         Plan du site
+robots.txt          Directives crawlers
+CNAME               Domaine personnalisé rungear.fr
+```
