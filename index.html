@@ -9,6 +9,16 @@
   <meta property="og:title" content="RunGear France — L'équipement running qui performe">
   <meta property="og:description" content="Boutique d'accessoires running pour coureurs exigeants. Livraison rapide en France.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rungear.fr/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1539185441755-769473a23570?w=1200&h=630&fit=crop&q=80">
+  <meta property="og:site_name" content="RunGear France">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RunGear France — L'équipement running qui performe">
+  <meta name="twitter:description" content="Boutique d'accessoires running pour coureurs exigeants. Livraison rapide en France.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1539185441755-769473a23570?w=1200&h=630&fit=crop&q=80">
+  <link rel="canonical" href="https://rungear.fr/">
+  <meta name="theme-color" content="#0A0A0A">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%2300E676'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%230A0A0A' font-family='sans-serif' font-weight='900' font-size='18'>RG</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +29,17 @@
 <body>
   <a href="#main" class="skip-to-content">Aller au contenu principal</a>
 
-  <header class="navbar">
+  <div class="trust-bar" role="region" aria-label="Avantages RunGear">
+    <div class="trust-bar-inner">
+      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Livraison 48h dès 50€</span>
+      <span class="trust-bar-divider"></span>
+      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Retours gratuits 14 jours</span>
+      <span class="trust-bar-divider"></span>
+      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Paiement sécurisé Stripe</span>
+    </div>
+  </div>
+
+  <header class="navbar navbar-transparent" id="navbar">
     <div class="navbar-inner">
       <a href="index.html" class="logo" aria-label="RunGear accueil">
         <div class="logo-mark">RG</div>
@@ -55,23 +75,57 @@
   </div>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero-pinned" id="hero-pinned">
+      <div class="hero-parallax-text" aria-hidden="true">RUN</div>
+      <div class="hero-shoe" id="hero-shoe">
+        <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M12 120 L12 104 Q12 88 28 84 L48 76 Q80 52 128 44 L208 36 Q264 36 296 56 L312 88 Q312 120 292 120 Z" fill="#0A0A0A"/>
+          <path d="M12 120 L312 120 L312 128 Q312 132 304 132 L20 132 Q12 132 12 128 Z" fill="#00E676"/>
+          <path d="M80 88 Q144 68 240 72" stroke="#00E676" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="144" cy="64" r="3" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="168" cy="56" r="3" fill="#FFFFFF" opacity="0.6"/>
+          <circle cx="192" cy="52" r="3" fill="#FFFFFF" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="hero-panels" id="hero-panels">
+        <div class="hero-panel active" data-panel="0">
+          <span class="hero-panel-label">Testé sur route.</span>
+        </div>
+        <div class="hero-panel" data-panel="1">
+          <span class="hero-panel-label">Pas de bullshit.</span>
+        </div>
+        <div class="hero-panel" data-panel="2">
+          <span class="hero-panel-label">Juste ce qui performe.</span>
+        </div>
+      </div>
+      <div class="hero-cta-row" id="hero-cta-row">
+        <a href="produits.html" class="btn btn-green btn-lg">Voir les produits
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#about" class="btn btn-outline btn-lg">Notre approche</a>
+      </div>
+    </section>
+
+    <section class="section" id="stats-section">
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">Livraison sous 48h en France</div>
-          <h1 class="hero-title">L'équipement running qui <span class="text-green">performe.</span></h1>
-          <p class="hero-subtitle">Shorts, chaussettes de compression, accessoires testés sur route. Pas de gadgets, juste ce qui fonctionne pour aller plus loin.</p>
-          <div class="hero-ctas">
-            <a href="produits.html" class="btn btn-green btn-lg">Voir les produits
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="#about" class="btn btn-outline btn-lg">Notre approche</a>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" data-target="48" data-suffix="H">0H</span>
+            <span class="stat-label">Livraison express</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" data-target="100" data-suffix="%">0%</span>
+            <span class="stat-label">Testés sur route</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" data-target="14" data-suffix="J">0J</span>
+            <span class="stat-label">Retour gratuit</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
@@ -87,7 +141,7 @@
       </div>
     </section>
 
-    <section class="section section-gray" id="about">
+    <section class="section section-gray reveal" id="about">
       <div class="container">
         <div class="section-header">
           <div>
@@ -130,7 +184,44 @@
       </div>
     </section>
 
-    <section class="section section-dark" id="contact">
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-label">Questions fréquentes</div>
+            <h2 class="section-title">FAQ</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Quels sont les délais de livraison ?</summary>
+            <p>Expédition sous 24h ouvrées depuis la France. Livraison Colissimo en 2 à 4 jours ouvrés avec suivi inclus. Frais de port : 4,90€ — offerts dès 50€ d'achat.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Comment fonctionne le retour gratuit ?</summary>
+            <p>Vous avez 14 jours après réception pour retourner un produit non porté et non lavé. Les frais de retour sont pris en charge par RunGear. Remboursement sous 14 jours après réception du retour.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Comment choisir ma taille de short ?</summary>
+            <p>Le short 2-en-1 taille normalement. M correspond à un tour de taille 78-86 cm, L à 88-96 cm. En cas de doute entre deux tailles, prenez la taille au-dessus pour plus de confort en course.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Les chaussettes de compression sont-elles vraiment efficaces ?</summary>
+            <p>Oui. La compression graduelle 15-20 mmHg favorise le retour veineux, réduit la fatigue musculaire et accélère la récupération. Particulièrement recommandées pour les sorties longues, le semi, le marathon et le trail.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quels moyens de paiement acceptez-vous ?</summary>
+            <p>Carte bancaire (Visa, Mastercard, CB), Apple Pay et Google Pay via Stripe. Tous les paiements sont sécurisés et chiffrés. Aucune donnée bancaire n'est stockée par RunGear.</p>
+          </details>
+          <details class="faq-item">
+            <summary>D'où expédiez-vous les commandes ?</summary>
+            <p>De Vendée, en France. Tous nos produits sont stockés et expédiés depuis la France pour une livraison rapide et un service client réactif (réponse sous 24h).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark reveal" id="contact">
       <div class="container" style="text-align:center;max-width:640px;margin:0 auto;">
         <h2 class="section-title text-white" style="margin:0 auto 16px;">Prêt à courir mieux équipé ?</h2>
         <p style="color:var(--gray-400);font-size:1.125rem;margin-bottom:32px;">Découvrez la sélection complète et trouvez le matériel qui vous correspond.</p>
@@ -188,6 +279,19 @@
     <span id="toast-message">Ajouté au panier</span>
   </div>
 
+  <div class="scroll-runner" id="scroll-runner" aria-hidden="true">
+    <svg class="runner-shoe" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M3 30 L3 26 Q3 22 7 21 L12 19 Q20 13 32 11 L52 9 Q66 9 74 14 L78 22 Q78 30 73 30 Z" fill="#0A0A0A"/>
+      <path d="M3 30 L78 30 L78 32 Q78 33 76 33 L5 33 Q3 33 3 32 Z" fill="#00E676"/>
+      <path d="M20 22 Q36 17 60 18" stroke="#00E676" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="36" cy="16" r="0.9" fill="#FFFFFF"/>
+      <circle cx="42" cy="14" r="0.9" fill="#FFFFFF"/>
+      <circle cx="48" cy="13" r="0.9" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

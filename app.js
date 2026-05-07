@@ -2,11 +2,6 @@
 // RunGear France — Application logic
 // ============================================================
 
-// ⚠️ STRIPE CONFIG — À configurer
-// 1. Crée un compte Stripe : https://dashboard.stripe.com/register
-// 2. Crée chaque produit + prix dans Stripe Dashboard
-// 3. Crée un Payment Link par produit (Dashboard → Payment Links)
-// 4. Remplace les URLs ci-dessous par tes vrais Payment Links Stripe
 const STRIPE_PAYMENT_LINKS = {
   'short-2en1': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SHORT',
   'chaussettes-compression': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CHAUSSETTES'
@@ -155,9 +150,10 @@ function initMobileMenu() {
 function renderProductCard(product) {
   const badge = product.badge ? `<div class="product-badge">${product.badge}</div>` : '';
   return `
-    <a href="produit.html?id=${product.id}" class="product-card">
+    <a href="produit.html?id=${product.id}" class="product-card stagger-reveal">
       <div class="product-image">
         ${badge}
+        <div class="stock-tag"><span class="stock-dot"></span>En stock</div>
         <img src="${product.image}" alt="${product.name}" loading="lazy">
       </div>
       <div class="product-body">
@@ -183,6 +179,7 @@ function initHome() {
   if (!root) return;
   const featured = PRODUCTS.filter(p => p.featured);
   root.innerHTML = featured.map(renderProductCard).join('');
+  initStaggeredCards();
 }
 
 // ============================================================
@@ -199,10 +196,10 @@ function initCatalog() {
       root.innerHTML = '<p style="color:var(--gray-500);grid-column:1/-1;">Aucun produit dans cette catégorie pour le moment.</p>';
     } else {
       root.innerHTML = list.map(renderProductCard).join('');
+      initStaggeredCards();
     }
   }
 
-  // Initial filter from URL
   const params = new URLSearchParams(location.search);
   const initialCat = params.get('cat') || 'all';
   filterButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === initialCat));
@@ -239,7 +236,48 @@ function initProductDetail() {
   }
 
   document.title = `${product.name} — RunGear France`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', product.short);
+
+  const canonicalUrl = `https://rungear.fr/produit.html?id=${product.id}`;
+  const setMeta = (selector, attr, value) => {
+    let tag = document.head.querySelector(selector);
+    if (!tag) {
+      tag = document.createElement(selector.startsWith('link') ? 'link' : 'meta');
+      const match = selector.match(/\[(.*?)="(.*?)"\]/);
+      if (match) tag.setAttribute(match[1], match[2]);
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute(attr, value);
+  };
+  setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+  setMeta('meta[property="og:title"]', 'content', `${product.name} — RunGear France`);
+  setMeta('meta[property="og:description"]', 'content', product.short);
+  setMeta('meta[name="twitter:title"]', 'content', `${product.name} — RunGear France`);
+  setMeta('meta[name="twitter:description"]', 'content', product.short);
+
   let selectedVariant = product.variants.options[0];
+
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org/',
+    '@type': 'Product',
+    name: product.name,
+    image: [product.image],
+    description: product.description,
+    brand: { '@type': 'Brand', name: 'RunGear France' },
+    category: product.categoryLabel,
+    offers: {
+      '@type': 'Offer',
+      url: location.href,
+      priceCurrency: 'EUR',
+      price: product.price,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition'
+    }
+  });
+  document.head.appendChild(ld);
 
   root.innerHTML = `
     <nav class="breadcrumb">
@@ -257,6 +295,7 @@ function initProductDetail() {
         <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
         <h1 class="product-detail-title">${product.name}</h1>
         <div class="product-detail-price">${product.price}€</div>
+        <div class="stock-indicator"><span class="stock-dot"></span>En stock — Expédié sous 24h</div>
         <p class="product-detail-desc">${product.description}</p>
         <div class="variant-group">
           <label class="variant-label">${product.variants.type}</label>
@@ -294,9 +333,28 @@ function initProductDetail() {
         <p>${product.advice}</p>
       </div>
     </div>
+    ${(() => {
+      const related = PRODUCTS.filter(p => p.id !== product.id);
+      if (!related.length) return '';
+      return `
+        <section class="related-products">
+          <div class="section-header" style="margin-bottom:24px;">
+            <div>
+              <div class="section-label">Aussi disponible</div>
+              <h2 class="section-title" style="font-size:1.75rem;">Vous pourriez aimer</h2>
+            </div>
+          </div>
+          <div class="product-grid">${related.map(renderProductCard).join('')}</div>
+        </section>
+      `;
+    })()}
+    <div class="mobile-sticky-cta" id="mobile-sticky-cta">
+      <div class="mobile-sticky-price">${product.price}€</div>
+      <button class="btn btn-green" id="mobile-add-to-cart">Ajouter au panier</button>
+    </div>
   `;
+  document.body.classList.add('has-sticky-cta');
 
-  // Variant selection
   root.querySelectorAll('.variant-option').forEach(btn => {
     btn.addEventListener('click', () => {
       root.querySelectorAll('.variant-option').forEach(b => b.classList.remove('selected'));
@@ -305,13 +363,13 @@ function initProductDetail() {
     });
   });
 
-  // Add to cart
-  document.getElementById('add-to-cart').addEventListener('click', () => {
+  const addToCart = () => {
     cart.add(product.id, selectedVariant, 1);
     showToast(`${product.name} ajouté au panier`);
-  });
+  };
+  document.getElementById('add-to-cart').addEventListener('click', addToCart);
+  document.getElementById('mobile-add-to-cart')?.addEventListener('click', addToCart);
 
-  // Buy now → Stripe Payment Link
   document.getElementById('buy-now').addEventListener('click', () => {
     const link = STRIPE_PAYMENT_LINKS[product.id];
     if (!link || link.includes('REMPLACE')) {
@@ -401,23 +459,22 @@ function initCart() {
       </div>
     `;
 
-    // Wire up controls
     root.querySelectorAll('.cart-item').forEach(el => {
-      const id = el.dataset.id;
+      const elId = el.dataset.id;
       const variant = el.dataset.variant;
-      const item = cart.get().find(i => i.id === id && i.variant === variant);
+      const item = cart.get().find(i => i.id === elId && i.variant === variant);
       if (!item) return;
 
       el.querySelector('[data-action="increase"]').addEventListener('click', () => {
-        cart.updateQuantity(id, variant, item.quantity + 1);
+        cart.updateQuantity(elId, variant, item.quantity + 1);
         render();
       });
       el.querySelector('[data-action="decrease"]').addEventListener('click', () => {
-        cart.updateQuantity(id, variant, item.quantity - 1);
+        cart.updateQuantity(elId, variant, item.quantity - 1);
         render();
       });
       el.querySelector('[data-action="remove"]').addEventListener('click', () => {
-        cart.remove(id, variant);
+        cart.remove(elId, variant);
         render();
         showToast('Article retiré du panier');
       });
@@ -436,25 +493,288 @@ function handleCheckout() {
   const items = cart.get();
   if (items.length === 0) return;
 
-  // Cas 1 : un seul type d'article → redirection vers Stripe Payment Link
   if (items.length === 1) {
     const item = items[0];
     const link = STRIPE_PAYMENT_LINKS[item.id];
     if (link && !link.includes('REMPLACE')) {
-      // Stripe Payment Links supportent ?prefilled_quantity=N (si configuré côté Stripe)
       const url = item.quantity > 1 ? `${link}?prefilled_quantity=${item.quantity}` : link;
       window.location.href = url;
       return;
     }
   }
 
-  // Cas 2 : panier multi-articles ou config Stripe absente
-  // Pour gérer un vrai checkout multi-articles, il faut un backend qui crée une Stripe Session.
-  // En attendant la config, on affiche un message et on propose le paiement par lien individuel.
   const message = items.length === 1
-    ? '⚠️ Stripe non configuré. Remplace les Payment Links dans app.js (STRIPE_PAYMENT_LINKS).'
-    : '⚠️ Pour un checkout multi-articles, configure Stripe Checkout avec un backend (Cloudflare Worker, Vercel Function, etc).';
+    ? 'Stripe non configuré. Remplace les Payment Links dans app.js (STRIPE_PAYMENT_LINKS).'
+    : 'Pour un checkout multi-articles, configure Stripe Checkout avec un backend.';
   alert(message);
+}
+
+// ============================================================
+// Scroll runner (running shoe that follows scroll progress)
+// ============================================================
+function initScrollRunner() {
+  const runner = document.getElementById('scroll-runner');
+  if (!runner) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lastY = window.scrollY;
+  let stopTimer = null;
+  let ticking = false;
+
+  function update() {
+    const currentY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
+
+    const runnerWidth = runner.offsetWidth;
+    const maxX = Math.max(0, window.innerWidth - runnerWidth - 16);
+    runner.style.transform = `translate3d(${progress * maxX}px, 0, 0)`;
+
+    if (currentY > 60) runner.classList.add('visible');
+    else runner.classList.remove('visible');
+
+    if (!reduceMotion) {
+      if (currentY > lastY) {
+        runner.classList.add('running');
+        clearTimeout(stopTimer);
+        stopTimer = setTimeout(() => runner.classList.remove('running'), 180);
+      } else if (currentY < lastY) {
+        runner.classList.remove('running');
+        clearTimeout(stopTimer);
+      }
+    }
+    lastY = currentY;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', update);
+  update();
+}
+
+// ============================================================
+// Reveal on scroll (sections fade in as they enter viewport)
+// ============================================================
+function initRevealOnScroll() {
+  const elements = document.querySelectorAll('.reveal');
+  if (!elements.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    elements.forEach(el => el.classList.add('in-view'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  elements.forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// Staggered product card reveal (IntersectionObserver)
+// ============================================================
+function initStaggeredCards() {
+  const cards = document.querySelectorAll('.product-card.stagger-reveal:not(.stagger-in)');
+  if (!cards.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    cards.forEach(c => c.classList.add('stagger-in'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter(e => e.isIntersecting);
+    visible.forEach((entry, i) => {
+      setTimeout(() => {
+        entry.target.classList.add('stagger-in');
+      }, i * 100);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  cards.forEach(c => observer.observe(c));
+}
+
+// ============================================================
+// Stats counter animation
+// ============================================================
+function initStatsCounter() {
+  const numbers = document.querySelectorAll('.stat-number[data-target]');
+  if (!numbers.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    numbers.forEach(el => {
+      el.textContent = el.dataset.target + (el.dataset.suffix || '');
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.3 });
+
+  numbers.forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// Sticky navbar (transparent → solid on scroll)
+// ============================================================
+function initStickyNav() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar || !navbar.classList.contains('navbar-transparent')) return;
+
+  let ticking = false;
+  function update() {
+    if (window.scrollY > 80) {
+      navbar.classList.remove('navbar-transparent');
+      navbar.classList.add('navbar-scrolled');
+    } else {
+      navbar.classList.add('navbar-transparent');
+      navbar.classList.remove('navbar-scrolled');
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  update();
+}
+
+// ============================================================
+// GSAP Hero pinned shoe sequence
+// ============================================================
+function initHeroPinned() {
+  const section = document.getElementById('hero-pinned');
+  const shoe = document.getElementById('hero-shoe');
+  const panels = document.querySelectorAll('.hero-panel');
+  const ctaRow = document.getElementById('hero-cta-row');
+  const parallaxText = document.querySelector('.hero-parallax-text');
+
+  if (!section || !shoe || !panels.length || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    shoe.style.right = 'auto';
+    shoe.style.left = '50%';
+    shoe.style.transform = 'translate(-50%, -50%) scale(0.6)';
+    panels.forEach(p => p.classList.remove('active'));
+    panels[panels.length - 1].classList.add('active');
+    if (ctaRow) ctaRow.style.opacity = '1';
+    return;
+  }
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: '+=300%',
+      pin: true,
+      scrub: 0.8,
+      anticipatePin: 1
+    }
+  });
+
+  // Phase 1: Shoe slides in from right to center (0 → 0.15)
+  tl.fromTo(shoe, {
+    right: '-40%',
+    top: '50%',
+    y: '-50%',
+    scale: 1,
+    opacity: 1
+  }, {
+    right: 'auto',
+    left: '50%',
+    xPercent: -50,
+    duration: 0.15,
+    ease: 'power2.out'
+  }, 0);
+
+  // Phase 2: Text panels cycle (0.15 → 0.75)
+  const panelDuration = 0.6 / panels.length;
+  panels.forEach((panel, i) => {
+    const startTime = 0.15 + i * panelDuration;
+    tl.to(panel, {
+      opacity: 1,
+      y: 0,
+      duration: panelDuration * 0.4,
+      ease: 'power2.out'
+    }, startTime);
+    if (i < panels.length - 1) {
+      tl.to(panel, {
+        opacity: 0,
+        y: -20,
+        duration: panelDuration * 0.3,
+        ease: 'power2.in'
+      }, startTime + panelDuration * 0.6);
+    }
+  });
+
+  // Phase 3: Shoe scales down, CTA appears (0.75 → 1)
+  tl.to(shoe, {
+    scale: 0.35,
+    y: '-120%',
+    opacity: 0.6,
+    duration: 0.25,
+    ease: 'power2.inOut'
+  }, 0.75);
+
+  tl.to(ctaRow, {
+    opacity: 1,
+    duration: 0.15,
+    ease: 'power2.out'
+  }, 0.85);
+
+  // Parallax text scrolls slower
+  if (parallaxText) {
+    tl.to(parallaxText, {
+      y: '-30%',
+      duration: 1,
+      ease: 'none'
+    }, 0);
+  }
+
+  // Remove .active from panels (GSAP controls opacity)
+  panels.forEach(p => {
+    p.classList.remove('active');
+    gsap.set(p, { opacity: 0, y: 30 });
+  });
 }
 
 // ============================================================
@@ -467,4 +787,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalog();
   initProductDetail();
   initCart();
+  initScrollRunner();
+  initRevealOnScroll();
+  initStatsCounter();
+  initStickyNav();
+  initHeroPinned();
 });
