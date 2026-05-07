@@ -91,43 +91,51 @@
             </div>
           </div>
           <div class="hero-visual" id="hero-visual">
-            <svg class="hero-shoe-svg" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <svg class="hero-abstract" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
               <defs>
-                <linearGradient id="shoeBody" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2A2A3E"/>
-                  <stop offset="100%" stop-color="#1A1A2E"/>
+                <linearGradient id="pulseGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+                  <stop offset="0%" stop-color="#00E676" stop-opacity="0"/>
+                  <stop offset="30%" stop-color="#00E676" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#00E676"/>
                 </linearGradient>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
                   <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                 </filter>
               </defs>
-              <path d="M20 140 L20 120 Q20 100 40 96 L60 86 Q100 58 155 48 L240 38 Q300 38 335 62 L352 100 Q352 140 328 140 Z" fill="url(#shoeBody)" stroke="#3A3A5E" stroke-width="1"/>
-              <path d="M20 140 L352 140 L352 152 Q352 158 344 158 L28 158 Q20 158 20 152 Z" fill="#00E676"/>
-              <path d="M90 104 Q170 78 280 84" stroke="#00E676" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
-              <path d="M60 115 Q80 108 110 110" stroke="#00E676" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-              <circle cx="170" cy="72" r="3" fill="#FFFFFF" opacity="0.4"/>
-              <circle cx="200" cy="64" r="3" fill="#FFFFFF" opacity="0.4"/>
-              <circle cx="230" cy="58" r="3" fill="#FFFFFF" opacity="0.4"/>
-              <circle cx="260" cy="56" r="2" fill="#FFFFFF" opacity="0.3"/>
-              <path d="M300 65 Q320 72 335 90" stroke="#3A3A5E" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="250" cy="250" r="200" stroke="rgba(0,230,118,0.05)" stroke-width="1"/>
+              <circle cx="250" cy="250" r="155" stroke="rgba(0,230,118,0.08)" stroke-width="1"/>
+              <circle cx="250" cy="250" r="110" stroke="rgba(0,230,118,0.12)" stroke-width="1"/>
+              <circle cx="250" cy="250" r="65" stroke="rgba(0,230,118,0.16)" stroke-width="1.5"/>
+              <path d="M 250 50 A 200 200 0 0 1 450 250" stroke="#00E676" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+              <path d="M 250 95 A 155 155 0 0 1 405 250" stroke="#00E676" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+              <polyline points="40,250 130,250 170,250 195,185 220,315 245,205 270,295 295,250 370,250 460,250" stroke="url(#pulseGrad)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+              <circle cx="250" cy="250" r="14" fill="rgba(0,230,118,0.12)"/>
+              <circle cx="250" cy="250" r="5" fill="#00E676"/>
+              <line x1="310" y1="190" x2="400" y2="100" stroke="rgba(0,230,118,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="330" y1="210" x2="415" y2="140" stroke="rgba(0,230,118,0.15)" stroke-width="1" stroke-linecap="round"/>
+              <line x1="300" y1="170" x2="370" y2="80" stroke="rgba(0,230,118,0.1)" stroke-width="1" stroke-linecap="round"/>
+              <circle cx="460" cy="250" r="4" fill="#00E676" opacity="0.6"/>
+              <circle cx="400" cy="100" r="3" fill="#00E676" opacity="0.4"/>
+              <circle cx="250" cy="50" r="3" fill="#00E676" opacity="0.5"/>
+              <circle cx="40" cy="250" r="2" fill="rgba(255,255,255,0.2)"/>
             </svg>
           </div>
         </div>
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="hero-stat-number" data-target="48" data-suffix="H">0H</span>
+          <span class="hero-stat-number" data-target="48" data-suffix="H">48H</span>
           <span class="hero-stat-label">Livraison</span>
         </div>
         <div class="hero-stat-divider"></div>
         <div class="hero-stat">
-          <span class="hero-stat-number" data-target="100" data-suffix="%">0%</span>
+          <span class="hero-stat-number" data-target="100" data-suffix="%">100%</span>
           <span class="hero-stat-label">Testés sur route</span>
         </div>
         <div class="hero-stat-divider"></div>
         <div class="hero-stat">
-          <span class="hero-stat-number" data-target="14" data-suffix="J">0J</span>
+          <span class="hero-stat-number" data-target="14" data-suffix="J">14J</span>
           <span class="hero-stat-label">Retour gratuit</span>
         </div>
       </div>

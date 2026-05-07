@@ -615,11 +615,12 @@ function initStatsCounter() {
   if (!numbers.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    numbers.forEach(el => {
-      el.textContent = el.dataset.target + (el.dataset.suffix || '');
-    });
     return;
   }
+
+  numbers.forEach(el => {
+    el.textContent = '0' + (el.dataset.suffix || '');
+  });
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -702,9 +703,8 @@ function initHeroAnimations() {
   if (visual) {
     gsap.from(visual, {
       opacity: 0,
-      x: 80,
-      rotation: 5,
-      duration: 1,
+      scale: 0.85,
+      duration: 1.2,
       ease: 'power3.out',
       delay: 0.3
     });
@@ -725,7 +725,9 @@ function initHeroAnimations() {
 
   if (visual) {
     gsap.to(visual, {
-      y: 60,
+      y: 40,
+      scale: 0.95,
+      opacity: 0.6,
       ease: 'none',
       scrollTrigger: {
         trigger: hero,
