@@ -615,11 +615,12 @@ function initStatsCounter() {
   if (!numbers.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    numbers.forEach(el => {
-      el.textContent = el.dataset.target + (el.dataset.suffix || '');
-    });
     return;
   }
+
+  numbers.forEach(el => {
+    el.textContent = '0' + (el.dataset.suffix || '');
+  });
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -683,7 +684,6 @@ function initHeroAnimations() {
   const hero = document.getElementById('hero');
   const visual = document.getElementById('hero-visual');
   const content = document.getElementById('hero-content');
-  const bgText = document.querySelector('.hero-bg-text');
 
   if (!hero || typeof gsap === 'undefined') return;
 
@@ -702,30 +702,17 @@ function initHeroAnimations() {
   if (visual) {
     gsap.from(visual, {
       opacity: 0,
-      x: 80,
-      rotation: 5,
-      duration: 1,
+      y: 60,
+      duration: 1.1,
       ease: 'power3.out',
-      delay: 0.3
-    });
-  }
-
-  if (bgText) {
-    gsap.to(bgText, {
-      y: '-20%',
-      ease: 'none',
-      scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
+      delay: 0.25
     });
   }
 
   if (visual) {
     gsap.to(visual, {
-      y: 60,
+      y: 50,
+      opacity: 0.7,
       ease: 'none',
       scrollTrigger: {
         trigger: hero,
