@@ -8,8 +8,8 @@
 :root {
   --black: #0A0A0A;
   --white: #FFFFFF;
-  --green: #00E676;
-  --green-dark: #00C853;
+  --green: #D4FF00;
+  --green-dark: #B8E600;
   --gray-50: #FAFAFA;
   --gray-100: #F4F4F5;
   --gray-200: #E4E4E7;
@@ -17,7 +17,8 @@
   --gray-500: #71717A;
   --gray-700: #3F3F46;
   --gray-900: #18181B;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
@@ -94,7 +95,7 @@ button { font-family: inherit; cursor: pointer; }
   background: rgba(10, 10, 10, 0.98);
   backdrop-filter: blur(12px);
   border-bottom: 2px solid var(--green);
-  box-shadow: 0 2px 24px rgba(0, 230, 118, 0.1);
+  box-shadow: 0 2px 24px rgba(212, 255, 0, 0.1);
 }
 
 .navbar-inner {
@@ -123,10 +124,7 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 16px;
   color: var(--black);
-  letter-spacing: -0.05em;
 }
 
 .logo-text {
@@ -262,7 +260,7 @@ button { font-family: inherit; cursor: pointer; }
 .btn-green:hover {
   background: var(--green-dark);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 230, 118, 0.25);
+  box-shadow: 0 8px 24px rgba(212, 255, 0, 0.25);
 }
 
 .btn-black {
@@ -317,24 +315,8 @@ button { font-family: inherit; cursor: pointer; }
   right: -10%;
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, rgba(0, 230, 118, 0.12), transparent 70%);
+  background: radial-gradient(circle, rgba(212, 255, 0, 0.12), transparent 70%);
   pointer-events: none;
-}
-
-.hero-bg-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -55%);
-  font-size: clamp(10rem, 22vw, 22rem);
-  font-weight: 900;
-  color: rgba(255, 255, 255, 0.025);
-  letter-spacing: -0.05em;
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-  will-change: transform;
 }
 
 .hero-grid {
@@ -357,8 +339,8 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: rgba(0, 230, 118, 0.1);
-  border: 1px solid rgba(0, 230, 118, 0.3);
+  background: rgba(212, 255, 0, 0.1);
+  border: 1px solid rgba(212, 255, 0, 0.3);
   border-radius: 100px;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -366,20 +348,13 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 32px;
 }
 
-.hero-badge::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--green);
-}
-
 .hero-title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   margin-bottom: 24px;
 }
 
@@ -432,7 +407,7 @@ button { font-family: inherit; cursor: pointer; }
   right: 0;
   height: 4px;
   background: var(--green);
-  box-shadow: 0 0 24px rgba(0, 230, 118, 0.5), 0 0 60px rgba(0, 230, 118, 0.2);
+  box-shadow: 0 0 24px rgba(212, 255, 0, 0.5), 0 0 60px rgba(212, 255, 0, 0.2);
 }
 
 .hero-image-wrap::before {
@@ -451,7 +426,7 @@ button { font-family: inherit; cursor: pointer; }
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(ellipse at 30% 20%, rgba(0, 230, 118, 0.08), transparent 60%);
+  background: radial-gradient(ellipse at 30% 20%, rgba(212, 255, 0, 0.08), transparent 60%);
   pointer-events: none;
   z-index: 2;
 }
@@ -528,10 +503,12 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .section-title {
-  font-size: 2.75rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.01em;
   max-width: 700px;
 }
 
@@ -1270,7 +1247,7 @@ button { font-family: inherit; cursor: pointer; }
 .scroll-runner svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 8px 14px rgba(0, 230, 118, 0.35));
+  filter: drop-shadow(0 8px 14px rgba(212, 255, 0, 0.35));
 }
 
 .runner-shoe {
@@ -1359,14 +1336,14 @@ button { font-family: inherit; cursor: pointer; }
   height: 7px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.2);
+  box-shadow: 0 0 0 3px rgba(212, 255, 0, 0.2);
   flex-shrink: 0;
 }
 .stock-indicator {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(0, 230, 118, 0.1);
+  background: rgba(212, 255, 0, 0.1);
   color: var(--green-dark);
   font-size: 0.875rem;
   font-weight: 600;
@@ -1484,7 +1461,7 @@ button { font-family: inherit; cursor: pointer; }
   .hero-stat-number { font-size: 1.5rem; }
   .hero-subtitle { max-width: 100%; }
   .section { padding: 64px 0; }
-  .section-title { font-size: 2rem; }
+  .section-title { font-size: 2.5rem; }
   .product-grid { grid-template-columns: 1fr; gap: 24px; }
   .catalog-header h1 { font-size: 2.25rem; }
   .product-detail-title { font-size: 1.875rem; }
@@ -1503,7 +1480,7 @@ button { font-family: inherit; cursor: pointer; }
 
 @media (max-width: 480px) {
   .container { padding: 0 16px; }
-  .section-title { font-size: 1.75rem; }
+  .section-title { font-size: 2rem; }
   .hero-ctas { flex-direction: column; align-items: stretch; }
   .btn { width: 100%; }
   .scroll-runner { width: 48px; height: 28px; bottom: 12px; }

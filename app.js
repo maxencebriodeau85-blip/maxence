@@ -684,7 +684,6 @@ function initHeroAnimations() {
   const hero = document.getElementById('hero');
   const visual = document.getElementById('hero-visual');
   const content = document.getElementById('hero-content');
-  const bgText = document.querySelector('.hero-bg-text');
 
   if (!hero || typeof gsap === 'undefined') return;
 
@@ -707,19 +706,6 @@ function initHeroAnimations() {
       duration: 1.1,
       ease: 'power3.out',
       delay: 0.25
-    });
-  }
-
-  if (bgText) {
-    gsap.to(bgText, {
-      y: '-20%',
-      ease: 'none',
-      scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
     });
   }
 
