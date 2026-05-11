@@ -703,10 +703,10 @@ function initHeroAnimations() {
   if (visual) {
     gsap.from(visual, {
       opacity: 0,
-      scale: 0.85,
-      duration: 1.2,
+      y: 60,
+      duration: 1.1,
       ease: 'power3.out',
-      delay: 0.3
+      delay: 0.25
     });
   }
 
@@ -725,9 +725,8 @@ function initHeroAnimations() {
 
   if (visual) {
     gsap.to(visual, {
-      y: 40,
-      scale: 0.95,
-      opacity: 0.6,
+      y: 50,
+      opacity: 0.7,
       ease: 'none',
       scrollTrigger: {
         trigger: hero,
