@@ -1789,8 +1789,10 @@ body {
   .product-card.stagger-reveal { opacity: 1; transform: none; transition: none; }
   .hero::before { animation: none; }
   .marquee-track { animation: none; }
-  .bento { animation: none; }
-  .bento-bar-fill { animation: none; transform: scaleX(1); }
+  .runner-body { animation: none; }
+  .speed-line { animation: none; }
+  .particle { animation: none; }
+  .runner-glow { animation: none; }
   .hero-badge-dot { animation: none; }
   .scroll-cue-line { animation: none; opacity: 1; }
   .btn-green::after { display: none; }

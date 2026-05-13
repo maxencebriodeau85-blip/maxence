@@ -559,21 +559,38 @@ function initStaggeredCards() {
 }
 
 // ============================================================
-// GSAP Bento card stagger entrance
+// GSAP Runner entrance animation
 // ============================================================
-function initBentoAnimations() {
-  const cards = document.querySelectorAll('.bento-card');
-  if (!cards.length || typeof gsap === 'undefined') return;
+function initRunnerAnimation() {
+  const scene = document.querySelector('.runner-scene');
+  if (!scene || typeof gsap === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  gsap.from(cards, {
+  gsap.from(scene, {
     opacity: 0,
-    y: 30,
-    scale: 0.95,
-    duration: 0.6,
-    stagger: 0.1,
+    x: 60,
+    scale: 0.9,
+    duration: 1,
     ease: 'power3.out',
-    delay: 0.4
+    delay: 0.3
+  });
+
+  gsap.from('.speed-line', {
+    scaleX: 0,
+    transformOrigin: 'right center',
+    duration: 0.6,
+    stagger: 0.08,
+    ease: 'power2.out',
+    delay: 0.8
+  });
+
+  gsap.from('.particle', {
+    opacity: 0,
+    scale: 0,
+    duration: 0.4,
+    stagger: 0.1,
+    ease: 'back.out(1.7)',
+    delay: 1.2
   });
 }
 
@@ -611,8 +628,7 @@ function initHeroAnimations() {
 
   if (visual) {
     gsap.to(visual, {
-      y: 50,
-      opacity: 0.7,
+      y: 30,
       ease: 'none',
       scrollTrigger: {
         trigger: hero,
@@ -671,43 +687,6 @@ function initNavbarScroll() {
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 40);
   }, { passive: true });
-}
-
-// ============================================================
-// Bento value count-up animation
-// ============================================================
-function initBentoCountUp() {
-  const vals = document.querySelectorAll('.bento-val');
-  if (!vals.length || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-
-      const el = entry.target;
-      const text = el.textContent;
-      const match = text.match(/^[+]?(\d+)/);
-      if (!match) return;
-
-      const target = parseInt(match[1], 10);
-      const prefix = text.startsWith('+') ? '+' : '';
-      const suffix = text.replace(/^[+]?\d+/, '');
-      const duration = 800;
-      const start = performance.now();
-
-      function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.innerHTML = prefix + Math.round(eased * target) + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.5 });
-
-  vals.forEach(el => observer.observe(el));
 }
 
 // ============================================================
@@ -803,12 +782,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initCart();
   initRevealOnScroll();
   initHeroAnimations();
-  initBentoAnimations();
+  initRunnerAnimation();
   initCursorSpotlight();
   initMarquee();
   initBackToTop();
   initNavbarScroll();
-  initBentoCountUp();
   initProofCountUp();
   initSectionParallax();
 });
