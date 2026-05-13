@@ -559,44 +559,22 @@ function initStaggeredCards() {
 }
 
 // ============================================================
-// Stats counter animation
+// GSAP Bento card stagger entrance
 // ============================================================
-function initStatsCounter() {
-  const numbers = document.querySelectorAll('.hero-stat-number[data-target]');
-  if (!numbers.length) return;
+function initBentoAnimations() {
+  const cards = document.querySelectorAll('.bento-card');
+  if (!cards.length || typeof gsap === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    return;
-  }
-
-  numbers.forEach(el => {
-    el.textContent = '0' + (el.dataset.suffix || '');
+  gsap.from(cards, {
+    opacity: 0,
+    y: 30,
+    scale: 0.95,
+    duration: 0.6,
+    stagger: 0.1,
+    ease: 'power3.out',
+    delay: 0.4
   });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      observer.unobserve(el);
-
-      const target = parseInt(el.dataset.target, 10);
-      const suffix = el.dataset.suffix || '';
-      const duration = 1200;
-      const start = performance.now();
-
-      function tick(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(eased * target);
-        el.textContent = current + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.3 });
-
-  numbers.forEach(el => observer.observe(el));
 }
 
 // ============================================================
@@ -647,6 +625,40 @@ function initHeroAnimations() {
 }
 
 // ============================================================
+// Cursor spotlight on hero
+// ============================================================
+function initCursorSpotlight() {
+  const hero = document.getElementById('hero');
+  if (!hero || window.matchMedia('(pointer: coarse)').matches) return;
+
+  const spot = document.createElement('div');
+  spot.className = 'cursor-spot';
+  hero.appendChild(spot);
+
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    spot.style.left = (e.clientX - rect.left) + 'px';
+    spot.style.top = (e.clientY - rect.top) + 'px';
+  });
+
+  hero.addEventListener('mouseenter', () => spot.style.opacity = '1');
+  hero.addEventListener('mouseleave', () => spot.style.opacity = '0');
+}
+
+// ============================================================
+// Marquee pause on hover
+// ============================================================
+function initMarquee() {
+  const marquee = document.querySelector('.marquee');
+  if (!marquee) return;
+  const track = marquee.querySelector('.marquee-track');
+  if (!track) return;
+
+  marquee.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+  marquee.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+}
+
+// ============================================================
 // Init on DOM ready
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -657,6 +669,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initProductDetail();
   initCart();
   initRevealOnScroll();
-  initStatsCounter();
   initHeroAnimations();
+  initBentoAnimations();
+  initCursorSpotlight();
+  initMarquee();
 });
