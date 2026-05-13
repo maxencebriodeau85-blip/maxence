@@ -85,7 +85,6 @@ button { font-family: inherit; cursor: pointer; }
   transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-
 .navbar-inner {
   max-width: 1280px;
   margin: 0 auto;
@@ -404,6 +403,35 @@ button { font-family: inherit; cursor: pointer; }
 .section-dark {
   background: var(--black);
   color: var(--white);
+  position: relative;
+}
+
+.section-dark .section-label {
+  color: var(--green);
+}
+
+.section-dark .section-link {
+  color: var(--white);
+}
+
+#faq {
+  border-bottom: 1px solid var(--gray-900);
+}
+
+#contact {
+  overflow: hidden;
+}
+
+#contact::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 255, 0, 0.08), transparent 70%);
+  pointer-events: none;
 }
 
 .section-gray {
@@ -462,6 +490,12 @@ button { font-family: inherit; cursor: pointer; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
+}
+
+#featured-products {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 880px;
+  margin: 0 auto;
 }
 
 .product-card {
@@ -589,6 +623,7 @@ button { font-family: inherit; cursor: pointer; }
 .trust-card:hover {
   border-color: var(--green);
   transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
 }
 
 .trust-icon {
@@ -1019,6 +1054,7 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--black);
   color: var(--gray-400);
   padding: 64px 0 32px;
+  border-top: 2px solid var(--green);
 }
 
 .footer-grid {
@@ -1251,6 +1287,16 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 12px;
   background: var(--white);
   overflow: hidden;
+}
+
+.section-dark .faq-item {
+  background: #111;
+  border-color: #2a2a2a;
+}
+
+.section-dark .faq-item.open {
+  border-color: #3a3a3a;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* ===== Related products on detail page ===== */
