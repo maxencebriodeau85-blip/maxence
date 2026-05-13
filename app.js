@@ -510,55 +510,6 @@ function handleCheckout() {
 }
 
 // ============================================================
-// Scroll runner (running shoe that follows scroll progress)
-// ============================================================
-function initScrollRunner() {
-  const runner = document.getElementById('scroll-runner');
-  if (!runner) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let lastY = window.scrollY;
-  let stopTimer = null;
-  let ticking = false;
-
-  function update() {
-    const currentY = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
-
-    const runnerWidth = runner.offsetWidth;
-    const maxX = Math.max(0, window.innerWidth - runnerWidth - 16);
-    runner.style.transform = `translate3d(${progress * maxX}px, 0, 0)`;
-
-    if (currentY > 60) runner.classList.add('visible');
-    else runner.classList.remove('visible');
-
-    if (!reduceMotion) {
-      if (currentY > lastY) {
-        runner.classList.add('running');
-        clearTimeout(stopTimer);
-        stopTimer = setTimeout(() => runner.classList.remove('running'), 180);
-      } else if (currentY < lastY) {
-        runner.classList.remove('running');
-        clearTimeout(stopTimer);
-      }
-    }
-    lastY = currentY;
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(update);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  window.addEventListener('resize', update);
-  update();
-}
-
-// ============================================================
 // Reveal on scroll (sections fade in as they enter viewport)
 // ============================================================
 function initRevealOnScroll() {
@@ -649,35 +600,6 @@ function initStatsCounter() {
 }
 
 // ============================================================
-// Sticky navbar (transparent → solid on scroll)
-// ============================================================
-function initStickyNav() {
-  const navbar = document.getElementById('navbar');
-  if (!navbar || !navbar.classList.contains('navbar-transparent')) return;
-
-  let ticking = false;
-  function update() {
-    if (window.scrollY > 80) {
-      navbar.classList.remove('navbar-transparent');
-      navbar.classList.add('navbar-scrolled');
-    } else {
-      navbar.classList.add('navbar-transparent');
-      navbar.classList.remove('navbar-scrolled');
-    }
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(update);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  update();
-}
-
-// ============================================================
 // GSAP Hero entrance + parallax
 // ============================================================
 function initHeroAnimations() {
@@ -734,9 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalog();
   initProductDetail();
   initCart();
-  initScrollRunner();
   initRevealOnScroll();
   initStatsCounter();
-  initStickyNav();
   initHeroAnimations();
 });
