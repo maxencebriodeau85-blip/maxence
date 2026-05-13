@@ -27,25 +27,21 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* === RUNNER SCENE (hero) === */
-    .runner-scene{position:relative;max-width:400px;width:100%;margin:0 auto}
-    .runner-svg{width:100%;height:auto;filter:drop-shadow(0 20px 60px rgba(0,0,0,.5))}
-    .runner-glow{position:absolute;top:30%;left:50%;width:300px;height:300px;background:radial-gradient(circle,rgba(212,255,0,.1),transparent 70%);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:glowPulse 3s ease-in-out infinite}
-    @keyframes glowPulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
-    .runner-tag{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--green);opacity:.6;text-transform:uppercase}
-    .runner-body{animation:runnerBob 1.2s ease-in-out infinite}
-    @keyframes runnerBob{0%,100%{transform:translate(150px,60px) translateY(0)}50%{transform:translate(150px,60px) translateY(-6px)}}
-    .speed-line{animation:speedDash 1.5s ease-in-out infinite}
-    .sl-1{animation-delay:0s}
-    .sl-2{animation-delay:.2s}
-    .sl-3{animation-delay:.4s}
-    .sl-4{animation-delay:.1s}
-    .sl-5{animation-delay:.3s}
-    @keyframes speedDash{0%{opacity:0;transform:translateX(30px)}30%{opacity:.5}70%{opacity:.5}100%{opacity:0;transform:translateX(-20px)}}
-    .particle{animation:particleDrift 2s ease-in-out infinite}
-    .p1{animation-delay:0s}.p2{animation-delay:.3s}.p3{animation-delay:.6s}.p4{animation-delay:.9s}.p5{animation-delay:1.2s}
-    @keyframes particleDrift{0%{opacity:0;transform:translate(0,0)}30%{opacity:.5}70%{opacity:.3}100%{opacity:0;transform:translate(-40px,-20px)}}
-    @media(max-width:768px){.runner-scene{max-width:280px}.runner-glow{width:200px;height:200px}}
+    /* === HERO IMAGE (hero) === */
+    .hero-img-wrap{position:relative;max-width:460px;width:100%;margin:0 auto}
+    .hero-img-glow{position:absolute;top:50%;left:50%;width:360px;height:360px;background:radial-gradient(circle,rgba(212,255,0,.12),transparent 70%);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:imgGlow 4s ease-in-out infinite;z-index:0}
+    @keyframes imgGlow{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.08)}}
+    .hero-img-frame{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(212,255,0,.15);box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 40px rgba(212,255,0,.06);z-index:1}
+    .hero-img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform 6s ease}
+    .hero-img-frame:hover .hero-img{transform:scale(1.04)}
+    .hero-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.7) 100%);pointer-events:none}
+    .hero-img-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;opacity:.5}
+    .hero-img-badge{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(10,10,10,.85);border:1px solid rgba(212,255,0,.3);border-radius:100px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--green);backdrop-filter:blur(8px);white-space:nowrap}
+    .hero-img-badge-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:dotPulse 2s infinite;flex-shrink:0}
+    .hero-img-tag{position:absolute;z-index:2;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;color:rgba(212,255,0,.5);text-transform:uppercase;writing-mode:vertical-rl}
+    .hero-img-tag-left{left:-8px;top:50%;transform:translateY(-50%) rotate(180deg)}
+    .hero-img-tag-right{right:-8px;top:50%;transform:translateY(-50%)}
+    @media(max-width:768px){.hero-img-wrap{max-width:320px}.hero-img-glow{width:240px;height:240px}.hero-img-tag{display:none}}
 
     /* === NOTE FONDATEUR === */
     .founder-note{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;background:#111;border:.5px solid #2a2a2a;border-left:2px solid var(--green);border-radius:4px;padding:32px 36px;margin-top:24px}
@@ -151,58 +147,19 @@
             </div>
           </div>
           <div class="hero-visual" id="hero-visual">
-            <div class="runner-scene">
-              <div class="runner-glow"></div>
-              <svg class="runner-svg" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Speed lines -->
-                <line class="speed-line sl-1" x1="40" y1="160" x2="140" y2="160" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
-                <line class="speed-line sl-2" x1="20" y1="200" x2="130" y2="200" stroke="var(--green)" stroke-width="1" stroke-linecap="round" opacity="0.25"/>
-                <line class="speed-line sl-3" x1="50" y1="240" x2="120" y2="240" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
-                <line class="speed-line sl-4" x1="30" y1="280" x2="110" y2="280" stroke="var(--green)" stroke-width="0.8" stroke-linecap="round" opacity="0.2"/>
-                <line class="speed-line sl-5" x1="60" y1="320" x2="130" y2="320" stroke="var(--green)" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
-                <!-- Ground reflection -->
-                <ellipse cx="240" cy="420" rx="100" ry="8" fill="url(#groundGlow)"/>
-                <!-- Runner silhouette — dynamic sprint pose -->
-                <g class="runner-body" transform="translate(150, 60)">
-                  <!-- Head -->
-                  <circle cx="95" cy="30" r="22" fill="#F4F2ED"/>
-                  <!-- Neck -->
-                  <rect x="89" y="50" width="12" height="14" rx="4" fill="#F4F2ED"/>
-                  <!-- Torso — leaning forward -->
-                  <path d="M70 64 L120 64 L115 160 L65 160 Z" fill="#F4F2ED" transform="rotate(-12, 95, 112)"/>
-                  <!-- Left arm (back) -->
-                  <path d="M78 72 L40 120 L50 145" stroke="#c0bdb5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <!-- Right arm (front) -->
-                  <path d="M110 72 L155 105 L160 80" stroke="#F4F2ED" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <!-- Left leg (back, extended) -->
-                  <path d="M75 155 L30 230 L0 280" stroke="#c0bdb5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <!-- Left shoe -->
-                  <path d="M0 280 L-20 278 L-22 286 L5 290 L8 282 Z" fill="var(--green)"/>
-                  <!-- Right leg (front, bent) -->
-                  <path d="M100 155 L140 230 L120 300" stroke="#F4F2ED" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                  <!-- Right shoe -->
-                  <path d="M120 300 L100 298 L98 306 L125 310 L128 302 Z" fill="var(--green)"/>
-                  <!-- Shorts -->
-                  <path d="M65 148 L60 185 L95 190 L130 185 L125 148 Z" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="0.5"/>
-                  <!-- Compression sock detail left -->
-                  <path d="M22 230 L0 280" stroke="var(--green)" stroke-width="2" stroke-linecap="round" opacity="0.6" stroke-dasharray="4 6"/>
-                  <!-- Compression sock detail right -->
-                  <path d="M135 245 L120 300" stroke="var(--green)" stroke-width="2" stroke-linecap="round" opacity="0.6" stroke-dasharray="4 6"/>
-                </g>
-                <!-- Particle dots -->
-                <circle class="particle p1" cx="100" cy="180" r="2" fill="var(--green)" opacity="0.5"/>
-                <circle class="particle p2" cx="80" cy="220" r="1.5" fill="var(--green)" opacity="0.4"/>
-                <circle class="particle p3" cx="110" cy="260" r="2.5" fill="var(--green)" opacity="0.3"/>
-                <circle class="particle p4" cx="70" cy="300" r="1.5" fill="var(--green)" opacity="0.35"/>
-                <circle class="particle p5" cx="120" cy="340" r="2" fill="var(--green)" opacity="0.25"/>
-                <defs>
-                  <radialGradient id="groundGlow" cx="50%" cy="50%">
-                    <stop offset="0%" stop-color="var(--green)" stop-opacity="0.15"/>
-                    <stop offset="100%" stop-color="var(--green)" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-              </svg>
-              <div class="runner-tag">SPRINT MODE</div>
+            <div class="hero-img-wrap">
+              <div class="hero-img-glow"></div>
+              <div class="hero-img-frame">
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&q=80&auto=format&fit=crop" alt="Coureur en action avec chaussettes de compression" class="hero-img" loading="eager">
+                <div class="hero-img-overlay"></div>
+                <div class="hero-img-scanline"></div>
+              </div>
+              <div class="hero-img-badge">
+                <span class="hero-img-badge-dot"></span>
+                COMPRESSION 15-20 MMHG
+              </div>
+              <div class="hero-img-tag hero-img-tag-left">RECOVERY +31%</div>
+              <div class="hero-img-tag hero-img-tag-right">48H SHIPPING</div>
             </div>
           </div>
         </div>

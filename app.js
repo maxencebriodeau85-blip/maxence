@@ -559,39 +559,40 @@ function initStaggeredCards() {
 }
 
 // ============================================================
-// GSAP Runner entrance animation
+// GSAP Hero image entrance animation
 // ============================================================
-function initRunnerAnimation() {
-  const scene = document.querySelector('.runner-scene');
-  if (!scene || typeof gsap === 'undefined') return;
+function initHeroImageAnimation() {
+  const wrap = document.querySelector('.hero-img-wrap');
+  if (!wrap || typeof gsap === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  gsap.from(scene, {
+  const tl = gsap.timeline({ delay: 0.2 });
+
+  tl.from('.hero-img-frame', {
     opacity: 0,
-    x: 60,
-    scale: 0.9,
+    y: 50,
+    scale: 0.92,
     duration: 1,
-    ease: 'power3.out',
-    delay: 0.3
-  });
-
-  gsap.from('.speed-line', {
-    scaleX: 0,
-    transformOrigin: 'right center',
-    duration: 0.6,
-    stagger: 0.08,
-    ease: 'power2.out',
-    delay: 0.8
-  });
-
-  gsap.from('.particle', {
+    ease: 'power3.out'
+  })
+  .from('.hero-img-glow', {
     opacity: 0,
-    scale: 0,
-    duration: 0.4,
-    stagger: 0.1,
-    ease: 'back.out(1.7)',
-    delay: 1.2
-  });
+    scale: 0.5,
+    duration: 0.8,
+    ease: 'power2.out'
+  }, '-=0.6')
+  .from('.hero-img-badge', {
+    opacity: 0,
+    y: 20,
+    duration: 0.5,
+    ease: 'power2.out'
+  }, '-=0.3')
+  .from('.hero-img-tag', {
+    opacity: 0,
+    duration: 0.6,
+    stagger: 0.15,
+    ease: 'power2.out'
+  }, '-=0.3');
 }
 
 // ============================================================
@@ -815,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCart();
   initRevealOnScroll();
   initHeroAnimations();
-  initRunnerAnimation();
+  initHeroImageAnimation();
   initCursorSpotlight();
   initMarquee();
   initBackToTop();
