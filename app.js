@@ -646,6 +646,84 @@ function initCursorSpotlight() {
 }
 
 // ============================================================
+// Back to top button
+// ============================================================
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// ============================================================
+// Navbar scroll effect
+// ============================================================
+function initNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+}
+
+// ============================================================
+// Bento value count-up animation
+// ============================================================
+function initBentoCountUp() {
+  const vals = document.querySelectorAll('.bento-val');
+  if (!vals.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+
+      const el = entry.target;
+      const text = el.textContent;
+      const match = text.match(/^[+]?(\d+)/);
+      if (!match) return;
+
+      const target = parseInt(match[1], 10);
+      const prefix = text.startsWith('+') ? '+' : '';
+      const suffix = text.replace(/^[+]?\d+/, '');
+      const duration = 800;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.innerHTML = prefix + Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+
+  vals.forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// Newsletter success handler
+// ============================================================
+function handleNewsletter(form) {
+  const btn = form.querySelector('button');
+  const input = form.querySelector('input');
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Inscrit !';
+  btn.style.background = '#22c55e';
+  btn.style.color = '#fff';
+  input.disabled = true;
+  input.style.opacity = '0.5';
+}
+
+// ============================================================
 // Marquee pause on hover
 // ============================================================
 function initMarquee() {
@@ -673,4 +751,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBentoAnimations();
   initCursorSpotlight();
   initMarquee();
+  initBackToTop();
+  initNavbarScroll();
+  initBentoCountUp();
 });
