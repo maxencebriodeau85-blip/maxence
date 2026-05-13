@@ -711,6 +711,61 @@ function initBentoCountUp() {
 }
 
 // ============================================================
+// Social proof count-up
+// ============================================================
+function initProofCountUp() {
+  const vals = document.querySelectorAll('.proof-val[data-count]');
+  if (!vals.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vals.forEach(el => { el.textContent = el.dataset.count; });
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      if (target === 0) { el.textContent = '0'; return; }
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.3 });
+
+  vals.forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// GSAP parallax on sections
+// ============================================================
+function initSectionParallax() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth < 768) return;
+
+  document.querySelectorAll('.section-title').forEach(title => {
+    gsap.to(title, {
+      y: -15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: title,
+        start: 'top 80%',
+        end: 'bottom 20%',
+        scrub: 1
+      }
+    });
+  });
+}
+
+// ============================================================
 // Newsletter success handler
 // ============================================================
 function handleNewsletter(form) {
@@ -754,4 +809,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initNavbarScroll();
   initBentoCountUp();
+  initProofCountUp();
+  initSectionParallax();
 });
