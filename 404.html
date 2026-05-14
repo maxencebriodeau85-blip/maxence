@@ -9,11 +9,13 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%23D4FF00'/><path d='M10 28L20 10L30 24' stroke='%230A0A0A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body class="grain">
-  <header class="navbar">
+  <a href="#main" class="skip-to-content">Aller au contenu principal</a>
+
+  <header class="navbar" id="navbar">
     <div class="navbar-inner">
       <a href="/" class="logo" aria-label="RunGear accueil">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
@@ -27,23 +29,52 @@
         <a href="/" class="nav-link">Accueil</a>
         <a href="/produits.html" class="nav-link">Produits</a>
       </nav>
+      <div class="nav-actions">
+        <a href="/panier.html" class="cart-btn" aria-label="Panier">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="legal-page" style="text-align:center;">
-      <div class="container">
-        <div style="font-size:6rem;font-weight:900;color:var(--green);line-height:1;margin-bottom:16px;">404</div>
-        <h1 style="font-size:2rem;margin-bottom:16px;">Page introuvable</h1>
-        <p style="color:var(--gray-500);font-size:1.0625rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;">
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="/">Accueil</a>
+    <a href="/produits.html">Produits</a>
+  </div>
+
+  <main id="main">
+    <section class="section section-dark" style="min-height:60vh;display:flex;align-items:center;text-align:center;">
+      <div class="container" style="max-width:600px;margin:0 auto;">
+        <div style="font-family:var(--font-display);font-size:clamp(6rem,15vw,10rem);color:var(--green);line-height:1;letter-spacing:-0.02em;">404</div>
+        <h1 style="font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.5rem);text-transform:uppercase;margin:16px 0;letter-spacing:0.02em;">Page introuvable</h1>
+        <p style="color:var(--gray-400);font-size:1.0625rem;margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6;">
           La page que vous cherchez n'existe pas ou a été déplacée. Pas de panique : on vous remet sur la bonne piste.
         </p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a href="/" class="btn btn-black btn-lg">Retour à l'accueil</a>
+          <a href="/" class="btn btn-outline btn-lg">Retour à l'accueil</a>
           <a href="/produits.html" class="btn btn-green btn-lg">Voir les produits</a>
         </div>
       </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 RunGear France &middot; Tous droits réservés</span>
+        <span>Made with care in France</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
 </body>
 </html>
