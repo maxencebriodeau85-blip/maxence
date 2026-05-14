@@ -3,8 +3,10 @@
 // ============================================================
 
 const STRIPE_PAYMENT_LINKS = {
-  'short-2en1': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SHORT',
-  'chaussettes-compression': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CHAUSSETTES'
+  'semi-performer': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SEMI',
+  'chaussettes-compression': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CHAUSSETTES',
+  'casquette-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CASQUETTE',
+  'cache-cou-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CACHECOU'
 };
 
 // ============================================================
@@ -12,47 +14,92 @@ const STRIPE_PAYMENT_LINKS = {
 // ============================================================
 const PRODUCTS = [
   {
-    id: 'short-2en1',
-    name: 'Short 2-en-1 running',
-    category: 'shorts',
-    categoryLabel: 'Shorts',
-    price: 55,
-    image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=800&q=80&auto=format&fit=crop',
-    badge: null,
-    short: 'Liner intégré, poche zippée, tissu respirant.',
-    description: 'Short 2-en-1 conçu pour les sorties longues : sous-short compressif intégré, ceinture élastique anti-glissement, deux poches latérales et une poche zippée à l\'arrière pour clé ou gel.',
+    id: 'semi-performer',
+    name: 'Semi Performer',
+    category: 'plans',
+    categoryLabel: 'Plan d\'entraînement',
+    price: 24,
+    image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=80&auto=format&fit=crop',
+    badge: 'Digital',
+    short: 'Plan semi sub-1h45/1h35. PDF + Excel zones FC + support email 30j.',
+    description: 'Plan d\'entraînement semi-marathon complet pour coureurs confirmés visant le sub-1h45 ou sub-1h35. Conçu pour un volume de ~40 km/semaine. Bundle : PDF du plan détaillé semaine par semaine + tableau Excel interactif avec calcul automatique de vos zones de fréquence cardiaque + accès FAQ email pendant 30 jours pour répondre à toutes vos questions.',
     details: [
-      'Tissu polyester recyclé respirant et séchage rapide',
-      'Sous-short liner compressif anti-frottement',
-      'Ceinture large avec passage cordon de serrage',
-      'Poche zippée à l\'arrière + 2 poches latérales',
-      'Bandes réfléchissantes pour visibilité nocturne'
+      'Plan PDF détaillé semaine par semaine (12 semaines)',
+      'Tableau Excel interactif — zones FC calculées automatiquement à partir de votre FCmax',
+      'Séances structurées : EF, seuil, fractionné, sortie longue',
+      'Accès FAQ email pendant 30 jours avec réponse sous 24h',
+      'Objectif : sub-1h45 ou sub-1h35 selon votre niveau',
+      'Volume : ~40 km/semaine, 4 à 5 séances'
     ],
-    advice: 'Idéal pour les sorties de 10 km à semi-marathon. Lavage à 30°C, pas de sèche-linge. Conservez la performance du tissu en évitant les adoucissants.',
-    variants: { type: 'Taille', options: ['M', 'L'] },
+    advice: 'Idéal pour les coureurs ayant déjà couru un semi ou capables de courir 1h sans s\'arrêter. Commencez le plan 12 semaines avant votre course. Livraison immédiate par email après paiement.',
+    variants: { type: 'Objectif', options: ['Sub-1h45', 'Sub-1h35'] },
     featured: true
   },
   {
     id: 'chaussettes-compression',
     name: 'Chaussettes compression x6',
-    category: 'chaussettes',
-    categoryLabel: 'Chaussettes',
+    category: 'accessoires',
+    categoryLabel: 'Accessoires',
     price: 18,
     image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=800&q=80&auto=format&fit=crop',
     badge: 'Lot de 6',
-    short: 'Compression graduelle. Maintien de la voûte plantaire.',
-    description: 'Lot de 6 paires de chaussettes de compression spécifiquement conçues pour le running. Compression graduelle (15-20 mmHg) pour favoriser le retour veineux et réduire la fatigue musculaire.',
+    short: 'Compression graduelle 15-20 mmHg. Anti-ampoules.',
+    description: 'Lot de 6 paires de chaussettes de compression pour le running. Compression graduelle (15-20 mmHg) pour favoriser le retour veineux et réduire la fatigue musculaire.',
     details: [
       'Compression graduelle 15-20 mmHg',
-      'Renfort sur le talon et l\'avant-pied',
+      'Renfort talon et avant-pied',
       'Maintien de la voûte plantaire',
       'Tissu anti-bactérien, respirant',
-      'Sans coutures pour éviter les ampoules',
-      'Lot de 6 paires assorties'
+      'Sans coutures — zéro ampoule',
+      'Lot de 6 paires'
     ],
-    advice: 'Recommandées pour les sorties longues, les courses et la récupération. Convient aux pointures 39 à 47. Lavage en machine à 30°C.',
+    advice: 'Recommandées pour les sorties longues et la récupération. Pointures 39 à 47. Lavage machine 30°C.',
     variants: { type: 'Taille', options: ['39-47'] },
     featured: true
+  },
+  {
+    id: 'casquette-rungear',
+    name: 'Casquette RunGear',
+    category: 'accessoires',
+    categoryLabel: 'Accessoires',
+    price: 22,
+    image: 'https://images.unsplash.com/photo-1588850561407-ed78c334e67a?w=800&q=80&auto=format&fit=crop',
+    badge: null,
+    short: 'Légère, respirante, anti-UV. Le logo RunGear brodé.',
+    description: 'Casquette running légère et respirante. Tissu mesh aéré, bandeau anti-transpiration intégré, protection UV. Logo RunGear brodé. Taille unique ajustable avec clip arrière.',
+    details: [
+      'Tissu mesh ultra-léger et respirant',
+      'Bandeau anti-transpiration intégré',
+      'Protection solaire UPF 30+',
+      'Logo RunGear brodé sur le devant',
+      'Clip ajustable à l\'arrière — taille unique',
+      'Lavable en machine à 30°C'
+    ],
+    advice: 'Parfaite pour les sorties en plein soleil et les courses. Légère, elle ne bouge pas même à haute vitesse. Se lave en machine sans perdre sa forme.',
+    variants: { type: 'Couleur', options: ['Noir'] },
+    featured: true
+  },
+  {
+    id: 'cache-cou-rungear',
+    name: 'Cache-cou RunGear',
+    category: 'accessoires',
+    categoryLabel: 'Accessoires',
+    price: 15,
+    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80&auto=format&fit=crop',
+    badge: null,
+    short: 'Multi-usage : cou, tête, poignet. Tissu respirant.',
+    description: 'Cache-cou multifonction RunGear. Se porte en tour de cou, bandeau, bonnet léger ou protection poignet. Tissu respirant à séchage rapide, idéal pour les sorties fraîches.',
+    details: [
+      'Tissu polyester recyclé respirant',
+      'Séchage rapide — évacuation de l\'humidité',
+      'Multi-usage : cou, tête, poignet',
+      'Sans coutures pour un confort optimal',
+      'Logo RunGear discret',
+      'Taille unique extensible'
+    ],
+    advice: 'Indispensable pour les sorties matinales ou hivernales. Se porte de multiples façons selon vos besoins. Lavage machine 30°C.',
+    variants: { type: 'Couleur', options: ['Noir'] },
+    featured: false
   }
 ];
 
