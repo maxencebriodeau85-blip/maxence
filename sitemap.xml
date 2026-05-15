@@ -11,6 +11,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://rungear.fr/produit.html?id=semi-performer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://rungear.fr/produit.html?id=short-2en1</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -21,13 +26,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rungear.fr/cgv.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://rungear.fr/produit.html?id=casquette-rungear</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rungear.fr/mentions-legales.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://rungear.fr/produit.html?id=cache-cou-rungear</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
