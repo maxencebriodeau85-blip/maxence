@@ -20,6 +20,7 @@
   <meta name="theme-color" content="#131316">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%23D4FF00'/><path d='M10 28L20 10L30 24' stroke='%230A0A0A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -70,7 +71,7 @@
     {"@type":"Question","name":"Comment fonctionne le tableau Excel zones FC ?","acceptedAnswer":{"@type":"Answer","text":"Tu entres ta FCmax et le tableau calcule automatiquement tes 5 zones d'entraînement. Chaque séance du plan référence ces zones."}},
     {"@type":"Question","name":"Comment fonctionne le support email ?","acceptedAnswer":{"@type":"Answer","text":"Pendant 30 jours après l'achat, tu peux poser tes questions par email. Réponse sous 24h par Maxence."}},
     {"@type":"Question","name":"Et les accessoires physiques, comment ça marche ?","acceptedAnswer":{"@type":"Answer","text":"Chaussettes, casquette, short et cache-cou expédiés depuis la Vendée sous 24h. Livraison Colissimo 2-4 jours. Frais de port : 4,90€ — offerts dès 50€."}},
-    {"@type":"Question","name":"Quels moyens de paiement acceptez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Carte bancaire (Visa, Mastercard, CB), Apple Pay et Google Pay via Stripe. Paiement sécurisé et chiffré."}}
+    {"@type":"Question","name":"Quels moyens de paiement sont acceptés ?","acceptedAnswer":{"@type":"Answer","text":"Carte bancaire (Visa, Mastercard, CB), Apple Pay et Google Pay via Stripe. Paiement sécurisé et chiffré."}}
   ]}
   </script>
 </head>
@@ -221,7 +222,7 @@
               </svg>
             </div>
             <h3 class="trust-title">PDF + Excel interactif</h3>
-            <p class="trust-desc">Plan semaine par semaine + tableau Excel avec vos zones FC calculées automatiquement. Pas un template vide, un vrai outil.</p>
+            <p class="trust-desc">Plan semaine par semaine + tableau Excel avec tes zones FC calculées automatiquement. Pas un template vide, un vrai outil.</p>
           </div>
           <div class="trust-card">
             <div class="trust-icon">
@@ -230,7 +231,7 @@
               </svg>
             </div>
             <h3 class="trust-title">Support email 30 jours</h3>
-            <p class="trust-desc">Une question sur une séance, un doute sur votre allure ? Réponse sous 24h par un coureur, pas un bot.</p>
+            <p class="trust-desc">Une question sur une séance, un doute sur ton allure ? Réponse sous 24h par un coureur, pas un bot.</p>
           </div>
           <div class="trust-card">
             <div class="trust-icon">
@@ -289,7 +290,7 @@
             <div class="faq-answer">Chaussettes de compression, casquette, short et cache-cou sont expédiés depuis la Vendée sous 24h ouvrées. Livraison Colissimo en 2 à 4 jours. Frais de port : 4,90€ — offerts dès 50€ d'achat. Retour gratuit 14 jours.</div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Quels moyens de paiement acceptez-vous ?<span class="faq-icon">+</span></button>
+            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Quels moyens de paiement sont acceptés ?<span class="faq-icon">+</span></button>
             <div class="faq-answer">Carte bancaire (Visa, Mastercard, CB), Apple Pay et Google Pay via Stripe. Paiement sécurisé et chiffré. Aucune donnée bancaire n'est stockée par RunGear.</div>
           </div>
         </div>
@@ -333,9 +334,9 @@
       <div class="container" style="text-align:center;max-width:640px;margin:0 auto;">
         <div class="section-label">Newsletter</div>
         <h2 class="section-title text-white" style="margin:0 auto 16px;">Conseils running et offres exclu.</h2>
-        <p style="color:var(--gray-400);font-size:1.0625rem;margin-bottom:32px;">Recevez nos conseils semi-marathon et un code -10% sur votre première commande accessoires.</p>
+        <p style="color:var(--gray-400);font-size:1.0625rem;margin-bottom:32px;">Reçois nos conseils semi-marathon et un code -10% sur ta première commande accessoires.</p>
         <form class="cta-form" id="newsletter-form" onsubmit="event.preventDefault();handleNewsletter(this);">
-          <input type="email" class="cta-input" placeholder="votre@email.com" required>
+          <input type="email" class="cta-input" placeholder="ton@email.com" required>
           <button type="submit" class="btn btn-green">S'inscrire</button>
         </form>
         <p class="cta-note">Pas de spam. 1-2 emails par mois max.</p>

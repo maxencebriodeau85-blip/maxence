@@ -25,16 +25,16 @@ const PRODUCTS = [
     badge: 'Digital',
     short: 'Plan semi sub-1h45/1h35. PDF + Excel zones FC + support email 30j.',
     digital: true,
-    description: 'Plan d\'entraînement semi-marathon complet pour coureurs confirmés visant le sub-1h45 ou sub-1h35. Conçu pour un volume de ~40 km/semaine. Bundle : PDF du plan détaillé semaine par semaine + tableau Excel interactif avec calcul automatique de vos zones de fréquence cardiaque + accès FAQ email pendant 30 jours pour répondre à toutes vos questions.',
+    description: 'Plan d\'entraînement semi-marathon complet pour coureurs confirmés visant le sub-1h45 ou sub-1h35. Conçu pour un volume de ~40 km/semaine. Bundle : PDF du plan détaillé semaine par semaine + tableau Excel interactif avec calcul automatique de tes zones de fréquence cardiaque + accès FAQ email pendant 30 jours pour répondre à toutes tes questions.',
     details: [
       'Plan PDF détaillé semaine par semaine (16 semaines)',
-      'Tableau Excel interactif — zones FC calculées automatiquement à partir de votre FCmax',
+      'Tableau Excel interactif — zones FC calculées automatiquement à partir de ta FCmax',
       'Séances structurées : EF, seuil, fractionné, sortie longue',
       'Accès FAQ email pendant 30 jours avec réponse sous 24h',
-      'Objectif : sub-1h45 ou sub-1h35 selon votre niveau',
+      'Objectif : sub-1h45 ou sub-1h35 selon ton niveau',
       'Volume : ~40 km/semaine, 4 à 5 séances'
     ],
-    advice: 'Idéal pour les coureurs ayant déjà couru un semi ou capables de courir 1h sans s\'arrêter. Commencez le plan 16 semaines avant votre course. Livraison immédiate par email après paiement.',
+    advice: 'Idéal si tu as déjà couru un semi ou si tu es capable de courir 1h sans t\'arrêter. Commence le plan 16 semaines avant ta course. Livraison immédiate par email après paiement.',
     variants: { type: 'Objectif', options: ['Sub-1h45', 'Sub-1h35'] },
     featured: true
   },
@@ -56,7 +56,7 @@ const PRODUCTS = [
       'Sans coutures — zéro ampoule',
       'Lot de 6 paires'
     ],
-    advice: 'Recommandées pour les sorties longues et la récupération. Pointures 39 à 47. Lavage machine 30°C.',
+    advice: 'Recommandées pour tes sorties longues et la récupération. Pointures 39 à 47. Lavage machine 30°C.',
     variants: { type: 'Taille', options: ['39-47'] },
     featured: true
   },
@@ -78,7 +78,7 @@ const PRODUCTS = [
       'Clip ajustable à l\'arrière — taille unique',
       'Lavable en machine à 30°C'
     ],
-    advice: 'Parfaite pour les sorties en plein soleil et les courses. Légère, elle ne bouge pas même à haute vitesse. Se lave en machine sans perdre sa forme.',
+    advice: 'Parfaite pour tes sorties en plein soleil et les courses. Légère, elle ne bouge pas même à haute vitesse. Se lave en machine sans perdre sa forme.',
     variants: { type: 'Couleur', options: ['Noir'] },
     featured: true
   },
@@ -100,7 +100,7 @@ const PRODUCTS = [
       'Logo RunGear discret',
       'Taille unique extensible'
     ],
-    advice: 'Indispensable pour les sorties matinales ou hivernales. Se porte de multiples façons selon vos besoins. Lavage machine 30°C.',
+    advice: 'Indispensable pour tes sorties matinales ou hivernales. Se porte de multiples façons selon tes besoins. Lavage machine 30°C.',
     variants: { type: 'Couleur', options: ['Noir'] },
     featured: false
   },
@@ -316,7 +316,7 @@ function initProductDetail() {
     root.innerHTML = `
       <div style="text-align:center;padding:80px 0;">
         <h1 style="font-size:2rem;margin-bottom:16px;">Produit introuvable</h1>
-        <p style="color:var(--gray-500);margin-bottom:32px;">Le produit que vous cherchez n'existe pas ou n'est plus disponible.</p>
+        <p style="color:var(--gray-500);margin-bottom:32px;">Le produit que tu cherches n'existe pas ou n'est plus disponible.</p>
         <a href="produits.html" class="btn btn-black">Voir tous les produits</a>
       </div>`;
     return;
@@ -421,6 +421,10 @@ function initProductDetail() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${product.digital ? '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' : '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'}</svg>
             <span>${product.digital ? 'Support email 30 jours inclus' : 'Retour gratuit sous 14 jours'}</span>
           </div>
+          <div class="info-line">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Satisfait ou remboursé — garantie légale</span>
+          </div>
         </div>
       </div>
     </div>
@@ -440,7 +444,7 @@ function initProductDetail() {
           <div class="section-header" style="margin-bottom:24px;">
             <div>
               <div class="section-label">Aussi disponible</div>
-              <h2 class="section-title" style="font-size:1.75rem;">Vous pourriez aimer</h2>
+              <h2 class="section-title" style="font-size:1.75rem;">Tu pourrais aimer</h2>
             </div>
           </div>
           <div class="product-grid">${related.map(renderProductCard).join('')}</div>
@@ -497,8 +501,8 @@ function initCart() {
       root.innerHTML = `
         <div class="cart-empty">
           <div class="cart-empty-icon">&#128722;</div>
-          <h2>Votre panier est vide</h2>
-          <p>Ajoutez des produits pour passer commande.</p>
+          <h2>Ton panier est vide</h2>
+          <p>Ajoute des produits pour passer commande.</p>
           <a href="produits.html" class="btn btn-black btn-lg">Voir les produits</a>
         </div>`;
       return;
@@ -537,7 +541,7 @@ function initCart() {
     const finalTotal = total + shipping;
 
     root.innerHTML = `
-      <h1>Votre panier</h1>
+      <h1>Ton panier</h1>
       <div class="cart-grid">
         <div class="cart-items">${itemsHtml}</div>
         <aside class="cart-summary">
@@ -621,7 +625,10 @@ function initRevealOnScroll() {
   if (!elements.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    elements.forEach(el => el.classList.add('in-view'));
+    elements.forEach(el => {
+      el.classList.add('in-view');
+      triggerCountUp(el);
+    });
     return;
   }
 
@@ -629,12 +636,31 @@ function initRevealOnScroll() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('in-view');
+        setTimeout(() => triggerCountUp(entry.target), 300);
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 
   elements.forEach(el => observer.observe(el));
+}
+
+function triggerCountUp(container) {
+  const vals = container.querySelectorAll('.proof-val[data-count]');
+  if (!vals.length) return;
+  vals.forEach(el => {
+    const target = parseInt(el.dataset.count, 10);
+    if (target === 0) { el.textContent = '0'; return; }
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
 }
 
 // ============================================================
@@ -794,38 +820,6 @@ function initNavbarScroll() {
   }, { passive: true });
 }
 
-// ============================================================
-// Social proof count-up
-// ============================================================
-function initProofCountUp() {
-  const vals = document.querySelectorAll('.proof-val[data-count]');
-  if (!vals.length || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    vals.forEach(el => { el.textContent = el.dataset.count; });
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      if (target === 0) { el.textContent = '0'; return; }
-      const duration = 1200;
-      const start = performance.now();
-      function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target);
-        if (progress < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.3 });
-
-  vals.forEach(el => observer.observe(el));
-}
 
 // ============================================================
 // GSAP parallax on sections
@@ -892,6 +886,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initMarquee();
   initBackToTop();
   initNavbarScroll();
-  initProofCountUp();
   initSectionParallax();
 });
