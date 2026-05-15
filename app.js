@@ -201,7 +201,7 @@ function renderProductCard(product) {
       <div class="product-image">
         ${badge}
         <div class="stock-tag"><span class="stock-dot"></span>En stock</div>
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <img src="${product.image}" alt="${product.name}" loading="lazy" width="400" height="400">
       </div>
       <div class="product-body">
         <span class="product-category">${product.categoryLabel}</span>
@@ -336,7 +336,7 @@ function initProductDetail() {
     </nav>
     <div class="product-detail-grid">
       <div class="product-detail-image">
-        <img src="${product.image}" alt="${product.name}">
+        <img src="${product.image}" alt="${product.name}" width="600" height="600">
       </div>
       <div class="product-detail-body">
         <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
@@ -454,7 +454,7 @@ function initCart() {
       return `
         <div class="cart-item" data-id="${item.id}" data-variant="${item.variant}">
           <div class="cart-item-image">
-            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" width="120" height="120">
           </div>
           <div class="cart-item-info">
             <span class="cart-item-name">${product.name}</span>
