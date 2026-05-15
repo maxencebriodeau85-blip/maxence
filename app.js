@@ -6,7 +6,9 @@ const STRIPE_PAYMENT_LINKS = {
   'semi-performer': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SEMI',
   'chaussettes-compression': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CHAUSSETTES',
   'casquette-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CASQUETTE',
-  'cache-cou-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CACHECOU'
+  'cache-cou-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CACHECOU',
+  // TODO: ajouter le Stripe Payment Link pour le short 2-en-1
+  'short-2en1': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SHORT'
 };
 
 // ============================================================
@@ -101,6 +103,43 @@ const PRODUCTS = [
     advice: 'Indispensable pour les sorties matinales ou hivernales. Se porte de multiples façons selon vos besoins. Lavage machine 30°C.',
     variants: { type: 'Couleur', options: ['Noir'] },
     featured: false
+  },
+  {
+    id: 'short-2en1',
+    name: 'Short Running 2-en-1 RunGear',
+    category: 'vetements',
+    categoryLabel: 'Vêtements',
+    price: 29,
+    // TODO: remplacer par assets/images/produits/short-2en1-noir.png quand l'image sera uploadée
+    image: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800&q=80&auto=format&fit=crop',
+    badge: 'Nouveau',
+    short: 'Short running 2-en-1 avec cuissard intégré. Séchage rapide, poche téléphone, logo brodé.',
+    description: 'Short running 2-en-1 avec cuissard de compression intégré. Tissu 90% nylon 10% élasthanne ultra-léger à séchage rapide. Poche latérale zippée pour téléphone, ceinture élastique avec cordon de serrage, logo RunGear brodé. Coupe ergonomique conçue pour le semi-marathon et les sorties longues.',
+    details: [
+      '2-en-1 : short extérieur + cuissard compression intégré',
+      '90% nylon, 10% élasthanne — ultra-léger',
+      'Séchage rapide — évacuation de l\'humidité',
+      'Poche latérale zippée pour téléphone',
+      'Ceinture élastique avec cordon de serrage',
+      'Logo RunGear brodé',
+      'Lavable en machine à 30°C'
+    ],
+    advice: 'Taille normalement. Si vous hésitez entre deux tailles, prenez la plus grande pour plus de confort en course. Le cuissard intégré évite les irritations sur les sorties longues.',
+    variants: [
+      { type: 'Couleur', options: ['Noir', 'Blanc'] },
+      { type: 'Taille', options: ['S', 'M', 'L', 'XL'] }
+    ],
+    sizeGuide: {
+      headers: ['Taille', 'Tour de taille', 'Taille FR'],
+      rows: [
+        ['S', '72-80 cm', '44-46'],
+        ['M', '80-88 cm', '48-50'],
+        ['L', '88-96 cm', '52-54'],
+        ['XL', '96-104 cm', '56-58']
+      ]
+    },
+    stockLabel: 'Stock limité',
+    featured: true
   }
 ];
 
@@ -304,7 +343,9 @@ function initProductDetail() {
   setMeta('meta[name="twitter:title"]', 'content', `${product.name} — RunGear France`);
   setMeta('meta[name="twitter:description"]', 'content', product.short);
 
-  let selectedVariant = product.variants.options[0];
+  const variantGroups = Array.isArray(product.variants) ? product.variants : [product.variants];
+  const selectedVariants = {};
+  variantGroups.forEach(g => { selectedVariants[g.type] = g.options[0]; });
 
   const ld = document.createElement('script');
   ld.type = 'application/ld+json';
@@ -343,16 +384,26 @@ function initProductDetail() {
         <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
         <h1 class="product-detail-title">${product.name}</h1>
         <div class="product-detail-price">${product.price}€</div>
-        <div class="stock-indicator"><span class="stock-dot"></span>${product.digital ? 'Livraison immédiate par email' : 'En stock — Expédié sous 24h'}</div>
+        <div class="stock-indicator"><span class="stock-dot"></span>${product.stockLabel || (product.digital ? 'Livraison immédiate par email' : 'En stock — Expédié sous 24h')}</div>
         <p class="product-detail-desc">${product.description}</p>
-        <div class="variant-group">
-          <label class="variant-label">${product.variants.type}</label>
-          <div class="variant-options" id="variant-options">
-            ${product.variants.options.map((opt, i) => `
-              <button class="variant-option ${i === 0 ? 'selected' : ''}" data-variant="${opt}">${opt}</button>
+        ${variantGroups.map(g => `
+        <div class="variant-group" data-variant-type="${g.type}">
+          <label class="variant-label">${g.type}</label>
+          <div class="variant-options">
+            ${g.options.map((opt, i) => `
+              <button class="variant-option ${i === 0 ? 'selected' : ''}" data-variant-type="${g.type}" data-variant="${opt}">${opt}</button>
             `).join('')}
           </div>
         </div>
+        `).join('')}
+        ${product.sizeGuide ? `
+        <div class="size-guide">
+          <div class="size-guide-title">Guide des tailles</div>
+          <table class="size-guide-table">
+            <thead><tr>${product.sizeGuide.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${product.sizeGuide.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>` : ''}
         <div class="product-detail-actions">
           <button class="btn btn-black btn-lg" id="add-to-cart" style="flex:1;min-width:200px;">Ajouter au panier</button>
           <button class="btn btn-green btn-lg" id="buy-now" style="flex:1;min-width:200px;">Acheter maintenant</button>
@@ -403,16 +454,21 @@ function initProductDetail() {
   `;
   document.body.classList.add('has-sticky-cta');
 
-  root.querySelectorAll('.variant-option').forEach(btn => {
-    btn.addEventListener('click', () => {
-      root.querySelectorAll('.variant-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedVariant = btn.dataset.variant;
+  root.querySelectorAll('.variant-group').forEach(group => {
+    const type = group.dataset.variantType;
+    group.querySelectorAll('.variant-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.variant-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedVariants[type] = btn.dataset.variant;
+      });
     });
   });
 
+  const getVariantString = () => Object.values(selectedVariants).join(' / ');
+
   const addToCart = () => {
-    cart.add(product.id, selectedVariant, 1);
+    cart.add(product.id, getVariantString(), 1);
     showToast(`${product.name} ajouté au panier`);
   };
   document.getElementById('add-to-cart').addEventListener('click', addToCart);
@@ -459,7 +515,7 @@ function initCart() {
           </div>
           <div class="cart-item-info">
             <span class="cart-item-name">${product.name}</span>
-            <span class="cart-item-variant">${product.variants.type} : ${item.variant}</span>
+            <span class="cart-item-variant">${item.variant}</span>
             <span class="cart-item-price">${lineTotal}€</span>
           </div>
           <div class="cart-item-controls">

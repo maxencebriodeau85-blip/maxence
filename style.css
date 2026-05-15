@@ -1011,6 +1011,39 @@ body {
   border-color: var(--black);
 }
 
+.size-guide {
+  margin-bottom: 24px;
+}
+
+.size-guide-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 10px;
+}
+
+.size-guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.size-guide-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--gray-700);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.size-guide-table td {
+  padding: 8px 12px;
+  color: var(--gray-500);
+  border-bottom: 1px solid var(--gray-100);
+}
+
 .product-detail-actions {
   display: flex;
   gap: 12px;
