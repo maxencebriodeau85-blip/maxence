@@ -113,18 +113,18 @@ const PRODUCTS = [
     // TODO: remplacer par assets/images/produits/short-2en1-noir.png quand l'image sera uploadée
     image: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800&q=80&auto=format&fit=crop',
     badge: 'Nouveau',
-    short: 'Short running 2-en-1 avec cuissard intégré. Séchage rapide, poche téléphone, logo brodé.',
-    description: 'Short running 2-en-1 avec cuissard de compression intégré. Tissu 90% nylon 10% élasthanne ultra-léger à séchage rapide. Poche latérale zippée pour téléphone, ceinture élastique avec cordon de serrage, logo RunGear brodé. Coupe ergonomique conçue pour le semi-marathon et les sorties longues.',
+    short: 'Short running 2-en-1 avec cuissard intégré. Séchage rapide, poche téléphone, logo transfert de chaleur.',
+    description: 'Short running 2-en-1 avec cuissard de compression intégré. Tissu 90% nylon 10% élasthanne ultra-léger à séchage rapide. Poche latérale zippée pour téléphone, ceinture élastique avec cordon de serrage, logo RunGear en impression transfert de chaleur. Coupe ergonomique conçue pour le semi-marathon et les sorties longues.',
     details: [
       '2-en-1 : short extérieur + cuissard compression intégré',
       '90% nylon, 10% élasthanne — ultra-léger',
       'Séchage rapide — évacuation de l\'humidité',
       'Poche latérale zippée pour téléphone',
       'Ceinture élastique avec cordon de serrage',
-      'Logo RunGear brodé',
+      'Logo RunGear — impression transfert de chaleur',
       'Lavable en machine à 30°C'
     ],
-    advice: 'Taille normalement. Si vous hésitez entre deux tailles, prenez la plus grande pour plus de confort en course. Le cuissard intégré évite les irritations sur les sorties longues.',
+    advice: 'Taille normalement. Si tu hésites entre deux tailles, prends la plus grande pour plus de confort en course. Le cuissard intégré évite les irritations sur les sorties longues.',
     variants: [
       { type: 'Couleur', options: ['Noir', 'Blanc'] },
       { type: 'Taille', options: ['S', 'M', 'L', 'XL'] }
