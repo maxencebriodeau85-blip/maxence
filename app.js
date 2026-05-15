@@ -18,20 +18,21 @@ const PRODUCTS = [
     name: 'Semi Performer',
     category: 'plans',
     categoryLabel: 'Plan d\'entraînement',
-    price: 24,
+    price: 29,
     image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=80&auto=format&fit=crop',
     badge: 'Digital',
     short: 'Plan semi sub-1h45/1h35. PDF + Excel zones FC + support email 30j.',
+    digital: true,
     description: 'Plan d\'entraînement semi-marathon complet pour coureurs confirmés visant le sub-1h45 ou sub-1h35. Conçu pour un volume de ~40 km/semaine. Bundle : PDF du plan détaillé semaine par semaine + tableau Excel interactif avec calcul automatique de vos zones de fréquence cardiaque + accès FAQ email pendant 30 jours pour répondre à toutes vos questions.',
     details: [
-      'Plan PDF détaillé semaine par semaine (12 semaines)',
+      'Plan PDF détaillé semaine par semaine (16 semaines)',
       'Tableau Excel interactif — zones FC calculées automatiquement à partir de votre FCmax',
       'Séances structurées : EF, seuil, fractionné, sortie longue',
       'Accès FAQ email pendant 30 jours avec réponse sous 24h',
       'Objectif : sub-1h45 ou sub-1h35 selon votre niveau',
       'Volume : ~40 km/semaine, 4 à 5 séances'
     ],
-    advice: 'Idéal pour les coureurs ayant déjà couru un semi ou capables de courir 1h sans s\'arrêter. Commencez le plan 12 semaines avant votre course. Livraison immédiate par email après paiement.',
+    advice: 'Idéal pour les coureurs ayant déjà couru un semi ou capables de courir 1h sans s\'arrêter. Commencez le plan 16 semaines avant votre course. Livraison immédiate par email après paiement.',
     variants: { type: 'Objectif', options: ['Sub-1h45', 'Sub-1h35'] },
     featured: true
   },
@@ -342,7 +343,7 @@ function initProductDetail() {
         <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
         <h1 class="product-detail-title">${product.name}</h1>
         <div class="product-detail-price">${product.price}€</div>
-        <div class="stock-indicator"><span class="stock-dot"></span>En stock — Expédié sous 24h</div>
+        <div class="stock-indicator"><span class="stock-dot"></span>${product.digital ? 'Livraison immédiate par email' : 'En stock — Expédié sous 24h'}</div>
         <p class="product-detail-desc">${product.description}</p>
         <div class="variant-group">
           <label class="variant-label">${product.variants.type}</label>
@@ -358,16 +359,16 @@ function initProductDetail() {
         </div>
         <div class="product-detail-info">
           <div class="info-line">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-            <span>Livraison sous 48h en France</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${product.digital ? '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>' : '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>'}</svg>
+            <span>${product.digital ? 'Envoi immédiat par email après paiement' : 'Livraison sous 48h en France'}</span>
           </div>
           <div class="info-line">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             <span>Paiement sécurisé via Stripe</span>
           </div>
           <div class="info-line">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            <span>Retour gratuit sous 14 jours</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${product.digital ? '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' : '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'}</svg>
+            <span>${product.digital ? 'Support email 30 jours inclus' : 'Retour gratuit sous 14 jours'}</span>
           </div>
         </div>
       </div>
