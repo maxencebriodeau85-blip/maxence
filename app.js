@@ -449,7 +449,7 @@ function initProductDetail() {
     '@context': 'https://schema.org/',
     '@type': 'Product',
     name: product.name,
-    image: [product.image],
+    ...(product.image ? { image: [product.image] } : {}),
     description: product.description,
     brand: { '@type': 'Brand', name: 'RunGear France' },
     category: product.categoryLabel,
@@ -681,20 +681,29 @@ function initCart() {
     }).join('');
 
     const total = cart.total();
-    const shipping = total >= 50 ? 0 : 4.90;
+    const allDigital = cart.get().every(i => {
+      const p = PRODUCTS.find(p => p.id === i.id);
+      return p && p.digital;
+    });
+    const shipping = allDigital ? 0 : (total >= 50 ? 0 : 4.90);
     const finalTotal = total + shipping;
     const freeShipRemaining = Math.max(0, 50 - total);
     const freeShipPct = Math.min(100, (total / 50) * 100);
 
-    const shippingBar = freeShipRemaining > 0
-      ? `<div class="shipping-bar">
-          <div class="shipping-bar-track"><div class="shipping-bar-fill" style="width:${freeShipPct}%"></div></div>
-          <p class="shipping-bar-text">Plus que <strong>${freeShipRemaining.toFixed(2)}€</strong> pour la livraison offerte</p>
-        </div>`
-      : `<div class="shipping-bar shipping-bar-done">
+    const shippingBar = allDigital
+      ? `<div class="shipping-bar shipping-bar-done">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          <p class="shipping-bar-text">Livraison offerte !</p>
-        </div>`;
+          <p class="shipping-bar-text">Produit digital — pas de livraison</p>
+        </div>`
+      : freeShipRemaining > 0
+        ? `<div class="shipping-bar">
+            <div class="shipping-bar-track"><div class="shipping-bar-fill" style="width:${freeShipPct}%"></div></div>
+            <p class="shipping-bar-text">Plus que <strong>${freeShipRemaining.toFixed(2)}€</strong> pour la livraison offerte</p>
+          </div>`
+        : `<div class="shipping-bar shipping-bar-done">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <p class="shipping-bar-text">Livraison offerte !</p>
+          </div>`;
 
     root.innerHTML = `
       <h1>Ton panier</h1>
@@ -864,7 +873,7 @@ function initHeroImageAnimation() {
 
   const tl = gsap.timeline({ delay: 0.2 });
 
-  tl.from('.hero-img-frame', {
+  tl.from('.hero-plan-mockup', {
     opacity: 0,
     y: 50,
     scale: 0.92,
