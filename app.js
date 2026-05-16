@@ -4,8 +4,6 @@
 
 const STRIPE_PAYMENT_LINKS = {
   'semi-performer': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SEMI',
-  'chaussettes-compression': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CHAUSSETTES',
-  'casquette-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CASQUETTE',
   'cache-cou-rungear': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_CACHECOU',
   // TODO: ajouter le Stripe Payment Link pour le short 2-en-1
   'short-2en1': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SHORT'
@@ -36,50 +34,6 @@ const PRODUCTS = [
     ],
     advice: 'Idéal si tu as déjà couru un semi ou si tu es capable de courir 1h sans t\'arrêter. Commence le plan 16 semaines avant ta course. Livraison immédiate par email après paiement.',
     variants: { type: 'Objectif', options: ['Sub-1h45', 'Sub-1h35'] },
-    featured: true
-  },
-  {
-    id: 'chaussettes-compression',
-    name: 'Chaussettes compression x6',
-    category: 'accessoires',
-    categoryLabel: 'Accessoires',
-    price: 18,
-    image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=800&q=80&auto=format&fit=crop',
-    badge: 'Lot de 6',
-    short: 'Compression graduelle 15-20 mmHg. Anti-ampoules.',
-    description: 'Lot de 6 paires de chaussettes de compression pour le running. Compression graduelle (15-20 mmHg) pour favoriser le retour veineux et réduire la fatigue musculaire.',
-    details: [
-      'Compression graduelle 15-20 mmHg',
-      'Renfort talon et avant-pied',
-      'Maintien de la voûte plantaire',
-      'Tissu anti-bactérien, respirant',
-      'Sans coutures — zéro ampoule',
-      'Lot de 6 paires'
-    ],
-    advice: 'Recommandées pour tes sorties longues et la récupération. Pointures 39 à 47. Lavage machine 30°C.',
-    variants: { type: 'Taille', options: ['39-47'] },
-    featured: true
-  },
-  {
-    id: 'casquette-rungear',
-    name: 'Casquette RunGear',
-    category: 'accessoires',
-    categoryLabel: 'Accessoires',
-    price: 22,
-    image: 'https://images.unsplash.com/photo-1588850561407-ed78c334e67a?w=800&q=80&auto=format&fit=crop',
-    badge: null,
-    short: 'Légère, respirante, anti-UV. Le logo RunGear brodé.',
-    description: 'Casquette running légère et respirante. Tissu mesh aéré, bandeau anti-transpiration intégré, protection UV. Logo RunGear brodé. Taille unique ajustable avec clip arrière.',
-    details: [
-      'Tissu mesh ultra-léger et respirant',
-      'Bandeau anti-transpiration intégré',
-      'Protection solaire UPF 30+',
-      'Logo RunGear brodé sur le devant',
-      'Clip ajustable à l\'arrière — taille unique',
-      'Lavable en machine à 30°C'
-    ],
-    advice: 'Parfaite pour tes sorties en plein soleil et les courses. Légère, elle ne bouge pas même à haute vitesse. Se lave en machine sans perdre sa forme.',
-    variants: { type: 'Couleur', options: ['Noir'] },
     featured: true
   },
   {
