@@ -110,7 +110,7 @@ const PRODUCTS = [
     category: 'vetements',
     categoryLabel: 'Vêtements',
     price: 29,
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80&auto=format&fit=crop',
+    image: 'images/short-2en1.jpg',
     badge: 'Nouveau',
     short: 'Short running 2-en-1 avec cuissard intégré. Séchage rapide, poche téléphone, logo transfert de chaleur.',
     description: 'Short running 2-en-1 avec cuissard de compression intégré. Tissu 90% nylon 10% élasthanne ultra-léger à séchage rapide. Poche latérale zippée pour téléphone, ceinture élastique avec cordon de serrage, logo RunGear en impression transfert de chaleur. Coupe ergonomique conçue pour le semi-marathon et les sorties longues.',
