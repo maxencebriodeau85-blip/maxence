@@ -253,10 +253,10 @@ function renderPlanMockupDetail() {
           </div>
         </div>
         <div class="pmd-zones">
-          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#3b82f6"></span>Z1 EF</div>
-          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#22c55e"></span>Z2 Endurance</div>
-          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#eab308"></span>Z3 Seuil</div>
-          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#ef4444"></span>Z4 VMA</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:rgba(200,240,0,0.25)"></span>Z1 EF</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:rgba(200,240,0,0.5)"></span>Z2 Endurance</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:rgba(200,240,0,0.75)"></span>Z3 Seuil</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:var(--green)"></span>Z4 VMA</div>
         </div>
         <div class="pmd-files">
           <div class="pmd-file">
