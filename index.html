@@ -41,7 +41,25 @@
     .hero-img-tag{position:absolute;z-index:2;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;color:rgba(200,240,0,.25);text-transform:uppercase;writing-mode:vertical-rl}
     .hero-img-tag-left{left:-8px;top:50%;transform:translateY(-50%) rotate(180deg)}
     .hero-img-tag-right{right:-8px;top:50%;transform:translateY(-50%)}
-    @media(max-width:768px){.hero-img-wrap{max-width:300px}.hero-img-glow{width:220px;height:220px}.hero-img-tag{display:none}}
+    @media(max-width:768px){.hero-img-wrap{max-width:300px}.hero-img-glow{width:220px;height:220px}.hero-img-tag{display:none}.hero-plan-inner{padding:20px}.hero-plan-chart{height:70px}.hero-plan-title{font-size:1.25rem}}
+
+    /* === HERO PLAN MOCKUP === */
+    .hero-plan-mockup{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03) inset;z-index:1;background:var(--surface)}
+    .hero-plan-inner{padding:28px;display:flex;flex-direction:column;gap:16px}
+    .hero-plan-top{display:flex;align-items:center;justify-content:space-between}
+    .hero-plan-logo{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:.75rem;color:var(--white);letter-spacing:.06em}
+    .hero-plan-tag{font-family:'DM Mono',monospace;font-size:.5625rem;letter-spacing:.14em;color:var(--green);background:rgba(200,240,0,.06);border:1px solid rgba(200,240,0,.15);border-radius:100px;padding:3px 10px}
+    .hero-plan-title{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);color:var(--white);text-transform:uppercase;line-height:1;margin:-4px 0 0}
+    .hero-plan-subtitle{font-size:.75rem;color:var(--gray-500);margin-top:-8px}
+    .hero-plan-chart{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:6px}
+    .hero-plan-bar{flex:1;background:linear-gradient(to top,rgba(200,240,0,.25),rgba(200,240,0,.08));border-radius:3px 3px 0 0;min-height:6px;transition:height .8s cubic-bezier(.16,1,.3,1)}
+    .hero-bar-peak{background:linear-gradient(to top,rgba(200,240,0,.5),rgba(200,240,0,.2))}
+    .hero-bar-race{background:linear-gradient(to top,var(--green),rgba(200,240,0,.35));box-shadow:0 0 14px rgba(200,240,0,.15)}
+    .hero-plan-zones{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-plan-zones span{display:flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:.5625rem;color:var(--gray-400);letter-spacing:.04em}
+    .hero-plan-zones i{width:5px;height:5px;border-radius:50%;display:inline-block}
+    .hero-plan-files{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+    .hero-plan-file{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:.625rem;color:var(--gray-400);background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:6px 10px}
 
     /* === FONDATEUR === */
     .founder-note{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-left:2px solid var(--green);border-radius:var(--radius-md);padding:28px 32px;margin-top:32px}
@@ -154,9 +172,60 @@
           <div class="hero-visual" id="hero-visual">
             <div class="hero-img-wrap">
               <div class="hero-img-glow"></div>
-              <div class="hero-img-frame">
-                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=800&q=80&auto=format&fit=crop" alt="Coureur en action avec chaussettes de compression" class="hero-img" loading="eager">
-                <div class="hero-img-overlay"></div>
+              <div class="hero-plan-mockup">
+                <div class="hero-plan-inner">
+                  <div class="hero-plan-top">
+                    <div class="hero-plan-logo">
+                      <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
+                        <line x1="4" y1="25" x2="14" y2="3" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
+                        <line x1="14" y1="3" x2="24" y2="25" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
+                        <polygon points="14,1 17.5,6 10.5,6" fill="var(--green)"/>
+                      </svg>
+                      RUNGEAR
+                    </div>
+                    <span class="hero-plan-tag">16 SEM.</span>
+                  </div>
+                  <h3 class="hero-plan-title">Semi Performer</h3>
+                  <p class="hero-plan-subtitle">Plan semi-marathon · Sub-1h45 / Sub-1h35</p>
+                  <div class="hero-plan-chart">
+                    <div class="hero-plan-bar" style="height:22%"></div>
+                    <div class="hero-plan-bar" style="height:28%"></div>
+                    <div class="hero-plan-bar" style="height:33%"></div>
+                    <div class="hero-plan-bar" style="height:37%"></div>
+                    <div class="hero-plan-bar" style="height:42%"></div>
+                    <div class="hero-plan-bar" style="height:48%"></div>
+                    <div class="hero-plan-bar" style="height:52%"></div>
+                    <div class="hero-plan-bar hero-bar-peak" style="height:60%"></div>
+                    <div class="hero-plan-bar" style="height:55%"></div>
+                    <div class="hero-plan-bar hero-bar-peak" style="height:65%"></div>
+                    <div class="hero-plan-bar" style="height:58%"></div>
+                    <div class="hero-plan-bar hero-bar-peak" style="height:72%"></div>
+                    <div class="hero-plan-bar" style="height:60%"></div>
+                    <div class="hero-plan-bar" style="height:48%"></div>
+                    <div class="hero-plan-bar" style="height:32%"></div>
+                    <div class="hero-plan-bar hero-bar-race" style="height:50%"></div>
+                  </div>
+                  <div class="hero-plan-zones">
+                    <span><i style="background:#3b82f6"></i>EF</span>
+                    <span><i style="background:#22c55e"></i>Endurance</span>
+                    <span><i style="background:#eab308"></i>Seuil</span>
+                    <span><i style="background:#ef4444"></i>VMA</span>
+                  </div>
+                  <div class="hero-plan-files">
+                    <div class="hero-plan-file">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      Plan.pdf
+                    </div>
+                    <div class="hero-plan-file">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                      Zones_FC.xlsx
+                    </div>
+                    <div class="hero-plan-file">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                      Support 30j
+                    </div>
+                  </div>
+                </div>
                 <div class="hero-img-scanline"></div>
               </div>
               <div class="hero-img-badge">

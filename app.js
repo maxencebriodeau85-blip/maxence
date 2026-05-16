@@ -21,7 +21,7 @@ const PRODUCTS = [
     category: 'plans',
     categoryLabel: 'Plan d\'entraînement',
     price: 29,
-    image: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=80&auto=format&fit=crop',
+    image: null,
     badge: 'Digital',
     short: 'Plan semi sub-1h45/1h35. PDF + Excel zones FC + support email 30j.',
     digital: true,
@@ -232,16 +232,112 @@ function initMobileMenu() {
 }
 
 // ============================================================
+// Digital plan mockup (card)
+// ============================================================
+function renderPlanMockupCard() {
+  return `
+    <div class="plan-mockup-card">
+      <div class="plan-mockup-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Semi Performer</span>
+      </div>
+      <div class="plan-mockup-weeks">
+        <div class="plan-mockup-week"><span class="plan-w-num">S1</span><span class="plan-w-bar" style="width:30%"></span></div>
+        <div class="plan-mockup-week"><span class="plan-w-num">S2</span><span class="plan-w-bar" style="width:35%"></span></div>
+        <div class="plan-mockup-week"><span class="plan-w-num">S3</span><span class="plan-w-bar" style="width:42%"></span></div>
+        <div class="plan-mockup-week"><span class="plan-w-num">S4</span><span class="plan-w-bar" style="width:38%"></span></div>
+        <div class="plan-mockup-week"><span class="plan-w-num">S5</span><span class="plan-w-bar" style="width:50%"></span></div>
+        <div class="plan-mockup-week"><span class="plan-w-num">S6</span><span class="plan-w-bar" style="width:55%"></span></div>
+        <div class="plan-mockup-week"><span class="plan-w-num">S7</span><span class="plan-w-bar" style="width:48%"></span></div>
+        <div class="plan-mockup-week plan-w-highlight"><span class="plan-w-num">S8</span><span class="plan-w-bar" style="width:60%"></span></div>
+      </div>
+      <div class="plan-mockup-files">
+        <div class="plan-mockup-file"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Plan.pdf</div>
+        <div class="plan-mockup-file plan-mockup-file-excel"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>Zones_FC.xlsx</div>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// Digital plan mockup (detail page)
+// ============================================================
+function renderPlanMockupDetail() {
+  return `
+    <div class="plan-mockup-detail">
+      <div class="plan-mockup-detail-inner">
+        <div class="pmd-top">
+          <div class="pmd-logo">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+              <line x1="4" y1="25" x2="14" y2="3" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+              <line x1="14" y1="3" x2="24" y2="25" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+              <polygon points="14,1 17.5,6 10.5,6" fill="var(--green)"/>
+            </svg>
+            <span>RUNGEAR</span>
+          </div>
+          <div class="pmd-badge">PDF + EXCEL</div>
+        </div>
+        <h3 class="pmd-title">Semi Performer</h3>
+        <p class="pmd-sub">Plan semi-marathon 16 semaines</p>
+        <div class="pmd-chart">
+          <div class="pmd-chart-label">Volume (km/sem)</div>
+          <div class="pmd-bars">
+            <div class="pmd-bar" style="height:25%"><span>S1</span></div>
+            <div class="pmd-bar" style="height:30%"><span>S2</span></div>
+            <div class="pmd-bar" style="height:35%"><span>S3</span></div>
+            <div class="pmd-bar" style="height:38%"><span>S4</span></div>
+            <div class="pmd-bar" style="height:42%"><span>S5</span></div>
+            <div class="pmd-bar" style="height:48%"><span>S6</span></div>
+            <div class="pmd-bar" style="height:52%"><span>S7</span></div>
+            <div class="pmd-bar pmd-bar-peak" style="height:60%"><span>S8</span></div>
+            <div class="pmd-bar" style="height:55%"><span>S9</span></div>
+            <div class="pmd-bar pmd-bar-peak" style="height:65%"><span>S10</span></div>
+            <div class="pmd-bar" style="height:58%"><span>S11</span></div>
+            <div class="pmd-bar pmd-bar-peak" style="height:70%"><span>S12</span></div>
+            <div class="pmd-bar" style="height:62%"><span>S13</span></div>
+            <div class="pmd-bar" style="height:50%"><span>S14</span></div>
+            <div class="pmd-bar" style="height:35%"><span>S15</span></div>
+            <div class="pmd-bar pmd-bar-race" style="height:45%"><span>J</span></div>
+          </div>
+        </div>
+        <div class="pmd-zones">
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#3b82f6"></span>Z1 EF</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#22c55e"></span>Z2 Endurance</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#eab308"></span>Z3 Seuil</div>
+          <div class="pmd-zone"><span class="pmd-zone-dot" style="background:#ef4444"></span>Z4 VMA</div>
+        </div>
+        <div class="pmd-files">
+          <div class="pmd-file">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div><strong>Plan.pdf</strong><span>16 semaines détaillées</span></div>
+          </div>
+          <div class="pmd-file pmd-file-xl">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <div><strong>Zones_FC.xlsx</strong><span>Calcul auto FCmax → zones</span></div>
+          </div>
+          <div class="pmd-file pmd-file-mail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div><strong>Support email</strong><span>30 jours inclus</span></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ============================================================
 // Render product card
 // ============================================================
 function renderProductCard(product) {
   const badge = product.badge ? `<div class="product-badge">${product.badge}</div>` : '';
+  const imageContent = product.digital && !product.image
+    ? renderPlanMockupCard()
+    : `<img src="${product.image}" alt="${product.name}" loading="lazy" width="400" height="400">`;
+  const stockText = product.digital ? 'Téléchargement immédiat' : 'En stock';
   return `
-    <a href="produit.html?id=${product.id}" class="product-card stagger-reveal">
-      <div class="product-image">
+    <a href="produit.html?id=${product.id}" class="product-card stagger-reveal${product.digital ? ' product-card-digital' : ''}">
+      <div class="product-image${product.digital ? ' product-image-digital' : ''}">
         ${badge}
-        <div class="stock-tag"><span class="stock-dot"></span>En stock</div>
-        <img src="${product.image}" alt="${product.name}" loading="lazy" width="400" height="400">
+        <div class="stock-tag"><span class="stock-dot"></span>${stockText}</div>
+        ${imageContent}
       </div>
       <div class="product-body">
         <span class="product-category">${product.categoryLabel}</span>
@@ -377,8 +473,8 @@ function initProductDetail() {
       <span style="color:var(--black);">${product.name}</span>
     </nav>
     <div class="product-detail-grid">
-      <div class="product-detail-image">
-        <img src="${product.image}" alt="${product.name}" width="600" height="600">
+      <div class="product-detail-image${product.digital && !product.image ? ' product-detail-image-digital' : ''}">
+        ${product.digital && !product.image ? renderPlanMockupDetail() : `<img src="${product.image}" alt="${product.name}" width="600" height="600">`}
       </div>
       <div class="product-detail-body">
         <span class="product-category" style="color:var(--gray-500);">${product.categoryLabel}</span>
@@ -560,8 +656,10 @@ function initCart() {
       const lineTotal = product.price * item.quantity;
       return `
         <div class="cart-item" data-id="${item.id}" data-variant="${item.variant}">
-          <div class="cart-item-image">
-            <img src="${product.image}" alt="${product.name}" loading="lazy" width="120" height="120">
+          <div class="cart-item-image${product.digital && !product.image ? ' cart-item-image-digital' : ''}">
+            ${product.digital && !product.image
+              ? `<div class="cart-plan-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF</span></div>`
+              : `<img src="${product.image}" alt="${product.name}" loading="lazy" width="120" height="120">`}
           </div>
           <div class="cart-item-info">
             <span class="cart-item-name">${product.name}</span>
