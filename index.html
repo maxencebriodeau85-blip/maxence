@@ -27,42 +27,42 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* === HERO IMAGE (hero) === */
-    .hero-img-wrap{position:relative;max-width:460px;width:100%;margin:0 auto}
-    .hero-img-glow{position:absolute;top:50%;left:50%;width:360px;height:360px;background:radial-gradient(circle,rgba(184,230,0,.06),transparent 70%);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:imgGlow 4s ease-in-out infinite;z-index:0}
-    @keyframes imgGlow{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.08)}}
-    .hero-img-frame{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--gray-700);box-shadow:0 24px 80px rgba(0,0,0,.5);z-index:1}
-    .hero-img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform 6s ease}
+    /* === HERO IMAGE === */
+    .hero-img-wrap{position:relative;max-width:440px;width:100%;margin:0 auto}
+    .hero-img-glow{position:absolute;top:50%;left:50%;width:380px;height:380px;background:radial-gradient(circle,rgba(200,240,0,.04),transparent 65%);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:imgGlow 5s ease-in-out infinite;z-index:0}
+    @keyframes imgGlow{0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(1)}50%{opacity:.8;transform:translate(-50%,-50%) scale(1.06)}}
+    .hero-img-frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03) inset;z-index:1}
+    .hero-img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform 8s cubic-bezier(0.2,0.8,0.2,1)}
     .hero-img-frame:hover .hero-img{transform:scale(1.04)}
-    .hero-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(19,19,22,.7) 100%);pointer-events:none}
-    .hero-img-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;opacity:.5}
-    .hero-img-badge{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(19,19,22,.88);border:1px solid var(--gray-700);border-radius:100px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--green);backdrop-filter:blur(8px);white-space:nowrap}
-    .hero-img-badge-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:dotPulse 2s infinite;flex-shrink:0}
-    .hero-img-tag{position:absolute;z-index:2;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;color:rgba(184,230,0,.35);text-transform:uppercase;writing-mode:vertical-rl}
+    .hero-img-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(15,15,18,.75) 100%);pointer-events:none}
+    .hero-img-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);pointer-events:none;opacity:.4}
+    .hero-img-badge{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(15,15,18,.85);border:1px solid rgba(255,255,255,.08);border-radius:100px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--green);backdrop-filter:blur(12px);white-space:nowrap}
+    .hero-img-badge-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:dotPulse 2.5s infinite;flex-shrink:0}
+    .hero-img-tag{position:absolute;z-index:2;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;color:rgba(200,240,0,.25);text-transform:uppercase;writing-mode:vertical-rl}
     .hero-img-tag-left{left:-8px;top:50%;transform:translateY(-50%) rotate(180deg)}
     .hero-img-tag-right{right:-8px;top:50%;transform:translateY(-50%)}
-    @media(max-width:768px){.hero-img-wrap{max-width:320px}.hero-img-glow{width:240px;height:240px}.hero-img-tag{display:none}}
+    @media(max-width:768px){.hero-img-wrap{max-width:300px}.hero-img-glow{width:220px;height:220px}.hero-img-tag{display:none}}
 
-    /* === NOTE FONDATEUR === */
-    .founder-note{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;background:var(--surface-raised);border:.5px solid var(--gray-700);border-left:2px solid var(--green);border-radius:4px;padding:32px 36px;margin-top:24px}
-    .founder-avatar{width:48px;height:48px;border-radius:2px;border:.5px solid var(--gray-700);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.06em;color:var(--white);flex-shrink:0}
-    .founder-quote{font-size:14px;font-weight:300;color:var(--gray-400);line-height:1.75;font-style:italic;margin-bottom:14px}
+    /* === FONDATEUR === */
+    .founder-note{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-left:2px solid var(--green);border-radius:var(--radius-md);padding:28px 32px;margin-top:32px}
+    .founder-avatar{width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.06em;color:var(--white);flex-shrink:0;background:rgba(200,240,0,.05)}
+    .founder-quote{font-size:0.875rem;font-weight:300;color:var(--gray-400);line-height:1.8;font-style:italic;margin-bottom:12px}
     .founder-sig{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--gray-500);text-transform:uppercase}
     .founder-sig span{color:var(--gray-400)}
     @media(max-width:640px){.founder-note{grid-template-columns:1fr}.founder-avatar{display:none}}
 
     /* === FAQ ACCORDÉON === */
-    .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;font-size:14px;font-weight:300;color:var(--gray-400);line-height:1.7;padding:0}
-    .faq-item.open .faq-answer{max-height:200px;padding-bottom:18px}
-    .faq-question{width:100%;background:transparent;border:none;border-bottom:.5px solid var(--gray-700);padding:18px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;text-align:left;gap:16px}
-    .faq-icon{font-size:18px;color:var(--gray-500);transition:transform .2s,color .2s;flex-shrink:0;font-family:monospace}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;font-size:0.875rem;font-weight:300;color:var(--gray-400);line-height:1.75;padding:0 20px}
+    .faq-item.open .faq-answer{max-height:200px;padding:0 20px 18px}
+    .faq-question{width:100%;background:transparent;border:none;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:400;text-align:left;gap:16px;transition:color .2s}
+    .faq-icon{font-size:18px;color:var(--gray-500);transition:transform .25s,color .25s;flex-shrink:0;font-family:monospace}
     .faq-item.open .faq-icon{transform:rotate(45deg);color:var(--green)}
     .faq-item.open .faq-question{color:var(--green)}
 
     /* === HERO BADGE PULSANT === */
     .hero-badge{font-family:'DM Mono',monospace}
-    .hero-badge-dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:dotPulse 2s infinite;flex-shrink:0}
-    @keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--green)}50%{opacity:.7;box-shadow:0 0 0 6px transparent}}
+    .hero-badge-dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:dotPulse 2.5s infinite;flex-shrink:0}
+    @keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(200,240,0,.4)}50%{opacity:.6;box-shadow:0 0 0 8px transparent}}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"RunGear France","url":"https://rungear.fr","logo":"https://rungear.fr/apple-touch-icon.png","description":"Plan semi-marathon et accessoires running pour coureurs exigeants. Conçu en Vendée.","email":"contact@rungear.fr","foundingDate":"2024","founder":{"@type":"Person","name":"Maxence Briodeau"},"address":{"@type":"PostalAddress","addressCountry":"FR","addressRegion":"Vendée"}}
