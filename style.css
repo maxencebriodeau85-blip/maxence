@@ -1769,6 +1769,140 @@ body {
   background: rgba(184, 230, 0, 0.05);
 }
 
+/* ===== Value Stack (product detail) ===== */
+.value-stack {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.value-stack-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.9375rem;
+  color: var(--gray-700);
+}
+.value-stack-price {
+  color: var(--gray-400);
+  text-decoration: line-through;
+  font-size: 0.875rem;
+}
+.value-stack-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--gray-200);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--black);
+}
+.value-stack-total s {
+  color: var(--gray-400);
+  font-weight: 400;
+  margin-right: 6px;
+}
+.value-stack-total strong {
+  color: var(--green-dark);
+}
+
+/* ===== Payment badges ===== */
+.payment-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-100);
+}
+.payment-badges svg {
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+.payment-label {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-left: 4px;
+}
+
+/* ===== Free shipping progress bar (cart) ===== */
+.shipping-bar {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+.shipping-bar-track {
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.shipping-bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.shipping-bar-text {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+  text-align: center;
+}
+.shipping-bar-text strong {
+  color: var(--black);
+}
+.shipping-bar-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(184, 230, 0, 0.08);
+  border-color: rgba(184, 230, 0, 0.2);
+}
+.shipping-bar-done svg {
+  color: var(--green-dark);
+  flex-shrink: 0;
+}
+.shipping-bar-done .shipping-bar-text {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* ===== Checkout trust badges ===== */
+.checkout-trust {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-200);
+}
+.checkout-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+.checkout-trust-item svg {
+  color: var(--green-dark);
+  flex-shrink: 0;
+}
+
+/* ===== Hero micro-copy ===== */
+.hero-micro {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--gray-500);
+  margin-top: 20px;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {
   .product-grid { grid-template-columns: repeat(2, 1fr); }

@@ -249,7 +249,7 @@ function renderProductCard(product) {
         <p class="product-meta">${product.short}</p>
         <div class="product-footer">
           <span class="product-price">${product.price}€</span>
-          <span class="btn btn-ghost" style="padding:8px 16px;font-size:0.8125rem;">Voir
+          <span class="btn btn-ghost" style="padding:8px 16px;font-size:0.8125rem;">Découvrir
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </span>
         </div>
@@ -404,9 +404,24 @@ function initProductDetail() {
             <tbody>${product.sizeGuide.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
           </table>
         </div>` : ''}
+        ${product.digital ? `
+        <div class="value-stack">
+          <div class="value-stack-row"><span>Plan PDF 16 semaines</span><span class="value-stack-price">19€</span></div>
+          <div class="value-stack-row"><span>Calculateur Excel zones FC</span><span class="value-stack-price">15€</span></div>
+          <div class="value-stack-row"><span>Support email 30 jours</span><span class="value-stack-price">25€</span></div>
+          <div class="value-stack-total"><span>Total</span><span><s>59€</s> <strong>${product.price}€</strong></span></div>
+        </div>` : ''}
         <div class="product-detail-actions">
           <button class="btn btn-black btn-lg" id="add-to-cart" style="flex:1;min-width:200px;">Ajouter au panier</button>
-          <button class="btn btn-green btn-lg" id="buy-now" style="flex:1;min-width:200px;">Acheter maintenant</button>
+          <button class="btn btn-green btn-lg" id="buy-now" style="flex:1;min-width:200px;">${product.digital ? 'Obtenir mon plan' : 'Commander maintenant'}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <div class="payment-badges">
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="4" fill="#1A1F71"/><text x="18" y="15" text-anchor="middle" fill="white" font-size="8" font-weight="bold" font-family="sans-serif">VISA</text></svg>
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="4" fill="#252525"/><circle cx="14" cy="12" r="7" fill="#EB001B"/><circle cx="22" cy="12" r="7" fill="#F79E1B"/><path d="M18 6.8a7 7 0 0 1 0 10.4 7 7 0 0 1 0-10.4z" fill="#FF5F00"/></svg>
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="4" fill="#000"/><text x="18" y="15" text-anchor="middle" fill="white" font-size="7" font-weight="500" font-family="sans-serif">Pay</text></svg>
+          <span class="payment-label">Paiement sécurisé</span>
         </div>
         <div class="product-detail-info">
           <div class="info-line">
@@ -539,9 +554,22 @@ function initCart() {
     const total = cart.total();
     const shipping = total >= 50 ? 0 : 4.90;
     const finalTotal = total + shipping;
+    const freeShipRemaining = Math.max(0, 50 - total);
+    const freeShipPct = Math.min(100, (total / 50) * 100);
+
+    const shippingBar = freeShipRemaining > 0
+      ? `<div class="shipping-bar">
+          <div class="shipping-bar-track"><div class="shipping-bar-fill" style="width:${freeShipPct}%"></div></div>
+          <p class="shipping-bar-text">Plus que <strong>${freeShipRemaining.toFixed(2)}€</strong> pour la livraison offerte</p>
+        </div>`
+      : `<div class="shipping-bar shipping-bar-done">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <p class="shipping-bar-text">Livraison offerte !</p>
+        </div>`;
 
     root.innerHTML = `
       <h1>Ton panier</h1>
+      ${shippingBar}
       <div class="cart-grid">
         <div class="cart-items">${itemsHtml}</div>
         <aside class="cart-summary">
@@ -552,17 +580,26 @@ function initCart() {
           </div>
           <div class="summary-line">
             <span>Livraison</span>
-            <span>${shipping === 0 ? 'Offerte' : shipping.toFixed(2) + '€'}</span>
+            <span>${shipping === 0 ? '<span style="color:var(--green-dark);font-weight:600;">Offerte</span>' : shipping.toFixed(2) + '€'}</span>
           </div>
           <div class="summary-total">
             <span>Total</span>
             <span>${finalTotal.toFixed(2)}€</span>
           </div>
           <button class="btn btn-green btn-lg btn-block" id="checkout-btn" style="margin-top:24px;">
-            Passer la commande
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Finaliser ma commande
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </button>
-          <p class="checkout-note">Paiement sécurisé via Stripe.<br>Visa, Mastercard, Apple Pay, Google Pay acceptés.</p>
+          <div class="checkout-trust">
+            <div class="checkout-trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Paiement sécurisé Stripe
+            </div>
+            <div class="checkout-trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Retour gratuit 14 jours
+            </div>
+          </div>
         </aside>
       </div>
     `;
