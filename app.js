@@ -451,6 +451,37 @@ function initProductDetail() {
         <p>${product.advice}</p>
       </div>
     </div>
+    <div class="pour-qui">
+      <h3>${product.digital ? 'Ce plan est fait pour toi si…' : 'Ce produit est fait pour toi si…'}</h3>
+      <ul>
+        ${product.digital ? `
+          <li>Tu vises un semi-marathon en sub-1h45 ou sub-1h35</li>
+          <li>Tu es capable de courir 1h sans t'arrêter</li>
+          <li>Tu veux un plan structuré avec des zones FC précises, pas un PDF générique</li>
+          <li>Tu cherches un accompagnement email pendant ta prépa</li>
+        ` : product.id === 'chaussettes-compression' ? `
+          <li>Tu cours 3+ fois par semaine et tu veux protéger tes pieds</li>
+          <li>Tu fais des sorties longues (+15 km) et tu veux favoriser le retour veineux</li>
+          <li>Tu en as marre des ampoules après tes fractionnés</li>
+        ` : product.id === 'casquette-rungear' ? `
+          <li>Tu cours en extérieur été comme hiver et tu veux une protection solaire légère</li>
+          <li>Tu transpires beaucoup et tu cherches un bandeau intégré efficace</li>
+          <li>Tu veux une casquette qui ne bouge pas en course</li>
+        ` : product.id === 'cache-cou-rungear' ? `
+          <li>Tu cours tôt le matin ou en hiver et tu veux protéger ton cou</li>
+          <li>Tu cherches un accessoire polyvalent (cou, tête, poignet)</li>
+          <li>Tu veux un tissu respirant qui sèche vite après l'effort</li>
+        ` : product.id === 'short-2en1' ? `
+          <li>Tu fais des sorties longues et tu veux éviter les irritations</li>
+          <li>Tu as besoin d'une poche zippée pour ton téléphone</li>
+          <li>Tu cherches un short léger et confortable pour le semi-marathon</li>
+        ` : `
+          <li>Tu cours régulièrement et tu veux du matériel de qualité</li>
+          <li>Tu cherches des accessoires testés sur le terrain par un coureur</li>
+        `}
+      </ul>
+      ${product.digital ? '<p style="margin-top:12px;font-size:0.8125rem;color:var(--gray-400);">Tu hésites ? <a href="index.html#faq" style="color:var(--green-dark);text-decoration:underline;">Consulte la FAQ</a> ou <a href="index.html#contact" style="color:var(--green-dark);text-decoration:underline;">écris-nous</a>.</p>' : '<p style="margin-top:12px;font-size:0.8125rem;color:var(--gray-400);">Voir aussi le <a href="produit.html?id=semi-performer" style="color:var(--green-dark);text-decoration:underline;">plan Semi Performer</a> pour compléter ton équipement.</p>'}
+    </div>
     ${(() => {
       const related = PRODUCTS.filter(p => p.id !== product.id);
       if (!related.length) return '';
