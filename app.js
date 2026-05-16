@@ -508,14 +508,6 @@ function initProductDetail() {
           <li>Tu es capable de courir 1h sans t'arrêter</li>
           <li>Tu veux un plan structuré avec des zones FC précises, pas un PDF générique</li>
           <li>Tu cherches un accompagnement email pendant ta prépa</li>
-        ` : product.id === 'chaussettes-compression' ? `
-          <li>Tu cours 3+ fois par semaine et tu veux protéger tes pieds</li>
-          <li>Tu fais des sorties longues (+15 km) et tu veux favoriser le retour veineux</li>
-          <li>Tu en as marre des ampoules après tes fractionnés</li>
-        ` : product.id === 'casquette-rungear' ? `
-          <li>Tu cours en extérieur été comme hiver et tu veux une protection solaire légère</li>
-          <li>Tu transpires beaucoup et tu cherches un bandeau intégré efficace</li>
-          <li>Tu veux une casquette qui ne bouge pas en course</li>
         ` : product.id === 'cache-cou-rungear' ? `
           <li>Tu cours tôt le matin ou en hiver et tu veux protéger ton cou</li>
           <li>Tu cherches un accessoire polyvalent (cou, tête, poignet)</li>
