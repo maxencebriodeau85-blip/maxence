@@ -56,7 +56,7 @@ const PRODUCTS = [
     ],
     advice: 'Indispensable pour tes sorties matinales ou hivernales. Se porte de multiples façons selon tes besoins. Lavage machine 30°C.',
     variants: { type: 'Couleur', options: ['Noir'] },
-    featured: false
+    featured: true
   },
   {
     id: 'short-2en1',
@@ -366,7 +366,7 @@ function initProductDetail() {
       <div style="text-align:center;padding:80px 0;">
         <h1 style="font-size:2rem;margin-bottom:16px;">Produit introuvable</h1>
         <p style="color:var(--gray-500);margin-bottom:32px;">Le produit que tu cherches n'existe pas ou n'est plus disponible.</p>
-        <a href="produits.html" class="btn btn-black">Voir tous les produits</a>
+        <a href="produits.html" class="btn btn-outline">Voir tous les produits</a>
       </div>`;
     return;
   }
@@ -423,7 +423,7 @@ function initProductDetail() {
       <span>/</span>
       <a href="produits.html">Produits</a>
       <span>/</span>
-      <span style="color:var(--black);">${product.name}</span>
+      <span style="color:var(--white);">${product.name}</span>
     </nav>
     <div class="product-detail-grid">
       <div class="product-detail-image${product.digital && !product.image ? ' product-detail-image-digital' : ''}">
@@ -461,7 +461,7 @@ function initProductDetail() {
           <div class="value-stack-total"><span>Total</span><span><s>59€</s> <strong>${product.price}€</strong></span></div>
         </div>` : ''}
         <div class="product-detail-actions">
-          <button class="btn btn-black btn-lg" id="add-to-cart" style="flex:1;min-width:200px;">Ajouter au panier</button>
+          <button class="btn btn-outline btn-lg" id="add-to-cart" style="flex:1;min-width:200px;">Ajouter au panier</button>
           <button class="btn btn-green btn-lg" id="buy-now" style="flex:1;min-width:200px;">${product.digital ? 'Obtenir mon plan' : 'Commander maintenant'}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
@@ -590,7 +590,7 @@ function initCart() {
           <div class="cart-empty-icon">&#128722;</div>
           <h2>Ton panier est vide</h2>
           <p>Ajoute des produits pour passer commande.</p>
-          <a href="produits.html" class="btn btn-black btn-lg">Voir les produits</a>
+          <a href="produits.html" class="btn btn-outline btn-lg">Voir les produits</a>
         </div>`;
       return;
     }
@@ -970,8 +970,8 @@ function handleNewsletter(form) {
   const btn = form.querySelector('button');
   const input = form.querySelector('input');
   btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Inscrit !';
-  btn.style.background = '#22c55e';
-  btn.style.color = '#fff';
+  btn.style.background = 'var(--green)';
+  btn.style.color = 'var(--black)';
   input.disabled = true;
   input.style.opacity = '0.5';
 }

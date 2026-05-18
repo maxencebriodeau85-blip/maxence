@@ -22,10 +22,10 @@
   --surface-raised: #1E1E22;
   --font-display: 'Bebas Neue', 'Impact', sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-  --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
-  --shadow-lg: 0 16px 48px rgba(0,0,0,0.08);
-  --shadow-glow: 0 0 24px rgba(200, 240, 0, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.45);
+  --shadow-glow: 0 0 24px rgba(200, 240, 0, 0.15);
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -690,9 +690,7 @@ body {
 }
 
 #featured-products {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 900px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
 
@@ -803,7 +801,7 @@ body {
 
 .product-meta {
   font-size: 0.875rem;
-  color: var(--gray-500);
+  color: var(--gray-400);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -893,7 +891,7 @@ body {
 }
 
 .trust-desc {
-  color: var(--gray-500);
+  color: var(--gray-400);
   font-size: 0.9375rem;
   line-height: 1.6;
 }
@@ -2259,7 +2257,7 @@ body {
 }
 .testimonial-text {
   font-size: 0.9375rem;
-  color: var(--gray-500);
+  color: var(--gray-400);
   line-height: 1.7;
   font-style: italic;
   flex: 1;
@@ -2360,7 +2358,7 @@ body {
 
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid, #featured-products { grid-template-columns: repeat(2, 1fr); }
   .trust-grid { grid-template-columns: 1fr; }
   .proof-grid { grid-template-columns: repeat(2, 1fr); }
   .testimonials-grid { grid-template-columns: 1fr; }
@@ -2427,7 +2425,7 @@ body {
   .hero::before { animation: none; }
   .marquee-track { animation: none; }
   .hero-img-glow { animation: none; }
-  .hero-img-frame:hover .hero-img { transform: none; }
+  .hero-plan-mockup:hover { transform: none; }
   .hero-badge-dot { animation: none; }
   .scroll-cue-line { animation: none; opacity: 1; }
   .btn-green::after { display: none; }
