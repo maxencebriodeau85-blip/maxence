@@ -500,63 +500,52 @@ body {
   position: relative;
 }
 
-/* ===== Marquee ticker ===== */
-.marquee {
+/* ===== Hero highlights bar ===== */
+.hero-highlights {
   border-top: 1px solid rgba(255, 255, 255, 0.04);
-  overflow: hidden;
   position: relative;
   z-index: 2;
+  padding: 20px 0;
 }
 
-.marquee::before,
-.marquee::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 80px;
-  z-index: 2;
-  pointer-events: none;
+.hero-highlights-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
-.marquee::before {
-  left: 0;
-  background: linear-gradient(to right, var(--black) 10%, transparent);
-}
-
-.marquee::after {
-  right: 0;
-  background: linear-gradient(to left, var(--black) 10%, transparent);
-}
-
-.marquee-track {
+.hero-highlight {
   display: flex;
   align-items: center;
-  gap: 0;
-  animation: marqueeScroll 25s linear infinite;
-  width: max-content;
-  padding: 18px 0;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-base), background var(--transition-base);
 }
 
-.marquee-item {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+.hero-highlight:hover {
+  border-color: rgba(200, 240, 0, 0.2);
+  background: rgba(200, 240, 0, 0.03);
+}
+
+.hero-highlight svg {
+  flex-shrink: 0;
+}
+
+.hero-highlight span {
+  font-size: 0.8125rem;
   color: var(--gray-400);
-  white-space: nowrap;
-  text-transform: uppercase;
+  line-height: 1.3;
 }
 
-.marquee-sep {
-  color: var(--green);
-  opacity: 0.4;
-  padding: 0 20px;
-  font-size: 0.75rem;
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.hero-highlight strong {
+  color: var(--white);
+  font-weight: 600;
 }
 
 /* ===== Cursor spotlight ===== */
@@ -2378,7 +2367,9 @@ body {
   .hero-badge { margin-left: auto; margin-right: auto; }
   .hero-ctas { justify-content: center; }
   .hero-visual { order: -1; }
-  .marquee-item { font-size: 0.625rem; letter-spacing: 0.12em; }
+  .hero-highlights-inner { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero-highlight { padding: 10px 14px; }
+  .hero-highlight span { font-size: 0.75rem; }
   .hero-subtitle { max-width: 100%; }
   .section { padding: 72px 0; }
   .section-title { font-size: 2.25rem; }
@@ -2411,7 +2402,7 @@ body {
   .section-title { font-size: 1.875rem; }
   .hero-ctas { flex-direction: column; align-items: stretch; }
   .btn { width: 100%; }
-  .marquee-sep { padding: 0 12px; }
+  .hero-highlights-inner { grid-template-columns: 1fr 1fr; }
   .testimonial-card { padding: 24px; }
   .pour-qui { padding: 20px; }
 }
@@ -2423,7 +2414,6 @@ body {
   .reveal { opacity: 1; transform: none; }
   .product-card.stagger-reveal { opacity: 1; transform: none; }
   .hero::before { animation: none; }
-  .marquee-track { animation: none; }
   .hero-img-glow { animation: none; }
   .hero-plan-mockup:hover { transform: none; }
   .hero-badge-dot { animation: none; }

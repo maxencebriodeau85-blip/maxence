@@ -977,19 +977,6 @@ function handleNewsletter(form) {
 }
 
 // ============================================================
-// Marquee pause on hover
-// ============================================================
-function initMarquee() {
-  const marquee = document.querySelector('.marquee');
-  if (!marquee) return;
-  const track = marquee.querySelector('.marquee-track');
-  if (!track) return;
-
-  marquee.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
-  marquee.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
-}
-
-// ============================================================
 // Init on DOM ready
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -1003,7 +990,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroAnimations();
   initHeroImageAnimation();
   initCursorSpotlight();
-  initMarquee();
   initBackToTop();
   initNavbarScroll();
   initSectionParallax();
