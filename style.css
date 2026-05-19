@@ -2362,11 +2362,11 @@ body {
   .nav-links { display: none; }
   .hamburger { display: flex; }
   .hero { padding: 48px 0 0; min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; text-align: center; }
   .hero-content { max-width: 100%; }
   .hero-badge { margin-left: auto; margin-right: auto; }
   .hero-ctas { justify-content: center; }
-  .hero-visual { order: -1; }
+  .hero-visual { max-width: 320px; margin: 0 auto; }
   .hero-highlights-inner { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero-highlight { padding: 10px 14px; }
   .hero-highlight span { font-size: 0.75rem; }
