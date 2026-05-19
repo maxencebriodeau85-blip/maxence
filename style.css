@@ -2362,18 +2362,18 @@ body {
   .nav-links { display: none; }
   .hamburger { display: flex; }
   .hero { padding: 48px 0 0; min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; text-align: center; }
   .hero-content { max-width: 100%; }
   .hero-badge { margin-left: auto; margin-right: auto; }
   .hero-ctas { justify-content: center; }
-  .hero-visual { max-width: 320px; margin: 0 auto; }
+  .hero-visual { max-width: 240px; margin: 0 auto; }
   .hero-highlights-inner { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero-highlight { padding: 10px 14px; }
   .hero-highlight span { font-size: 0.75rem; }
   .hero-subtitle { max-width: 100%; }
   .section { padding: 72px 0; }
   .section-title { font-size: 2.25rem; }
-  .product-grid { grid-template-columns: 1fr; gap: 20px; }
+  .product-grid, #featured-products { grid-template-columns: 1fr; gap: 20px; }
   .testimonials-grid { gap: 16px; }
   .catalog-header h1 { font-size: 2rem; }
   .product-detail-title { font-size: 1.75rem; }
