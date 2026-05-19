@@ -29,15 +29,6 @@
   <style>
     /* === HERO IMAGE === */
     .hero-img-wrap{position:relative;max-width:440px;width:100%;margin:0 auto}
-    .hero-img-glow{position:absolute;top:50%;left:50%;width:380px;height:380px;background:radial-gradient(circle,rgba(200,240,0,.04),transparent 65%);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:imgGlow 5s ease-in-out infinite;z-index:0}
-    @keyframes imgGlow{0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(1)}50%{opacity:.8;transform:translate(-50%,-50%) scale(1.06)}}
-    .hero-img-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.02) 2px,rgba(0,0,0,.02) 4px);pointer-events:none;opacity:.4}
-    .hero-img-badge{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(15,15,18,.85);border:1px solid rgba(255,255,255,.08);border-radius:100px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;color:var(--green);backdrop-filter:blur(12px);white-space:nowrap}
-    .hero-img-badge-dot{width:5px;height:5px;background:var(--green);border-radius:50%;animation:dotPulse 2.5s infinite;flex-shrink:0}
-    .hero-img-tag{position:absolute;z-index:2;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.16em;color:rgba(200,240,0,.25);text-transform:uppercase;writing-mode:vertical-rl}
-    .hero-img-tag-left{left:-8px;top:50%;transform:translateY(-50%) rotate(180deg)}
-    .hero-img-tag-right{right:-8px;top:50%;transform:translateY(-50%)}
-    @media(max-width:768px){.hero-img-wrap{max-width:220px}.hero-img-glow{width:180px;height:180px}.hero-img-tag{display:none}.hero-img-badge{display:none}.hero-plan-inner{padding:14px;gap:10px}.hero-plan-chart{height:50px}.hero-plan-title{font-size:1rem}.hero-plan-subtitle{font-size:.6rem;margin-top:-6px}.hero-plan-top{margin-bottom:-4px}.hero-plan-logo{font-size:.65rem}.hero-plan-tag{font-size:.5rem;padding:2px 8px}.hero-plan-zones{gap:5px}.hero-plan-zones span{font-size:.45rem}.hero-plan-files{gap:3px;margin-top:0}.hero-plan-file{padding:3px 6px;font-size:.5rem}}
 
     /* === HERO PLAN MOCKUP === */
     .hero-plan-mockup{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03) inset;z-index:1;background:var(--surface)}
@@ -167,7 +158,6 @@
           </div>
           <div class="hero-visual" id="hero-visual">
             <div class="hero-img-wrap">
-              <div class="hero-img-glow"></div>
               <div class="hero-plan-mockup">
                 <div class="hero-plan-inner">
                   <div class="hero-plan-top">
@@ -222,14 +212,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="hero-img-scanline"></div>
               </div>
-              <div class="hero-img-badge">
-                <span class="hero-img-badge-dot"></span>
-                PDF + EXCEL + SUPPORT 30J
-              </div>
-              <div class="hero-img-tag hero-img-tag-left">SUB-1H45</div>
-              <div class="hero-img-tag hero-img-tag-right">~40 KM/SEM</div>
             </div>
           </div>
         </div>

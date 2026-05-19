@@ -816,33 +816,14 @@ function initHeroImageAnimation() {
   if (!wrap || typeof gsap === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const tl = gsap.timeline({ delay: 0.2 });
-
-  tl.from('.hero-plan-mockup', {
+  gsap.from('.hero-plan-mockup', {
     opacity: 0,
     y: 50,
     scale: 0.92,
     duration: 1,
-    ease: 'power3.out'
-  })
-  .from('.hero-img-glow', {
-    opacity: 0,
-    scale: 0.5,
-    duration: 0.8,
-    ease: 'power2.out'
-  }, '-=0.6')
-  .from('.hero-img-badge', {
-    opacity: 0,
-    y: 20,
-    duration: 0.5,
-    ease: 'power2.out'
-  }, '-=0.3')
-  .from('.hero-img-tag', {
-    opacity: 0,
-    duration: 0.6,
-    stagger: 0.15,
-    ease: 'power2.out'
-  }, '-=0.3');
+    ease: 'power3.out',
+    delay: 0.2
+  });
 }
 
 // ============================================================
@@ -891,26 +872,6 @@ function initHeroAnimations() {
   }
 }
 
-// ============================================================
-// Cursor spotlight on hero
-// ============================================================
-function initCursorSpotlight() {
-  const hero = document.getElementById('hero');
-  if (!hero || window.matchMedia('(pointer: coarse)').matches) return;
-
-  const spot = document.createElement('div');
-  spot.className = 'cursor-spot';
-  hero.appendChild(spot);
-
-  hero.addEventListener('mousemove', (e) => {
-    const rect = hero.getBoundingClientRect();
-    spot.style.left = (e.clientX - rect.left) + 'px';
-    spot.style.top = (e.clientY - rect.top) + 'px';
-  });
-
-  hero.addEventListener('mouseenter', () => spot.style.opacity = '1');
-  hero.addEventListener('mouseleave', () => spot.style.opacity = '0');
-}
 
 // ============================================================
 // Back to top button
@@ -989,7 +950,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealOnScroll();
   initHeroAnimations();
   initHeroImageAnimation();
-  initCursorSpotlight();
   initBackToTop();
   initNavbarScroll();
   initSectionParallax();
