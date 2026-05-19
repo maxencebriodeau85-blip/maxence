@@ -920,7 +920,7 @@ function initBackToTop() {
   if (!btn) return;
 
   window.addEventListener('scroll', () => {
-    btn.classList.toggle('visible', window.scrollY > 400);
+    btn.classList.toggle('visible', window.scrollY > 800);
   }, { passive: true });
 
   btn.addEventListener('click', () => {
