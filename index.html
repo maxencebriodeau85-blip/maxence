@@ -2,526 +2,164 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RunGear France — Plan semi-marathon + accessoires running</title>
-  <meta name="description" content="Semi Performer : plan semi-marathon sub-1h45/1h35 — PDF + Excel zones FC auto + support email 30j. Short 2-en-1, cache-cou running.">
-  <meta property="og:title" content="RunGear France — Plan semi-marathon + accessoires running">
-  <meta property="og:description" content="Semi Performer : plan semi sub-1h45/1h35 — PDF + Excel zones FC auto + support email 30j — 29€.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RunGear France — Plan semi-marathon en zones de fréquence cardiaque</title>
+  <meta name="description" content="Semi Performer : plan semi-marathon de 16 semaines prévu sur tes zones de fréquence cardiaque, avec deux objectifs : 1h45 ou 1h35. Calcule tes zones gratuitement.">
+  <link rel="canonical" href="https://rungear.fr/">
+  <meta property="og:title" content="RunGear France — Plan semi-marathon en zones de fréquence cardiaque">
+  <meta property="og:description" content="Semi Performer : plan semi-marathon de 16 semaines prévu sur tes zones de fréquence cardiaque, avec deux objectifs : 1h45 ou 1h35. Calcule tes zones gratuitement.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rungear.fr/">
-  <meta property="og:image" content="https://rungear.fr/apple-touch-icon.png">
+  <meta property="og:image" content="https://rungear.fr/images/og-rungear.png">
   <meta property="og:site_name" content="RunGear France">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RunGear France — Plan semi-marathon + accessoires running">
-  <meta name="twitter:description" content="Semi Performer : plan semi sub-1h45/1h35 — PDF + Excel zones FC auto + support email 30j — 29€.">
-  <meta name="twitter:image" content="https://rungear.fr/apple-touch-icon.png">
-  <link rel="canonical" href="https://rungear.fr/">
-  <meta name="theme-color" content="#0F0F12">
-  <meta name="robots" content="index, follow">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%23C8F000'/><path d='M10 28L20 10L30 24' stroke='%230A0A0A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+  <meta name="twitter:title" content="RunGear France — Plan semi-marathon en zones de fréquence cardiaque">
+  <meta name="twitter:description" content="Semi Performer : plan semi-marathon de 16 semaines prévu sur tes zones de fréquence cardiaque, avec deux objectifs : 1h45 ou 1h35. Calcule tes zones gratuitement.">
+  <meta name="twitter:image" content="https://rungear.fr/images/og-rungear.png">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%230A0A0A'/><path d='M11 30L20 10L29 30' stroke='%23F2F2EE' stroke-width='3.5' stroke-linecap='square' fill='none'/><path d='M20 7l3.5 5h-7z' fill='%23C6F135'/></svg>">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    /* === HERO IMAGE === */
-    .hero-img-wrap{position:relative;max-width:440px;width:100%;margin:0 auto}
-
-    /* === HERO PLAN MOCKUP === */
-    .hero-plan-mockup{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03) inset;z-index:1;background:var(--surface)}
-    .hero-plan-inner{padding:28px;display:flex;flex-direction:column;gap:16px}
-    .hero-plan-top{display:flex;align-items:center;justify-content:space-between}
-    .hero-plan-logo{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:.75rem;color:var(--white);letter-spacing:.06em}
-    .hero-plan-tag{font-family:'DM Mono',monospace;font-size:.5625rem;letter-spacing:.14em;color:var(--green);background:rgba(200,240,0,.06);border:1px solid rgba(200,240,0,.15);border-radius:100px;padding:3px 10px}
-    .hero-plan-title{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);color:var(--white);text-transform:uppercase;line-height:1;margin:-4px 0 0}
-    .hero-plan-subtitle{font-size:.75rem;color:var(--gray-500);margin-top:-8px}
-    .hero-plan-chart{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:6px}
-    .hero-plan-bar{flex:1;background:linear-gradient(to top,rgba(200,240,0,.25),rgba(200,240,0,.08));border-radius:3px 3px 0 0;min-height:6px;transition:height .8s cubic-bezier(.16,1,.3,1)}
-    .hero-bar-peak{background:linear-gradient(to top,rgba(200,240,0,.5),rgba(200,240,0,.2))}
-    .hero-bar-race{background:linear-gradient(to top,var(--green),rgba(200,240,0,.35));box-shadow:0 0 14px rgba(200,240,0,.15)}
-    .hero-plan-zones{display:flex;gap:10px;flex-wrap:wrap}
-    .hero-plan-zones span{display:flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:.5625rem;color:var(--gray-400);letter-spacing:.04em}
-    .hero-plan-zones i{width:5px;height:5px;border-radius:50%;display:inline-block}
-    .hero-plan-files{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-    .hero-plan-file{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:.625rem;color:var(--gray-400);background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:6px 10px}
-
-    /* === FONDATEUR === */
-    .founder-note{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-left:2px solid var(--green);border-radius:var(--radius-md);padding:28px 32px;margin-top:32px}
-    .founder-avatar{width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.06em;color:var(--white);flex-shrink:0;background:rgba(200,240,0,.05)}
-    .founder-quote{font-size:0.875rem;font-weight:300;color:var(--gray-400);line-height:1.8;font-style:italic;margin-bottom:12px}
-    .founder-sig{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--gray-500);text-transform:uppercase}
-    .founder-sig span{color:var(--gray-400)}
-    @media(max-width:640px){.founder-note{grid-template-columns:1fr}.founder-avatar{display:none}}
-
-    /* === FAQ ACCORDÉON === */
-    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;font-size:0.875rem;font-weight:300;color:var(--gray-400);line-height:1.75;padding:0 20px}
-    .faq-item.open .faq-answer{max-height:200px;padding:0 20px 18px}
-    .faq-question{width:100%;background:transparent;border:none;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:400;text-align:left;gap:16px;transition:color .2s}
-    .faq-icon{color:var(--gray-500);transition:transform .25s,color .25s;flex-shrink:0;display:flex}
-    .faq-item.open .faq-icon{transform:rotate(180deg);color:var(--green)}
-    .faq-item.open .faq-question{color:var(--green)}
-
-    /* === HERO BADGE PULSANT === */
-    .hero-badge{font-family:'DM Mono',monospace}
-    .hero-badge-dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:dotPulse 2.5s infinite;flex-shrink:0}
-    @keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(200,240,0,.4)}50%{opacity:.6;box-shadow:0 0 0 8px transparent}}
-  </style>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"RunGear France","url":"https://rungear.fr","logo":"https://rungear.fr/apple-touch-icon.png","description":"Plan semi-marathon et accessoires running pour coureurs exigeants. Conçu en Vendée.","email":"contact@rungear.fr","foundingDate":"2024","founder":{"@type":"Person","name":"Maxence Briodeau"},"address":{"@type":"PostalAddress","addressCountry":"FR","addressRegion":"Vendée"}}
-  </script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"Qu'est-ce que je reçois exactement avec Semi Performer ?","acceptedAnswer":{"@type":"Answer","text":"Un PDF avec le plan détaillé semaine par semaine (16 semaines), un tableau Excel interactif qui calcule automatiquement tes zones de fréquence cardiaque, et un accès FAQ email pendant 30 jours."}},
-    {"@type":"Question","name":"Quel niveau faut-il pour suivre ce plan ?","acceptedAnswer":{"@type":"Answer","text":"Le plan est conçu pour des coureurs confirmés capables de courir 1h sans s'arrêter. Volume : ~40 km/semaine. Deux objectifs : sub-1h45 et sub-1h35."}},
-    {"@type":"Question","name":"Comment fonctionne le tableau Excel zones FC ?","acceptedAnswer":{"@type":"Answer","text":"Tu entres ta FCmax et le tableau calcule automatiquement tes 5 zones d'entraînement. Chaque séance du plan référence ces zones."}},
-    {"@type":"Question","name":"Comment fonctionne le support email ?","acceptedAnswer":{"@type":"Answer","text":"Pendant 30 jours après l'achat, tu peux poser tes questions par email. Réponse sous 24h par Maxence."}},
-    {"@type":"Question","name":"Et les accessoires physiques, comment ça marche ?","acceptedAnswer":{"@type":"Answer","text":"Short 2-en-1 et cache-cou expédiés depuis la Vendée sous 24h. Livraison Colissimo 2-4 jours. Frais de port : 4,90€ — offerts dès 50€."}},
-    {"@type":"Question","name":"Quels moyens de paiement sont acceptés ?","acceptedAnswer":{"@type":"Answer","text":"Carte bancaire (Visa, Mastercard, CB), Apple Pay et Google Pay via Stripe. Paiement sécurisé et chiffré."}}
-  ]}
-  </script>
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RunGear France", "url": "https://rungear.fr", "logo": "https://rungear.fr/apple-touch-icon.png", "email": "contact@rungear.fr"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Peut-on acheter maintenant ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas encore. La boutique est en préparation : aucun paiement n'est possible sur le site pour l'instant. Les prix affichés sont ceux prévus au lancement."}}, {"@type": "Question", "name": "Que contiendra le plan Semi Performer ?", "acceptedAnswer": {"@type": "Answer", "text": "Prévu : un PDF de 16 semaines, détaillé séance par séance, et un tableau Excel qui calculera tes 5 zones de fréquence cardiaque à partir de ta FCmax. Tes questions par e-mail sont incluses pendant 30 jours après l'achat."}}, {"@type": "Question", "name": "Quel niveau faut-il pour suivre le plan ?", "acceptedAnswer": {"@type": "Answer", "text": "Le plan s'adressera à des coureurs confirmés : tu as déjà couru un semi, ou tu tiens une heure de course sans t'arrêter. Il prévoit environ 40 km par semaine, en 4 à 5 séances. Deux objectifs au choix : 1h45 ou 1h35."}}, {"@type": "Question", "name": "Comment connaître ma FCmax ?", "acceptedAnswer": {"@type": "Answer", "text": "Le plus fiable est un test d'effort encadré. Les formules basées sur l'âge ne donnent qu'un ordre de grandeur. Si tu reprends le sport, ou en cas de doute, demande l'avis d'un médecin avant de t'entraîner en zones hautes."}}, {"@type": "Question", "name": "Et l'équipement ?", "acceptedAnswer": {"@type": "Answer", "text": "Le cache-cou et le short 2-en-1 seront proposés à l'ouverture de la boutique. Les délais et les frais de livraison seront affichés avant l'achat."}}]}</script>
 </head>
-<body class="grain">
-  <a href="#main" class="skip-to-content">Aller au contenu principal</a>
-
-  <div class="trust-bar" role="region" aria-label="Avantages RunGear">
-    <div class="trust-bar-inner">
-      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Semi Performer — 29€</span>
-      <span class="trust-bar-divider"></span>
-      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>PDF + Excel zones FC</span>
-      <span class="trust-bar-divider"></span>
-      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Support email 30 jours</span>
-      <span class="trust-bar-divider"></span>
-      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Paiement sécurisé Stripe</span>
-      <span class="trust-bar-divider"></span>
-      <span class="trust-bar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Livraison offerte dès 50€</span>
-    </div>
-  </div>
-
-  <header class="navbar" id="navbar">
-    <div class="navbar-inner">
-      <a href="index.html" class="logo" aria-label="RunGear accueil">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <line x1="4" y1="25" x2="14" y2="3" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
-          <line x1="14" y1="3" x2="24" y2="25" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
-          <polygon points="14,1 17.5,6 10.5,6" fill="var(--green, #C8F000)"/>
-        </svg>
-        <span class="logo-sep"></span>
-        <span class="logo-text">RUN<span class="logo-text-green">GEAR</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link active">Accueil</a>
-        <a href="produits.html" class="nav-link">Produits</a>
-        <a href="#about" class="nav-link">À propos</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <a href="panier.html" class="cart-btn" aria-label="Panier">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-          <span class="cart-badge" id="cart-badge">0</span>
-        </a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+<body>
+  <a href="#main" class="skip">Aller au contenu</a>
+  <div class="prelaunch" role="note"><strong>Boutique en préparation</strong> · les ventes ne sont pas encore ouvertes</div>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="index.html" class="logo" aria-label="RunGear, accueil"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><line x1="4" y1="25" x2="14" y2="3" stroke="#F2F2EE" stroke-width="2.5" stroke-linecap="square"/><line x1="14" y1="3" x2="24" y2="25" stroke="#F2F2EE" stroke-width="2.5" stroke-linecap="square"/><polygon points="14,1 17.5,6 10.5,6" fill="#C6F135"/></svg><span class="logo-sep"></span><span class="logo-txt">RUN<b>GEAR</b></span></a>
+      <nav class="nav-links" aria-label="Navigation principale"><a href="produit.html?id=semi-performer">Le plan</a><a href="produits.html">Équipement</a><a href="index.html#zones">Zones FC</a><a href="index.html#faq">FAQ</a><a class="btn btn-volt nav-cta" href="index.html#zones">Calculer mes zones</a></nav>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </header>
-
-  <div class="mobile-nav" id="mobile-nav">
-    <a href="index.html">Accueil</a>
-    <a href="produits.html">Produits</a>
-    <a href="#about">À propos</a>
-    <a href="#contact">Contact</a>
-  </div>
+  <nav class="drawer" id="drawer" aria-label="Menu mobile"><a href="produit.html?id=semi-performer">Le plan</a><a href="produits.html">Équipement</a><a href="index.html#zones">Zones FC</a><a href="index.html#faq">FAQ</a><a href="index.html">Accueil</a></nav>
 
   <main id="main">
-    <section class="hero" id="hero">
-      <div class="container">
+    <section class="hero">
+      <div class="wrap">
         <div class="hero-grid">
-          <div class="hero-content" id="hero-content">
-            <div class="hero-badge"><span class="hero-badge-dot"></span>NOUVEAU · SEMI PERFORMER — 29€</div>
-            <h1 class="hero-title">Passe sous <span class="text-green">1h45.</span></h1>
-            <p class="hero-subtitle">16 semaines de séances calibrées sur ta FCmax. PDF + Excel interactif + support email 30 jours — tout ce qu'il te faut pour ton PR.</p>
-            <div class="hero-ctas">
-              <a href="produit.html?id=semi-performer" class="btn btn-green btn-lg">Démarre ta prépa — 29€
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="produits.html" class="btn btn-outline">Voir l'équipement</a>
-            </div>
-            <p class="hero-micro">Livraison immédiate par email. Paiement sécurisé.</p>
-          </div>
-          <div class="hero-visual" id="hero-visual">
-            <div class="hero-img-wrap">
-              <div class="hero-plan-mockup">
-                <div class="hero-plan-inner">
-                  <div class="hero-plan-top">
-                    <div class="hero-plan-logo">
-                      <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
-                        <line x1="4" y1="25" x2="14" y2="3" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
-                        <line x1="14" y1="3" x2="24" y2="25" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
-                        <polygon points="14,1 17.5,6 10.5,6" fill="var(--green)"/>
-                      </svg>
-                      RUNGEAR
-                    </div>
-                    <span class="hero-plan-tag">16 SEM.</span>
-                  </div>
-                  <h3 class="hero-plan-title">Semi Performer</h3>
-                  <p class="hero-plan-subtitle">Plan semi-marathon · Sub-1h45 / Sub-1h35</p>
-                  <div class="hero-plan-chart">
-                    <div class="hero-plan-bar" style="height:22%"></div>
-                    <div class="hero-plan-bar" style="height:28%"></div>
-                    <div class="hero-plan-bar" style="height:33%"></div>
-                    <div class="hero-plan-bar" style="height:37%"></div>
-                    <div class="hero-plan-bar" style="height:42%"></div>
-                    <div class="hero-plan-bar" style="height:48%"></div>
-                    <div class="hero-plan-bar" style="height:52%"></div>
-                    <div class="hero-plan-bar hero-bar-peak" style="height:60%"></div>
-                    <div class="hero-plan-bar" style="height:55%"></div>
-                    <div class="hero-plan-bar hero-bar-peak" style="height:65%"></div>
-                    <div class="hero-plan-bar" style="height:58%"></div>
-                    <div class="hero-plan-bar hero-bar-peak" style="height:72%"></div>
-                    <div class="hero-plan-bar" style="height:60%"></div>
-                    <div class="hero-plan-bar" style="height:48%"></div>
-                    <div class="hero-plan-bar" style="height:32%"></div>
-                    <div class="hero-plan-bar hero-bar-race" style="height:50%"></div>
-                  </div>
-                  <div class="hero-plan-zones">
-                    <span><i style="background:rgba(200,240,0,0.25)"></i>EF</span>
-                    <span><i style="background:rgba(200,240,0,0.5)"></i>Endurance</span>
-                    <span><i style="background:rgba(200,240,0,0.75)"></i>Seuil</span>
-                    <span><i style="background:var(--green)"></i>VMA</span>
-                  </div>
-                  <div class="hero-plan-files">
-                    <div class="hero-plan-file">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                      Plan.pdf
-                    </div>
-                    <div class="hero-plan-file">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green-dark)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-                      Zones_FC.xlsx
-                    </div>
-                    <div class="hero-plan-file">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                      Support 30j
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-highlights">
-        <div class="hero-highlights-inner">
-          <div class="hero-highlight">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span><strong>16 semaines</strong> de plan structuré</span>
-          </div>
-          <div class="hero-highlight">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-            <span><strong>Excel zones FC</strong> auto</span>
-          </div>
-          <div class="hero-highlight">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span><strong>Support email</strong> 30 jours</span>
-          </div>
-          <div class="hero-highlight">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span><strong>Méthode 80/20</strong> éprouvée</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="container">
-        <div class="section-header">
           <div>
-            <div class="section-label">Sélection</div>
-            <h2 class="section-title">Produits phares</h2>
-          </div>
-          <a href="produits.html" class="section-link">
-            Voir tous les produits
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-        <div class="product-grid" id="featured-products"></div>
-      </div>
-    </section>
-
-    <section class="section section-gray reveal" id="about">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-label">Pourquoi RunGear</div>
-            <h2 class="section-title">Un plan construit par un coureur. Pas un PDF générique.</h2>
-          </div>
-        </div>
-        <div class="trust-grid">
-          <div class="trust-card">
-            <div class="trust-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-              </svg>
+            <span class="eyebrow reveal">Plan semi-marathon · 16 semaines</span>
+            <h1 class="h-display reveal d1">Vise 1h45.<span class="line2">Ou 1h35.</span></h1>
+            <p class="lead reveal d2">Un plan prévu sur ta fréquence cardiaque : chaque séance te dira quoi courir, dans quelle zone et pendant combien de temps. Prévu au lancement : un PDF de 16 semaines et un tableau Excel qui calcule tes zones.</p>
+            <div class="hero-ctas reveal d3">
+              <a class="btn btn-volt" href="produit.html?id=semi-performer">Découvrir le plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-ghost" href="#zones">Calculer mes zones</a>
             </div>
-            <h3 class="trust-title">PDF + Excel interactif</h3>
-            <p class="trust-desc">Plan semaine par semaine + tableau Excel avec tes zones FC calculées automatiquement. Pas un template vide, un vrai outil.</p>
+            <p class="hero-note reveal d3"><span class="dot"></span>Boutique en préparation · prix prévu : 29 €</p>
           </div>
-          <div class="trust-card">
-            <div class="trust-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-            </div>
-            <h3 class="trust-title">Support email 30 jours</h3>
-            <p class="trust-desc">Une question sur une séance, un doute sur ton allure ? Réponse sous 24h par un coureur, pas un bot.</p>
-          </div>
-          <div class="trust-card">
-            <div class="trust-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-            <h3 class="trust-title">Objectif sub-1h45 / 1h35</h3>
-            <p class="trust-desc">16 semaines structurées : EF, seuil, fractionné, sortie longue. ~40 km/semaine pour coureurs confirmés.</p>
+          <div class="plan-card reveal d2" aria-label="Aperçu du plan Semi Performer">
+            <div class="plan-top"><span class="tag">RunGear · Plan</span><span class="tag tag-volt">16 sem.</span></div>
+            <div class="plan-title">Semi Performer</div>
+            <p class="plan-sub">Illustration : volume hebdomadaire prévu, de la semaine 1 à la course</p>
+            <div class="chart" aria-hidden="true"><i style="--h:22%;--i:0"></i><i style="--h:28%;--i:1"></i><i style="--h:33%;--i:2"></i><i style="--h:38%;--i:3"></i><i style="--h:43%;--i:4"></i><i style="--h:49%;--i:5"></i><i style="--h:54%;--i:6"></i><i style="--h:61%;--i:7" class="pk"></i><i style="--h:56%;--i:8"></i><i style="--h:66%;--i:9" class="pk"></i><i style="--h:60%;--i:10"></i><i style="--h:72%;--i:11" class="pk"></i><i style="--h:63%;--i:12"></i><i style="--h:50%;--i:13"></i><i style="--h:34%;--i:14"></i><i style="--h:82%;--i:15" class="race"></i></div>
+            <div class="chart-axis"><span>S1</span><span>S8</span><span>Course</span></div>
+            <div class="plan-zones" aria-hidden="true"><span><i style="--z:rgba(198,241,53,.28)"></i>Z1</span><span><i style="--z:rgba(198,241,53,.46)"></i>Z2</span><span><i style="--z:rgba(198,241,53,.64)"></i>Z3</span><span><i style="--z:rgba(198,241,53,.82)"></i>Z4</span><span><i style="--z:rgba(198,241,53,1)"></i>Z5</span></div>
+            <div class="plan-files"><span class="files-l">Contenu prévu</span><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>plan-16-semaines.pdf</span><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>zones-fc.xlsx</span></div>
           </div>
         </div>
-        <div class="founder-note">
-          <div class="founder-avatar">MB</div>
-          <div class="founder-content">
-            <p class="founder-quote">
-              Je suis Maxence, coureur basé en Vendée. J'ai construit Semi Performer
-              parce que les plans gratuits en ligne manquent de structure et les coachs
-              coûtent 150€/mois. Ce plan, c'est 16 semaines de séances calibrées
-              avec un vrai suivi — pour 29€. Et les accessoires RunGear, c'est
-              ce que je porte moi-même sur chaque sortie.
-            </p>
-            <p class="founder-sig">Maxence Briodeau — <span>Fondateur, RunGear France</span></p>
-          </div>
+        <div class="facts">
+          <div class="fact reveal"><div class="fact-n">16<small>sem.</small></div><div class="fact-l">de plan prévues, séance par séance</div></div>
+          <div class="fact reveal d1"><div class="fact-n">5<small>zones</small></div><div class="fact-l">de fréquence cardiaque prévues</div></div>
+          <div class="fact reveal d2"><div class="fact-n">4–5<small>/sem.</small></div><div class="fact-l">séances par semaine prévues</div></div>
+          <div class="fact reveal d3"><div class="fact-n">~40<small>km</small></div><div class="fact-l">de volume hebdomadaire prévu</div></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark reveal" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-label">Questions fréquentes</div>
-            <h2 class="section-title">FAQ</h2>
-          </div>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Qu'est-ce que je reçois exactement avec Semi Performer ?<span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
-            <div class="faq-answer">Un PDF avec le plan détaillé semaine par semaine (16 semaines), un tableau Excel interactif qui calcule automatiquement tes zones de fréquence cardiaque à partir de ta FCmax, et un accès FAQ email pendant 30 jours pour poser tes questions. Livraison immédiate par email après paiement.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Quel niveau faut-il pour suivre ce plan ?<span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
-            <div class="faq-answer">Le plan est conçu pour des coureurs confirmés capables de courir 1h sans s'arrêter et ayant idéalement déjà couru un semi. Volume : ~40 km/semaine sur 4 à 5 séances. Deux objectifs disponibles : sub-1h45 et sub-1h35.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Comment fonctionne le tableau Excel zones FC ?<span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
-            <div class="faq-answer">Tu entres ta fréquence cardiaque maximale (FCmax) et le tableau calcule automatiquement tes 5 zones d'entraînement. Chaque séance du plan référence ces zones pour que tu coures toujours à la bonne intensité.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Comment fonctionne le support email ?<span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
-            <div class="faq-answer">Pendant 30 jours après l'achat, tu peux envoyer tes questions par email. Réponse sous 24h par Maxence (coureur, pas un bot). Questions typiques : adapter une séance, gérer une douleur, ajuster le volume.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Et les accessoires physiques, comment ça marche ?<span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
-            <div class="faq-answer">Short 2-en-1 et cache-cou sont expédiés depuis la Vendée sous 24h ouvrées. Livraison Colissimo en 2 à 4 jours. Frais de port : 4,90€ — offerts dès 50€ d'achat. Retour gratuit 14 jours.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Quels moyens de paiement sont acceptés ?<span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button>
-            <div class="faq-answer">Carte bancaire (Visa, Mastercard, CB), Apple Pay et Google Pay via Stripe. Paiement sécurisé et chiffré. Aucune donnée bancaire n'est stockée par RunGear.</div>
-          </div>
+    <section class="section section-alt" id="methode">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">La méthode</span><h2 class="h-section">Courir juste,<br>pas plus.</h2></div></div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-n">01</span><h3>Tes zones</h3><p>Tu entreras ta FCmax. Le tableau prévu calculera tes 5 zones d'entraînement, en battements par minute.</p></article>
+          <article class="step reveal d1"><span class="step-n">02</span><h3>Tes séances</h3><p>Chaque séance renverra à une zone : tu sauras à quelle intensité courir, sans deviner.</p><div class="sessions"><span>Endurance fondamentale</span><span>Seuil</span><span>Fractionné</span><span>Sortie longue</span></div></article>
+          <article class="step reveal d2"><span class="step-n">03</span><h3>Ta progression</h3><p>16 semaines prévues, semaine après semaine, jusqu'au jour de la course. Deux objectifs au choix : 1h45 ou 1h35.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark reveal" id="social-proof">
-      <div class="container">
-        <div class="section-header" style="justify-content:center;text-align:center;">
-          <div>
-            <div class="section-label">En chiffres</div>
-            <h2 class="section-title" style="margin:0 auto;">RunGear en un coup d'oeil</h2>
+    <section class="section" id="zones">
+      <div class="wrap zones">
+        <div class="zones-intro">
+          <span class="eyebrow">Gratuit · essaie maintenant</span>
+          <h2 class="h-section" style="margin-top:16px">Tes zones<br>en 5 secondes.</h2>
+          <p class="lead">Entre ta fréquence cardiaque maximale. Le calcul se fait dans ton navigateur : rien n'est envoyé ni enregistré.</p>
+          <div class="zones-form">
+            <label class="field-label" for="fcmax">Ta FCmax</label>
+            <div class="fc-row"><input class="fc-input" id="fcmax" type="number" inputmode="numeric" min="140" max="220" value="190" aria-describedby="fc-help"><span class="fc-unit">bpm</span></div>
+            <input class="fc-range" id="fcmax-range" type="range" min="140" max="220" value="190" aria-label="FCmax (curseur)">
+            <p class="fc-help" id="fc-help">Entre 140 et 220 bpm. Tu ne la connais pas ? Lis la question « Comment connaître ma FCmax ? » plus bas.</p>
           </div>
         </div>
-        <div class="proof-grid">
-          <div class="proof-card">
-            <div class="proof-val" data-count="16">0</div>
-            <div class="proof-unit">semaines</div>
-            <div class="proof-label">Plan structuré complet</div>
-          </div>
-          <div class="proof-card">
-            <div class="proof-val" data-count="40">0</div>
-            <div class="proof-unit">km/sem</div>
-            <div class="proof-label">Volume d'entraînement</div>
-          </div>
-          <div class="proof-card">
-            <div class="proof-val" data-count="30">0</div>
-            <div class="proof-unit">jours</div>
-            <div class="proof-label">Support email inclus</div>
-          </div>
-          <div class="proof-card">
-            <div class="proof-val" data-count="29">0</div>
-            <div class="proof-unit">€</div>
-            <div class="proof-label">Plan + Excel + Support</div>
-          </div>
+        <div>
+          <ol class="zone-list" id="zone-list" aria-live="polite"></ol>
+          <p class="zones-note">Repères en pourcentage de la FCmax, couramment utilisés en course à pied. Ce n'est pas un avis médical.</p>
         </div>
       </div>
     </section>
 
-    <section class="section reveal" id="testimonials">
-      <div class="container">
-        <div class="section-header" style="justify-content:center;text-align:center;">
-          <div>
-            <div class="section-label">Témoignages</div>
-            <h2 class="section-title" style="margin:0 auto;">Ce qu'en disent les coureurs</h2>
-          </div>
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">La boutique</span><h2 class="h-section">Le plan<br>et l'équipement.</h2></div>
+          <a class="link-arrow" href="produits.html">Tous les produits <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="testimonial-text">"Plan structuré, séances claires, zones FC calibrées. Exactement ce qu'il faut pour un coureur qui veut progresser sans improviser."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              <div><strong>Coureur semi-marathon</strong><span>Objectif sub-1h45</span></div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="testimonial-text">"Le support email fait toute la différence — pouvoir poser ses questions et adapter le plan en cas d'imprévu, c'est rare à ce prix."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              <div><strong>Coureuse semi-marathon</strong><span>Objectif sub-1h35</span></div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="testimonial-text">"Le short 2-en-1 tient bien sur les sorties longues, zéro irritation. Et le cache-cou est devenu indispensable pour mes matinales d'hiver."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              <div><strong>Coureur régulier</strong><span>40-50 km/semaine</span></div>
-            </div>
-          </div>
-        </div>
-        <p style="text-align:center;margin-top:20px;font-size:0.75rem;color:var(--gray-500);font-style:italic;">Retours d'utilisateurs anonymisés. Publiés avec accord.</p>
+        <div class="grid-products" id="home-products"></div>
       </div>
     </section>
 
-    <section class="section section-dark reveal" id="contact">
-      <div class="container" style="text-align:center;max-width:640px;margin:0 auto;">
-        <div class="section-label">Newsletter</div>
-        <h2 class="section-title text-white" style="margin:0 auto 16px;">Conseils running et offres exclu.</h2>
-        <p style="color:var(--gray-400);font-size:1.0625rem;margin-bottom:32px;">Inscris-toi et reçois gratuitement le calculateur Excel de zones FC + nos conseils semi-marathon.</p>
-        <form class="cta-form" id="newsletter-form" onsubmit="event.preventDefault();handleNewsletter(this);">
-          <input type="email" class="cta-input" placeholder="ton@email.com" required>
-          <button type="submit" class="btn btn-green">S'inscrire</button>
-        </form>
-        <p class="cta-note">Pas de spam. 1-2 emails par mois max.</p>
+    <section class="section">
+      <div class="wrap manifest">
+        <div>
+          <span class="eyebrow">Pourquoi RunGear</span>
+          <h2 class="h-section" style="margin-top:16px">On affiche ce<br>qu'on peut prouver.</h2>
+          <p class="lead">RunGear est un projet indépendant basé en Vendée. L'idée : un plan clair et chiffré plutôt qu'un PDF générique.</p>
+        </div>
+        <ol class="manifest-list">
+          <li class="reveal"><b>01</b><div><strong>Un plan chiffré</strong><span>Des séances en zones et en minutes, pas en impressions.</span></div></li>
+          <li class="reveal d1"><b>02</b><div><strong>Pas de faux avis</strong><span>Aucun avis inventé, aucun compteur gonflé. Les avis viendront de vrais coureurs.</span></div></li>
+          <li class="reveal d2"><b>03</b><div><strong>Des prix annoncés à l'avance</strong><span>29 € le plan, 15 € le cache-cou, 29 € le short : les prix prévus au lancement.</span></div></li>
+          <li class="reveal d3"><b>04</b><div><strong>Ouverte quand elle sera prête</strong><span>Les ventes ouvriront avec un paiement en place et des délais de livraison vérifiés. Pas avant.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Questions fréquentes</span><h2 class="h-section">FAQ</h2></div></div>
+        <div class="faq"><details><summary>Peut-on acheter maintenant ?</summary><p class="ans">Pas encore. La boutique est en préparation : aucun paiement n'est possible sur le site pour l'instant. Les prix affichés sont ceux prévus au lancement.</p></details><details><summary>Que contiendra le plan Semi Performer ?</summary><p class="ans">Prévu : un PDF de 16 semaines, détaillé séance par séance, et un tableau Excel qui calculera tes 5 zones de fréquence cardiaque à partir de ta FCmax. Tes questions par e-mail sont incluses pendant 30 jours après l'achat.</p></details><details><summary>Quel niveau faut-il pour suivre le plan ?</summary><p class="ans">Le plan s'adressera à des coureurs confirmés : tu as déjà couru un semi, ou tu tiens une heure de course sans t'arrêter. Il prévoit environ 40 km par semaine, en 4 à 5 séances. Deux objectifs au choix : 1h45 ou 1h35.</p></details><details><summary>Comment connaître ma FCmax ?</summary><p class="ans">Le plus fiable est un test d'effort encadré. Les formules basées sur l'âge ne donnent qu'un ordre de grandeur. Si tu reprends le sport, ou en cas de doute, demande l'avis d'un médecin avant de t'entraîner en zones hautes.</p></details><details><summary>Et l'équipement ?</summary><p class="ans">Le cache-cou et le short 2-en-1 seront proposés à l'ouverture de la boutique. Les délais et les frais de livraison seront affichés avant l'achat.</p></details></div>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap">
+        <span class="eyebrow">En attendant l'ouverture</span>
+        <h2 class="h-display">Prépare<br><span class="volt">ta saison.</span></h2>
+        <p class="lead">Calcule tes zones aujourd'hui. Le plan arrive avec l'ouverture de la boutique.</p>
+        <div class="hero-ctas"><a class="btn btn-volt" href="#zones">Calculer mes zones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="produits.html">Voir les produits</a></div>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="logo" aria-label="RunGear accueil">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <line x1="4" y1="25" x2="14" y2="3" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
-              <line x1="14" y1="3" x2="24" y2="25" stroke="white" stroke-width="2.5" stroke-linecap="square"/>
-              <polygon points="14,1 17.5,6 10.5,6" fill="var(--green, #C8F000)"/>
-            </svg>
-            <span class="logo-sep"></span>
-            <span class="logo-text">RUN<span class="logo-text-green">GEAR</span></span>
-          </a>
-          <p>Plan semi-marathon et accessoires running pour coureurs exigeants. Conçu en Vendée par un coureur.</p>
-          <div class="footer-social">
-            <a href="mailto:contact@rungear.fr" aria-label="Email">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </a>
-            <a href="https://instagram.com/rungear.fr" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://tiktok.com/@rungear.fr" target="_blank" rel="noopener" aria-label="TikTok">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-            </a>
-          </div>
-        </div>
         <div>
-          <h4>Boutique</h4>
-          <ul>
-            <li><a href="produits.html">Tous les produits</a></li>
-            <li><a href="produit.html?id=semi-performer">Semi Performer</a></li>
-            <li><a href="produits.html?cat=accessoires">Accessoires</a></li>
-          </ul>
+          <a href="index.html" class="logo" aria-label="RunGear, accueil"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><line x1="4" y1="25" x2="14" y2="3" stroke="#F2F2EE" stroke-width="2.5" stroke-linecap="square"/><line x1="14" y1="3" x2="24" y2="25" stroke="#F2F2EE" stroke-width="2.5" stroke-linecap="square"/><polygon points="14,1 17.5,6 10.5,6" fill="#C6F135"/></svg><span class="logo-sep"></span><span class="logo-txt">RUN<b>GEAR</b></span></a>
+          <p>Plan semi-marathon et équipement running. Projet indépendant basé en Vendée. Boutique en préparation : les ventes ne sont pas encore ouvertes.</p>
         </div>
-        <div>
-          <h4>Aide</h4>
-          <ul>
-            <li><a href="#contact">Nous contacter</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#testimonials">Témoignages</a></li>
-            <li><a href="cgv.html">Livraison &amp; retours</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Légal</h4>
-          <ul>
-            <li><a href="mentions-legales.html">Mentions légales</a></li>
-            <li><a href="cgv.html">CGV</a></li>
-            <li><a href="mentions-legales.html#rgpd">Données personnelles</a></li>
-          </ul>
-        </div>
+        <div><h4>Boutique</h4><ul><li><a href="produits.html">Tous les produits</a></li><li><a href="produit.html?id=semi-performer">Semi Performer</a></li><li><a href="produit.html?id=cache-cou-rungear">Cache-cou</a></li><li><a href="produit.html?id=short-2en1">Short 2-en-1</a></li></ul></div>
+        <div><h4>Courir</h4><ul><li><a href="index.html#methode">La méthode</a></li><li><a href="index.html#zones">Calculateur de zones FC</a></li><li><a href="index.html#faq">Questions fréquentes</a></li></ul></div>
+        <div><h4>Légal</h4><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">CGV</a></li><li><a href="mentions-legales.html#rgpd">Données personnelles</a></li></ul></div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 RunGear France &middot; Tous droits réservés</span>
-        <span>Made with care in France</span>
-      </div>
+      <div class="big-mark" aria-hidden="true">RUN<b>GEAR</b></div>
+      <div class="footer-bottom"><span>© 2026 RunGear France</span><span>Fait en Vendée · Aucun traceur sur ce site</span></div>
     </div>
   </footer>
-
-  <button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
-
-  <div class="toast" id="toast">
-    <div class="toast-icon">&#10003;</div>
-    <span id="toast-message">Ajouté au panier</span>
-  </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
-
-  <script>
-    function toggleFaq(btn){
-      var item=btn.closest('.faq-item');
-      var isOpen=item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function(el){
-        el.classList.remove('open');
-        el.querySelector('.faq-question').setAttribute('aria-expanded','false');
-      });
-      if(!isOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
-    }
-  </script>
 </body>
 </html>

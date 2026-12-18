@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <title>Cache-cou RunGear : dessin provisoire</title>
+  <path d="M108 108 Q100 200 98 300 Q200 340 302 300 Q300 200 292 108 Q200 136 108 108 Z" fill="#FFFFFF"/>
+  <ellipse cx="200" cy="108" rx="92" ry="26" fill="#FFFFFF"/>
+  <path d="M120 110 Q200 128 280 110" stroke-dasharray="3 8" stroke-width="3"/>
+  <path d="M98 300 Q200 272 302 300" stroke-dasharray="3 8" stroke-width="3"/>
+  <path d="M100 276 Q200 312 300 276 L301 290 Q200 326 99 290 Z" fill="#C6F135" stroke-width="3"/>
+  <path d="M150 140 Q160 190 148 240 M250 140 Q238 196 252 246 M200 150 Q206 200 198 258" stroke-width="2.5" opacity=".45"/>
+  <path d="M188 222 L200 198 L212 222" stroke-width="3.5"/>
+  <path d="M200 190 l4.5 7 h-9 z" fill="#C6F135" stroke-width="2"/>
+</svg>

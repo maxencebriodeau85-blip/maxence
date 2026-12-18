@@ -4,9 +4,10 @@ Boutique en ligne running : plan d'entraînement semi-marathon + accessoires.
 
 **Site :** [rungear.fr](https://rungear.fr) (GitHub Pages, branche `main`)
 
-> État au 18/12/2026 : le site est en ligne, mais **le paiement n'est pas branché**.
-> Les liens Stripe de `app.js` sont encore des valeurs à remplacer : un clic sur
-> « Acheter » affiche « Paiement à configurer ». Aucune vente n'est passée par ce site.
+> État au 18/12/2026 : le site est en ligne en mode **boutique en préparation**.
+> Le paiement n'est pas branché : `VENTES_OUVERTES` vaut `false` dans `app.js`, les
+> fiches affichent « Bientôt disponible » (bouton désactivé) et les liens Stripe sont
+> encore des valeurs à remplacer. Aucune vente n'est passée par ce site.
 
 ## Stack
 
@@ -15,9 +16,10 @@ Boutique en ligne running : plan d'entraînement semi-marathon + accessoires.
 - Domaine rungear.fr chez OVH ; la zone DNS pointe vers GitHub Pages
   (4 enregistrements A 185.199.108-111.153, `www` en CNAME)
 - Paiement prévu via Stripe Payment Links
-- Panier en localStorage
+- Pas de panier ni de cookie : un Payment Link par produit, ouvert depuis la fiche
+- Polices hébergées sur le site, aucun script externe ni traceur
 
-## Catalogue en ligne
+## Catalogue prévu (prix au lancement)
 
 | Produit | Prix | Type |
 |---|---|---|
@@ -30,7 +32,7 @@ Chaussettes de compression et casquette retirées du catalogue le 16/05/2026.
 ## Mettre le paiement en route
 
 1. Créer les Payment Links dans un compte Stripe dédié à RunGear.
-2. Remplacer les trois valeurs `REMPLACE_PAR_TON_LIEN_...` dans `STRIPE_PAYMENT_LINKS`, en haut de `app.js`.
+2. Remplacer les trois valeurs `REMPLACE_PAR_TON_LIEN_...` dans `STRIPE_PAYMENT_LINKS`, en haut de `app.js`, puis passer `VENTES_OUVERTES` à `true`.
 3. Tester un achat en mode test Stripe avant de passer en production.
 
 ## Structure
@@ -39,13 +41,14 @@ Chaussettes de compression et casquette retirées du catalogue le 16/05/2026.
 index.html              Accueil + produit phare + FAQ
 produits.html           Catalogue
 produit.html            Fiche produit (dynamique via ?id=)
-panier.html             Panier (localStorage)
+panier.html             « Pas encore de panier » (noindex)
 cgv.html                Conditions générales de vente
 mentions-legales.html   Mentions légales + RGPD
 404.html                Page d'erreur
-app.js                  Catalogue, panier, liens Stripe
-style.css               Design system (fond #0F0F12, accent #C8F000)
-images/                 Photos produits
+app.js                  Catalogue, fiches produit, calculateur de zones FC, liens Stripe
+style.css               Design system (fond #0A0A0A, accent #C6F135)
+fonts/                  Bebas Neue, DM Sans, DM Mono (licences dans fonts/LICENCES.txt)
+images/                 Dessins provisoires des produits (SVG) et image de partage
 sitemap.xml, robots.txt SEO
 CNAME                   Domaine personnalisé rungear.fr
 ```
@@ -53,4 +56,4 @@ CNAME                   Domaine personnalisé rungear.fr
 ## Charte
 
 Fond noir, accent jaune volt, aucun blanc dominant ni accent orange/rouge.
-Le code utilise #0F0F12 / #C8F000 ; la charte de référence est #0A0A0A / #C6F135.
+Le code suit la charte de référence : #0A0A0A / #C6F135.
