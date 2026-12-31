@@ -321,6 +321,7 @@ html:not(.js) .filters { display: none; }
 .opt { margin-bottom: 20px; }
 .opt-label { font-size: .84rem; color: var(--ink-3); margin-bottom: 10px; display: block; }
 .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt-row .chip { display: inline-flex; align-items: center; cursor: default; }
 .opt-row .chip[aria-pressed="true"] { background: var(--volt); border-color: var(--volt); color: var(--on-volt); }
 .notice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r-md); background: var(--s1); border: 1px solid var(--line-2); font-size: .9rem; color: var(--ink); margin: 22px 0 14px; }
 .notice svg { width: 20px; height: 20px; color: var(--ink); flex: none; margin-top: 2px; }
