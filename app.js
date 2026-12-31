@@ -91,7 +91,8 @@ function initQuiz() {
       const answers = [...quiz.querySelectorAll('input:checked')].map((i) => Number(i.value));
       const done = answers.length === total;
       wait.hidden = done;
-      results.forEach((el, i) => { el.hidden = !done || i !== Math.max(...answers); });
+      const level = quiz.dataset.quiz === 'somme' ? answers.reduce((x, y) => x + y, 0) : Math.max(...answers);
+      results.forEach((el, i) => { el.hidden = !done || i !== level; });
     });
   });
 }

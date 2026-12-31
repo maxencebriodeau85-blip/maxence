@@ -19,7 +19,7 @@ Le lecteur hésite entre deux achats : il veut se reconnaître, pas lire une fic
 - Si un paragraphe peut disparaître sans gêner la décision, supprime-le.
 
 ## Structure
-`{{choix}}` (3 profils), `{{quiz}}` (3 questions), les différences vécues, une phrase forte avec `>`, `{{barres}}` pour l'autonomie, `{{tableau}}` vers la fin, puis les conseils avant achat. Aucun prix dans le texte ; un écart s'écrit `{{ecart:produit-cher:produit-moins-cher}}`.
+`{{choix}}` (3 profils), `{{quiz}}` (3 questions), les différences vécues, une phrase forte avec `>`, `{{barres}}` pour l'autonomie en jours ou `{{barres-gps}}` en heures de GPS, `{{tableau}}` vers la fin, puis les conseils avant achat. Aucun prix dans le texte ; un écart s'écrit `{{ecart:produit-cher:produit-moins-cher}}`.
 
 ## Style
 Tutoiement, phrases courtes, mots simples. Pas de superlatif gratuit. Le générateur accepte titres `##` et `###`, paragraphes, listes `-`, `>`, gras et liens.

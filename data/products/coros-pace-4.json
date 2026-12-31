@@ -1,0 +1,76 @@
+{
+  "product_id": "coros-pace-4",
+  "brand": "COROS",
+  "model": "COROS PACE 4",
+  "category": "montres-gps",
+  "specifications": {
+    "case_mm": 43.4,
+    "weight_g": 40,
+    "weight_nylon_g": 32,
+    "display": "AMOLED tactile 1,2 pouce",
+    "wrist_mm": "130 à 215",
+    "battery_watch_days": 19,
+    "battery_always_on_days": 6,
+    "battery_gps_only_h": null,
+    "battery_all_systems_h": 41,
+    "battery_all_systems_always_on_h": 30,
+    "battery_all_systems_music_h": 14,
+    "battery_multiband_h": 31,
+    "multiband_gps": true,
+    "music_storage": true,
+    "storage_gb": 4,
+    "hrv_status": true,
+    "training_readiness": null,
+    "training_status": null,
+    "race_predictor": true,
+    "triathlon": true,
+    "maps": true,
+    "accessory_connectivity": "Bluetooth"
+  },
+  "labels": {
+    "Poids": "40 g (32 g avec bracelet nylon)",
+    "Préparation à l'entraînement": "Pas de score équivalent trouvé sur la fiche",
+    "Statut d'entraînement": "Charge, fatigue et récupération (EvoLab)",
+    "Cartes": "Oui, à télécharger",
+    "Capteurs externes": "Bluetooth",
+    "Paiement sans contact": "Non mentionné"
+  },
+  "price": {
+    "amount_eur": 269.0,
+    "seller": "COROS France",
+    "url": "https://coros.com/fr/buy/pace4",
+    "checked": "2026-12-31"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "GPS double fréquence",
+      "Musique et cartes incluses",
+      "Autonomie GPS"
+    ],
+    "limitations": [
+      "Capteurs en Bluetooth seulement",
+      "Pas de score de préparation sur la fiche"
+    ]
+  },
+  "sources": [
+    {
+      "title": "COROS, caractéristiques de la PACE 4",
+      "url": "https://coros.com/pace4/specs",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "COROS France, page d'achat de la PACE 4",
+      "url": "https://coros.com/fr/buy/pace4",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Assistance COROS, activités et modes GPS de la PACE 4",
+      "url": "https://support.coros.com/hc/en-us/articles/42972399094804-Activity-Tracking-and-Activity-Settings",
+      "checked": "2026-12-31"
+    }
+  ],
+  "last_verified": "2026-12-31",
+  "merchants": []
+}

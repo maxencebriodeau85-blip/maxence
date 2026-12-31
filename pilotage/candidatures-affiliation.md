@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Decathlon | Rakuten Advertising | Bouton « Rejoignez-nous » sur https://www.decathlon.fr/lp/i/affiliation, puis postuler à « Decathlon National » |
 | i-Run | Kwanko | Bouton « Rejoignez notre programme » sur https://www.i-run.fr/entreprise/affiliation.html |
-| Alltricks | Effinity | Adresse à vérifier |
+| Alltricks | Effinity | https://publisher.effinity.fr/publisher-center/sign/up/1?lg=fr&programId=315006081 |
 
 ## Réponses à copier
 

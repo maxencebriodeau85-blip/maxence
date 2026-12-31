@@ -11,7 +11,7 @@
   "products": ["garmin-forerunner-165", "garmin-forerunner-170", "garmin-forerunner-265"],
   "choix": [
     { "produit": "garmin-forerunner-165", "pour": "Tu veux courir, pas analyser", "texte": "Allure, cardio, séances guidées. L'essentiel, au prix le plus bas." },
-    { "produit": "garmin-forerunner-170", "pour": "Tu prépares une course", "texte": "Elle t'aide à savoir quand forcer et quand lever le pied.", "phare": true },
+    { "produit": "garmin-forerunner-170", "pour": "Tu prépares une course", "texte": "Elle t'aide à savoir quand forcer et quand lever le pied.", "phare": "Notre choix pour une course" },
     { "produit": "garmin-forerunner-265", "pour": "Tu veux le GPS le plus poussé", "texte": "Multi-bandes, triathlon et musique incluse. À condition de t'en servir." }
   ],
   "quiz": {

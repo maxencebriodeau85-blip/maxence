@@ -59,6 +59,11 @@
       "title": "Garmin France, Forerunner 170 Music",
       "url": "https://www.garmin.com/fr-FR/p/2014513/",
       "checked": "2026-12-31"
+    },
+    {
+      "title": "Garmin France, Forerunner 170",
+      "url": "https://www.garmin.com/fr-FR/p/1915560/",
+      "checked": "2026-12-31"
     }
   ],
   "last_verified": "2026-12-31",
@@ -81,5 +86,10 @@
     "available": true,
     "seller": "Garmin France",
     "checked": "2026-12-31"
+  },
+  "labels": {
+    "Cartes": "Tracé à suivre ; fond de carte non mentionné",
+    "Capteurs externes": "Bluetooth et ANT+",
+    "Paiement sans contact": "Oui, Garmin Pay"
   }
 }
