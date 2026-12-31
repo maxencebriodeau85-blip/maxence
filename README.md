@@ -68,3 +68,12 @@ CNAME                   Domaine personnalisé rungear.fr
 Bleu nuit pour le header, le hero, les outils et le footer ; fond clair pour la lecture.
 Lime réservé aux boutons et aux zones bleu nuit : en texte sur fond clair, il est illisible.
 Les photos d'ambiance ne doivent jamais illustrer un produit réel.
+
+## Comparatifs et agents
+
+- `content/comparatifs/*.md` : textes. `data/products/*.json` : caractéristiques, prix datés et sources. `data/merchants.json` : programmes d'affiliation.
+- `node scripts/generer-articles.js` crée les pages de `comparatifs/`, les liens de l'accueil et le sitemap. L'habillage vient de `404.html`.
+- Un article `a-valider` est en `noindex` et n'est lié nulle part. Seul `publie` le rend visible.
+- `node scripts/verifier.js` contrôle liens, SEO, données et mentions. `--externe` teste aussi les liens sortants.
+- Nouvelles adresses : `/comparatifs/<slug>.html` et `/politique-affiliation.html`.
+- Agents : voir `pilotage/README.md`.

@@ -1,0 +1,89 @@
+{
+  "product_id": "garmin-forerunner-165",
+  "brand": "Garmin",
+  "model": "Forerunner 165",
+  "category": "montres-gps",
+  "specifications": {
+    "case_mm": 43,
+    "weight_g": 39,
+    "display": "AMOLED tactile 1,2 pouce",
+    "wrist_mm": "126 à 203",
+    "battery_watch_days": 11,
+    "battery_gps_only_h": 19,
+    "battery_all_systems_h": 17,
+    "battery_multiband_h": null,
+    "multiband_gps": false,
+    "music_storage": false,
+    "hrv_status": true,
+    "training_readiness": false,
+    "training_status": false,
+    "race_predictor": true,
+    "pacepro": true,
+    "triathlon": false,
+    "battery_always_on_days": 4,
+    "satiq": false,
+    "lactate_threshold": false,
+    "performance_condition": false
+  },
+  "price": {
+    "amount_eur": 229.99,
+    "seller": "Garmin France",
+    "url": "https://www.garmin.com/fr-FR/p/1055469/",
+    "checked": "2026-12-31"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "La moins chère des trois",
+      "La plus légère"
+    ],
+    "limitations": [
+      "Pas de préparation ni de statut d'entraînement",
+      "Pas de musique sur la version standard"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Garmin France, comparaison Forerunner 165 et 265",
+      "url": "https://www.garmin.com/fr-FR/compare?compareProduct=1055469&compareProduct=886785",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Garmin France, différences entre Forerunner 170 et 165",
+      "url": "https://www.garmin.com/fr-FR/blog/quelles-sont-les-differences-entre-la-forerunner-170-et-la-forerunner-165/",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Assistance Garmin, autonomie de la série Forerunner 165",
+      "url": "https://support.garmin.com/en-US/?faq=gXgO72rvXn9O6tX0QeidV9",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Garmin France, Forerunner 165 Music",
+      "url": "https://www.garmin.com/fr-FR/p/1611937/",
+      "checked": "2026-12-31"
+    }
+  ],
+  "last_verified": "2026-12-31",
+  "merchants": [
+    {
+      "merchant_id": "decathlon",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "i-run",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "alltricks",
+      "affiliate_url": null
+    }
+  ],
+  "music_version": {
+    "amount_eur": 279.99,
+    "available": false,
+    "seller": "Garmin France",
+    "checked": "2026-12-31"
+  }
+}

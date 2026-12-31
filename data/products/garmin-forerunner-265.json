@@ -1,0 +1,84 @@
+{
+  "product_id": "garmin-forerunner-265",
+  "brand": "Garmin",
+  "model": "Forerunner 265",
+  "category": "montres-gps",
+  "specifications": {
+    "case_mm": 46.1,
+    "weight_g": 47,
+    "display": "AMOLED tactile 1,3 pouce",
+    "wrist_mm": "135 à 205",
+    "battery_watch_days": 13,
+    "battery_gps_only_h": 20,
+    "battery_all_systems_h": null,
+    "battery_multiband_h": 14,
+    "multiband_gps": true,
+    "music_storage": true,
+    "hrv_status": true,
+    "training_readiness": true,
+    "training_status": true,
+    "race_predictor": true,
+    "pacepro": true,
+    "triathlon": true,
+    "other_size": "265S, 42 mm",
+    "satiq": true,
+    "lactate_threshold": true,
+    "performance_condition": true
+  },
+  "price": {
+    "amount_eur": 419.99,
+    "seller": "Garmin France",
+    "url": "https://www.garmin.com/fr-FR/p/886785/",
+    "checked": "2026-12-31"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "GPS multi-bandes",
+      "Musique sans téléphone",
+      "Profil triathlon"
+    ],
+    "limitations": [
+      "La plus chère",
+      "La plus lourde"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Garmin France, comparaison Forerunner 165 et 265",
+      "url": "https://www.garmin.com/fr-FR/compare?compareProduct=1055469&compareProduct=886785",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Garmin France, comparaison Forerunner 170 et 265",
+      "url": "https://www.garmin.com/fr-FR/compare?compareProduct=1915560&compareProduct=886785",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Garmin France, Forerunner 265 et 265S",
+      "url": "https://www.garmin.com/fr-FR/p/886785/",
+      "checked": "2026-12-31"
+    },
+    {
+      "title": "Garmin France, Forerunner 570",
+      "url": "https://www.garmin.com/fr-FR/p/1463821/",
+      "checked": "2026-12-31"
+    }
+  ],
+  "last_verified": "2026-12-31",
+  "merchants": [
+    {
+      "merchant_id": "decathlon",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "i-run",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "alltricks",
+      "affiliate_url": null
+    }
+  ]
+}

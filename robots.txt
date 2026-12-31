@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /panier.html
+Disallow: /content/
+Disallow: /data/
+Disallow: /pilotage/
 
 Sitemap: https://rungear.fr/sitemap.xml

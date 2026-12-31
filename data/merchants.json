@@ -1,0 +1,23 @@
+[
+  {
+    "merchant_id": "decathlon",
+    "name": "Decathlon",
+    "network": "Rakuten Advertising",
+    "status": "à demander",
+    "signup": "https://www.decathlon.fr/lp/i/affiliation"
+  },
+  {
+    "merchant_id": "i-run",
+    "name": "i-Run",
+    "network": "Kwanko",
+    "status": "à demander",
+    "signup": "https://www.i-run.fr/entreprise/affiliation.html"
+  },
+  {
+    "merchant_id": "alltricks",
+    "name": "Alltricks",
+    "network": "Effinity",
+    "status": "à demander",
+    "signup": null
+  }
+]
