@@ -101,9 +101,9 @@ function media(p, cls, extra = '') {
   return `<div class="${cls} tile">${extra}<img src="${p.image}" alt="${esc(p.name)} : dessin provisoire" loading="lazy" width="400" height="400"><span class="tile-note">Dessin provisoire</span></div>`;
 }
 
-function card(p, i = 0) {
+function card(p) {
   return `
-    <article class="card reveal d${Math.min(i, 3)}">
+    <article class="card">
       ${media(p, 'card-media', `<span class="tag ${p.digital ? 'tag-volt' : ''}">${esc(p.tag)}</span>`)}
       <div class="card-body">
         <span class="card-cat">${esc(p.categoryLabel)}</span>
@@ -122,16 +122,13 @@ function initNav() {
   const nav = document.querySelector('.nav');
   const burger = document.querySelector('.burger');
   const drawer = document.querySelector('.drawer');
-  if (nav) {
-    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
   if (burger && drawer) {
+    const place = () => document.documentElement.style.setProperty('--drawer-top', `${nav.getBoundingClientRect().bottom}px`);
+    window.addEventListener('scroll', () => { if (drawer.classList.contains('is-open')) place(); }, { passive: true });
     const close = () => { burger.setAttribute('aria-expanded', 'false'); drawer.classList.remove('is-open'); };
     burger.addEventListener('click', () => {
       const open = burger.getAttribute('aria-expanded') !== 'true';
-      document.documentElement.style.setProperty('--drawer-top', `${nav.getBoundingClientRect().bottom}px`);
+      place();
       burger.setAttribute('aria-expanded', String(open));
       drawer.classList.toggle('is-open', open);
     });
@@ -140,9 +137,9 @@ function initNav() {
   }
 }
 
-// ---------- apparition au défilement ----------
-function initReveal() {
-  const els = document.querySelectorAll('.reveal, .chart');
+// ---------- animation du graphique du plan ----------
+function initChart() {
+  const els = document.querySelectorAll('.chart');
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -152,11 +149,11 @@ function initReveal() {
 
 // ---------- calculateur de zones FC ----------
 const ZONES = [
-  { id: 'Z1', name: 'Récupération', use: 'Footing très facile, retour au calme', from: 50, to: 60, z: 'rgba(198,241,53,.28)' },
-  { id: 'Z2', name: 'Endurance fondamentale', use: 'La base : sorties longues en aisance', from: 60, to: 70, z: 'rgba(198,241,53,.46)' },
-  { id: 'Z3', name: 'Allure soutenue', use: 'Tempo : rapide mais contrôlé', from: 70, to: 80, z: 'rgba(198,241,53,.64)' },
-  { id: 'Z4', name: 'Seuil', use: 'Allure semi et 10 km, effort tenu', from: 80, to: 90, z: 'rgba(198,241,53,.82)' },
-  { id: 'Z5', name: 'VMA', use: 'Fractionné court, effort maximal', from: 90, to: 100, z: '#C6F135' }
+  { id: 'Z1', name: 'Récupération', use: 'Footing très facile, retour au calme', from: 50, to: 60, z: 'rgba(199,243,107,.28)' },
+  { id: 'Z2', name: 'Endurance fondamentale', use: 'La base : sorties longues en aisance', from: 60, to: 70, z: 'rgba(199,243,107,.46)' },
+  { id: 'Z3', name: 'Allure soutenue', use: 'Tempo : rapide mais contrôlé', from: 70, to: 80, z: 'rgba(199,243,107,.64)' },
+  { id: 'Z4', name: 'Seuil', use: 'Allure semi et 10 km, effort tenu', from: 80, to: 90, z: 'rgba(199,243,107,.82)' },
+  { id: 'Z5', name: 'VMA', use: 'Fractionné court, effort maximal', from: 90, to: 100, z: '#C7F36B' }
 ];
 
 function initZones() {
@@ -192,7 +189,7 @@ function initZones() {
 // ---------- accueil et catalogue ----------
 function initHomeProducts() {
   const el = document.getElementById('home-products');
-  if (el) el.innerHTML = PRODUCTS.map(card).join('');
+  if (el) el.innerHTML = PRODUCTS.map((p) => card(p)).join('');
 }
 
 function initCatalog() {
@@ -201,9 +198,8 @@ function initCatalog() {
   const chips = document.querySelectorAll('.filters .chip');
   const render = (cat) => {
     const list = cat === 'tout' ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat);
-    grid.innerHTML = list.map(card).join('');
+    grid.innerHTML = list.map((p) => card(p)).join('');
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
-    initReveal();
   };
   chips.forEach((c) => c.addEventListener('click', () => {
     const url = new URL(window.location.href);
@@ -256,7 +252,7 @@ function initProduct() {
     </div>`;
 
   const related = document.getElementById('related');
-  if (related) related.innerHTML = PRODUCTS.filter((x) => x.id !== p.id).map(card).join('');
+  if (related) related.innerHTML = PRODUCTS.filter((x) => x.id !== p.id).map((p) => card(p)).join('');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -265,5 +261,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalog();
   initProduct();
   initZones();
-  initReveal();
+  initChart();
 });

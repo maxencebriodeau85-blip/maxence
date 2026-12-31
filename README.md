@@ -38,7 +38,7 @@ Chaussettes de compression et casquette retirées du catalogue le 16/05/2026.
 ## Structure
 
 ```
-index.html              Accueil + produit phare + FAQ
+index.html              Accueil : repères d'achat, calculateur FC, plan, FAQ
 produits.html           Catalogue
 produit.html            Fiche produit (dynamique via ?id=)
 panier.html             « Pas encore de panier » (noindex)
@@ -46,14 +46,15 @@ cgv.html                Conditions générales de vente
 mentions-legales.html   Mentions légales + RGPD
 404.html                Page d'erreur
 app.js                  Catalogue, fiches produit, calculateur de zones FC, liens Stripe
-style.css               Design system (fond #0A0A0A, accent #C6F135)
-fonts/                  Bebas Neue, DM Sans, DM Mono (licences dans fonts/LICENCES.txt)
-images/                 Dessins provisoires des produits (SVG) et image de partage
+style.css               Design system (bleu nuit #0B1730, fond #F6F8F5, accent #C7F36B)
+fonts/                  Manrope, DM Sans (licences dans fonts/LICENCES.txt)
+images/                 Photos d'ambiance (WebP, générées par IA), dessins provisoires (SVG), image de partage
 sitemap.xml, robots.txt SEO
 CNAME                   Domaine personnalisé rungear.fr
 ```
 
 ## Charte
 
-Fond noir, accent jaune volt, aucun blanc dominant ni accent orange/rouge.
-Le code suit la charte de référence : #0A0A0A / #C6F135.
+Bleu nuit pour le header, le hero, les outils et le footer ; fond clair pour la lecture.
+Lime réservé aux boutons et aux zones bleu nuit : en texte sur fond clair, il est illisible.
+Les photos d'ambiance ne doivent jamais illustrer un produit réel.
