@@ -3,14 +3,14 @@
 Mis à jour le 31 décembre 2026.
 
 ## En attente de Maxence
-- Relire et valider le comparatif Forerunner 165 vs 265.
-- Demander l'accès aux programmes : Decathlon (Rakuten), i-Run (Kwanko), Alltricks (Effinity).
+- Decathlon : demande envoyée, réponse attendue.
+- Demander l'accès aux programmes i-Run (Kwanko) et Alltricks (Effinity).
 - Vérifier l'accès à Google Search Console pour rungear.fr.
 
 ## Contenus
 | Sujet | Priorité | Statut |
 | --- | --- | --- |
-| Garmin Forerunner 165 vs 265 | Très haute | À valider |
+| Garmin Forerunner 165 vs 265 | Très haute | Publié |
 | Meilleures montres GPS pour préparer un semi-marathon | Très haute | À faire |
 | Montre GPS running selon son budget | Très haute | À faire |
 | Meilleures chaussures running pour débuter | Très haute | À faire |

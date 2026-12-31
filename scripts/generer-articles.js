@@ -125,6 +125,19 @@ out['index.html'] = read('index.html').replace(/<!-- gen:comparatif-([a-z-]+) --
   const label = { chaussures: 'chaussures', 'montres-gps': 'montres GPS', accessoires: 'accessoires' }[cat];
   return `<!-- gen:comparatif-${cat} -->${l.length ? l.map((x) => `<a href="${x.url}">${esc(x.title)}</a>`).join('<br>') : `Comparatif ${label} : bientôt.`}<!-- /gen -->`;
 });
+// accueil : comparatifs à la une, le plus récent d'abord
+const une = [...published].sort((x, y) => y.published.localeCompare(x.published)).map((x) => `
+          <a class="une" href="${x.url}">
+            <img src="images/${x.image}-800.webp" width="800" height="640" alt="" loading="lazy">
+            <div><h3>${esc(x.h1 || x.title)}</h3><p>${esc(x.accroche)}</p><span class="cat-go">Lire le comparatif <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          </a>`).join('');
+out['index.html'] = out['index.html'].replace(/<!-- gen:une -->[\s\S]*?<!-- \/gen -->/, () => `<!-- gen:une -->${une && `<section class="section section-alt" id="comparatifs">
+      <div class="wrap">
+        <div class="section-head"><h2 class="h-section">Tu hésites entre deux modèles ?</h2></div>
+        <div class="unes">${une}
+        </div>
+      </div>
+    </section>`}<!-- /gen -->`);
 // sitemap
 const map = read('sitemap.xml').replace(/  <url>\n    <loc>https:\/\/rungear\.fr\/comparatifs\/[\s\S]*?<\/url>\n/g, '');
 out['sitemap.xml'] = map.replace('</urlset>', () => `${published.map((x) => `  <url>\n    <loc>https://rungear.fr/${x.url}</loc>\n    <lastmod>${x.updated}</lastmod>\n    <priority>0.8</priority>\n  </url>\n`).join('')}</urlset>`);

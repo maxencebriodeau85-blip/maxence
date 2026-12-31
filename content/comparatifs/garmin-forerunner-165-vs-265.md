@@ -1,9 +1,10 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "title": "Garmin Forerunner 165 vs 265 : laquelle choisir ?",
   "h1": "Forerunner 165 ou 265 ? Et si c'était la 170 ?",
   "chapo": "{{ecart:garmin-forerunner-265:garmin-forerunner-165}} séparent ces deux montres. Avant de les dépenser, regarde ce qu'ils t'apportent vraiment les jours où tu cours.",
+  "accroche": "Réponds à trois questions et repars avec ta montre. Et découvre pourquoi la plus chère ne sert pas à tout le monde.",
   "description": "Forerunner 165 ou 265 ? Trois questions pour trouver la tienne, puis les vraies différences : GPS, entraînement, autonomie, musique et prix.",
   "image": "cat-montres",
   "category": "montres-gps",

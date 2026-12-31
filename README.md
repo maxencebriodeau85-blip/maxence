@@ -1,13 +1,12 @@
 # RunGear France
 
-Boutique en ligne running : plan d'entraînement semi-marathon + accessoires.
+Comparatifs, repères d'achat et outils pour coureurs, financés à terme par l'affiliation.
 
 **Site :** [rungear.fr](https://rungear.fr) (GitHub Pages, branche `main`)
 
-> État au 18/12/2026 : le site est en ligne en mode **boutique en préparation**.
-> Le paiement n'est pas branché : `VENTES_OUVERTES` vaut `false` dans `app.js`, les
-> fiches affichent « Bientôt disponible » (bouton désactivé) et les liens Stripe sont
-> encore des valeurs à remplacer. Aucune vente n'est passée par ce site.
+> État au 31/12/2026 : aucun produit en vente. Le short et le cache-cou, jamais fabriqués, ont été retirés.
+> Reste le plan Semi Performer, en préparation : `VENTES_OUVERTES` vaut `false` dans `app.js`
+> et le lien Stripe est encore une valeur à remplacer.
 
 ## Stack
 
@@ -24,15 +23,11 @@ Boutique en ligne running : plan d'entraînement semi-marathon + accessoires.
 | Produit | Prix | Type |
 |---|---|---|
 | Plan Semi Performer (PDF 16 semaines + Excel zones FC) | 29 € | Numérique |
-| Short Running 2-en-1 RunGear | 29 € | Physique |
-| Cache-cou RunGear | 15 € | Physique |
-
-Chaussettes de compression et casquette retirées du catalogue le 16/05/2026.
 
 ## Mettre le paiement en route
 
 1. Créer les Payment Links dans un compte Stripe dédié à RunGear.
-2. Remplacer les trois valeurs `REMPLACE_PAR_TON_LIEN_...` dans `STRIPE_PAYMENT_LINKS`, en haut de `app.js`, puis passer `VENTES_OUVERTES` à `true` et lancer `node scripts/generer-pages.js`.
+2. Remplacer la valeur `REMPLACE_PAR_TON_LIEN_...` dans `STRIPE_PAYMENT_LINKS`, en haut de `app.js`, puis passer `VENTES_OUVERTES` à `true` et lancer `node scripts/generer-pages.js`.
 3. Tester un achat en mode test Stripe avant de passer en production.
 
 ## Modifier un produit
@@ -46,19 +41,19 @@ Chaussettes de compression et casquette retirées du catalogue le 16/05/2026.
 
 ```
 index.html              Accueil : repères d'achat, calculateur FC, plan, FAQ
-produits.html           Catalogue
-semi-performer.html, cache-cou-rungear.html, short-2en1.html
-                        Fiches produit, générées : ne pas les modifier à la main
+semi-performer.html     Fiche du plan, générée : ne pas la modifier à la main
+produits.html, cache-cou-rungear.html, short-2en1.html
+                        Redirections (anciennes adresses), noindex
 produit.html            Modèle des fiches ; garde les anciennes adresses ?id= actives
-scripts/generer-pages.js  Écrit les fiches, les cartes et les zones dans le HTML
+scripts/generer-pages.js  Écrit la fiche du plan et les zones dans le HTML
 panier.html             « Pas encore de panier » (noindex)
 cgv.html                Conditions générales de vente
 mentions-legales.html   Mentions légales + RGPD
 404.html                Page d'erreur
-app.js                  Catalogue, fiches produit, calculateur de zones FC, liens Stripe
+app.js                  Plan, questionnaire, calculateur de zones FC, liens Stripe
 style.css               Design system (bleu nuit #0B1730, fond #F6F8F5, accent #C7F36B)
 fonts/                  Manrope, DM Sans (licences dans fonts/LICENCES.txt)
-images/                 Photos d'ambiance (WebP, générées par IA), dessins provisoires (SVG), image de partage
+images/                 Photos d'ambiance (WebP, générées par IA), image de partage
 sitemap.xml, robots.txt SEO
 CNAME                   Domaine personnalisé rungear.fr
 ```
