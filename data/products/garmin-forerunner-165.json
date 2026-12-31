@@ -23,7 +23,10 @@
     "battery_always_on_days": 4,
     "satiq": false,
     "lactate_threshold": false,
-    "performance_condition": false
+    "performance_condition": false,
+    "recovery_time": true,
+    "vo2max": true,
+    "daily_suggested_workouts": true
   },
   "price": {
     "amount_eur": 229.99,

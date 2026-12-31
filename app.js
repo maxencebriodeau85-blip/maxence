@@ -151,6 +151,21 @@ function initChart() {
   els.forEach((e) => io.observe(e));
 }
 
+// ---------- comparatifs : questionnaire de choix ----------
+function initQuiz() {
+  document.querySelectorAll('[data-quiz]').forEach((quiz) => {
+    quiz.hidden = false;
+    const total = quiz.querySelectorAll('fieldset').length;
+    const [wait, ...results] = quiz.querySelector('.quiz-out').children;
+    quiz.addEventListener('change', () => {
+      const answers = [...quiz.querySelectorAll('input:checked')].map((i) => Number(i.value));
+      const done = answers.length === total;
+      wait.hidden = done;
+      results.forEach((el, i) => { el.hidden = !done || i !== Math.max(...answers); });
+    });
+  });
+}
+
 // ---------- calculateur de zones FC ----------
 const ZONES = [
   { id: 'Z1', name: 'Récupération', use: 'Footing très facile, retour au calme', from: 50, to: 60, z: 'rgba(199,243,107,.28)' },
@@ -262,5 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalog();
   initProduct();
   initZones();
+  initQuiz();
   initChart();
 });

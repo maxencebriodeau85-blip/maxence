@@ -6,7 +6,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const p = (f) => path.join(root, f);
 const read = (f) => fs.readFileSync(p(f), 'utf8');
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const euro = (n) => `${n.toFixed(2).replace('.', ',')}\u00a0€`;
 const date = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const merchants = Object.fromEntries(JSON.parse(read('data/merchants.json')).map((m) => [m.merchant_id, m]));
@@ -23,6 +23,7 @@ function markdown(md) {
     if (b.startsWith('### ')) return `<h3>${inline(b.slice(4))}</h3>`;
     if (b.startsWith('## ')) { const t = b.slice(3); toc.push([slug(t), t]); return `<h2 id="${slug(t)}">${inline(t)}</h2>`; }
     if (b.startsWith('- ')) return `<ul>${b.split('\n').map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+    if (b.startsWith('> ')) return `<p class="pull">${inline(b.slice(2))}</p>`;
     if (b.startsWith('{{')) return b;
     return `<p>${inline(b.replace(/\n/g, ' '))}</p>`;
   }).join('\n');
@@ -59,6 +60,12 @@ function table(items) {
 <p class="table-note">Versions standard. Prix relevés sur garmin.com le ${date(oldest)}, ils peuvent changer. Autonomies maximales annoncées par Garmin.</p>`;
 }
 
+const name = (x) => esc(x.model);
+const choices = (a) => `<div class="picks">${a.choix.map((c) => { const x = product(c.produit); return `<section class="pick${c.phare ? ' pick-top' : ''}">${c.phare ? '<span class="pick-tag">Notre choix pour une course</span>' : ''}<h2>${esc(c.pour)}</h2><p class="pick-name">${name(x)}</p><p>${esc(c.texte)}</p><p class="pick-price">${euro(x.price.amount_eur)}</p></section>`; }).join('')}</div><p class="table-note">Versions standard, prix relevés sur garmin.com le ${date(product(a.choix[0].produit).price.checked)}.</p>`;
+// Chaque réponse porte un niveau : le plus élevé l'emporte. Sans JavaScript, le bloc reste masqué.
+const quiz = (a) => `<section class="quiz on-navy" data-quiz hidden aria-labelledby="quiz-t"><h2 id="quiz-t">Trois questions, une montre</h2>${a.quiz.questions.map((q, i) => `<fieldset><legend>${esc(q.q)}</legend>${q.r.map(([t, n]) => `<label><input type="radio" name="q${i}" value="${n}"><span>${esc(t)}</span></label>`).join('')}</fieldset>`).join('')}<div class="quiz-out" aria-live="polite"><p class="quiz-wait">Réponds aux trois questions pour voir ta montre.</p>${a.quiz.resultats.map(([t, d]) => `<div hidden><p class="quiz-name">${esc(t)}</p><p>${esc(d)}</p></div>`).join('')}</div></section>`;
+const bars = (items) => { const m = Math.max(...items.map((x) => x.specifications.battery_watch_days)); return `<div class="bars">${items.map((x) => `<div><span>${name(x)}</span><i style="--w:${Math.round(x.specifications.battery_watch_days / m * 100)}%"></i><b>${x.specifications.battery_watch_days} jours</b></div>`).join('')}<p>Autonomie maximale en usage montre, selon Garmin.</p></div>`; };
+
 const out = {};
 const published = [];
 const template = read('404.html');
@@ -70,10 +77,10 @@ for (const f of fs.readdirSync(p('content/comparatifs')).filter((x) => x.endsWit
   const url = `comparatifs/${f.replace('.md', '.html')}`;
   const full = `https://rungear.fr/${url}`;
   const affiliated = items.some((x) => x.merchants.some((m) => m.affiliate_url));
-  const { html, toc } = markdown(body.replace(/\{\{ecart:([\w-]+):([\w-]+)\}\}/g, (_, x, y) => `${Math.round(product(x).price.amount_eur - product(y).price.amount_eur)}\u00a0€`));
-  const filled = html.replace('{{tableau}}', () => table(items));
+  const gap = (t) => t.replace(/\{\{ecart:([\w-]+):([\w-]+)\}\}/g, (_, x, y) => `${Math.round(product(x).price.amount_eur - product(y).price.amount_eur)}\u00a0€`);
+  const { html } = markdown(gap(body));
+  const filled = html.replace('{{tableau}}', () => table(items)).replace('{{choix}}', () => choices(a)).replace('{{quiz}}', () => quiz(a)).replace('{{barres}}', () => bars(items));
   if (/\{\{/.test(filled)) throw new Error(`${f} : balise {{…}} non remplacée`);
-  const cut = filled.indexOf('<h2');
   const sources = [...new Map(items.flatMap((x) => x.sources).map((s) => [s.url, s])).values()];
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.published, dateModified: a.updated, mainEntityOfPage: full, image: 'https://rungear.fr/images/cat-montres-800.webp', author: { '@type': 'Organization', name: 'RunGear France', url: 'https://rungear.fr' }, publisher: { '@type': 'Organization', name: 'RunGear France' } },
@@ -84,16 +91,18 @@ for (const f of fs.readdirSync(p('content/comparatifs')).filter((x) => x.endsWit
     : 'Cette page ne contient aucun lien affilié.';
   const main = `<main id="main">
     <article class="article">
-      <header class="page-head"><div class="wrap">
-        <p class="crumbs"><a href="/index.html">Accueil</a> / <a href="/index.html#montres-gps">Montres GPS</a></p>
-        <h1>${esc(a.title)}</h1>
-        <p class="article-meta">Mis à jour le ${date(a.updated)}</p>
-        <p class="disclosure"><strong>Analyse documentaire.</strong> Nous n'avons pas testé ces montres : ce comparatif s'appuie sur les fiches officielles, citées en bas de page. ${disclosure} <a href="/politique-affiliation.html">Notre politique</a></p>
+      <header class="story on-navy"><div class="wrap">
+        <div class="story-copy">
+          <p class="crumbs"><a href="/index.html">Accueil</a> / <a href="/index.html#montres-gps">Montres GPS</a></p>
+          <h1>${esc(a.h1 || a.title)}</h1>
+          <p class="lead">${esc(gap(a.chapo))}</p>
+          <p class="article-meta">Mis à jour le ${date(a.updated)}</p>
+        </div>
+<figure><img class="story-img" src="/images/${a.image}-800.webp" srcset="/images/${a.image}-480.webp 480w, /images/${a.image}-800.webp 800w" sizes="(max-width: 900px) 100vw, 520px" alt="" fetchpriority="high"><figcaption>Image d'ambiance générée par IA : ce n'est aucun des modèles comparés.</figcaption></figure>
       </div></header>
       <div class="wrap prose">
-        <section class="answer" aria-label="Réponse rapide">${filled.slice(0, cut)}</section>
-        <nav class="toc" aria-label="Sommaire"><strong>Sommaire</strong><ul>${toc.map(([i, t]) => `<li><a href="#${i}">${esc(t)}</a></li>`).join('')}<li><a href="#sources">Sources</a></li></ul></nav>
-        ${filled.slice(cut)}
+        <p class="disclosure"><strong>Analyse documentaire.</strong> Nous n'avons pas testé ces montres : nous avons comparé les fiches officielles, citées en bas de page. ${disclosure} <a href="/politique-affiliation.html">Notre politique</a></p>
+        ${filled}
         <h2 id="sources">Sources</h2>
         <ul>${sources.map((s) => `<li><a rel="noopener" href="${esc(s.url)}">${esc(s.title)}</a>, vérifié le ${date(s.checked)}</li>`).join('')}</ul>
       </div>

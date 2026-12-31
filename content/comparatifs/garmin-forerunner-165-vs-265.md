@@ -2,59 +2,79 @@
 {
   "statut": "a-valider",
   "title": "Garmin Forerunner 165 vs 265 : laquelle choisir ?",
-  "description": "Forerunner 165 ou 265 ? Prix, GPS, autonomie et suivi d'entraînement comparés à partir des fiches Garmin, avec la Forerunner 170 en alternative.",
+  "h1": "Forerunner 165 ou 265 ? Et si c'était la 170 ?",
+  "chapo": "{{ecart:garmin-forerunner-265:garmin-forerunner-165}} séparent ces deux montres. Avant de les dépenser, regarde ce qu'ils t'apportent vraiment les jours où tu cours.",
+  "description": "Forerunner 165 ou 265 ? Trois questions pour trouver la tienne, puis les vraies différences : GPS, entraînement, autonomie, musique et prix.",
+  "image": "cat-montres",
   "category": "montres-gps",
   "products": ["garmin-forerunner-165", "garmin-forerunner-170", "garmin-forerunner-265"],
+  "choix": [
+    { "produit": "garmin-forerunner-165", "pour": "Tu veux courir, pas analyser", "texte": "Allure, cardio, séances guidées. L'essentiel, au prix le plus bas." },
+    { "produit": "garmin-forerunner-170", "pour": "Tu prépares une course", "texte": "Elle t'aide à savoir quand forcer et quand lever le pied.", "phare": true },
+    { "produit": "garmin-forerunner-265", "pour": "Tu veux le GPS le plus poussé", "texte": "Multi-bandes, triathlon et musique incluse. À condition de t'en servir." }
+  ],
+  "quiz": {
+    "questions": [
+      { "q": "Tu prépares quoi ?", "r": [["Rien de précis, je cours pour moi", 0], ["Une course, avec plusieurs séances par semaine", 1], ["Un triathlon", 3]] },
+      { "q": "Tu cours surtout où ?", "r": [["Route, chemins, parc", 0], ["Souvent en forêt dense ou entre de hauts immeubles", 3]] },
+      { "q": "La musique ?", "r": [["Sans, ou avec mon téléphone", 0], ["Oui, et le téléphone reste à la maison", 2]] }
+    ],
+    "resultats": [
+      ["Forerunner 165", "Elle fait tout ce que tu demandes. Garde la différence pour une bonne paire de chaussures."],
+      ["Forerunner 170", "Tu as un objectif : la préparation et le statut d'entraînement vont te servir chaque semaine."],
+      ["Forerunner 170 Music", "Ta musique au poignet, sans payer le prix d'une 265. La 165 Music aurait pu suffire, mais elle est indisponible chez Garmin France."],
+      ["Forerunner 265", "Le triathlon ou un GPS multi-bandes : c'est ce que les deux autres n'ont pas, et ce que tu paies en plus."]
+    ]
+  },
   "published": "2026-12-31",
   "updated": "2026-12-31"
 }
 ---
-La Forerunner 165 suffit si tu veux suivre ton allure, ton cardio et un plan d'entraînement. La 265 coûte {{ecart:garmin-forerunner-265:garmin-forerunner-165}} de plus et se justifie surtout pour le GPS multi-bandes et le triathlon.
+{{choix}}
 
-Entre les deux, regarde la **Forerunner 170**. Garmin l'a lancée en mai 2026 pour succéder à la 165. Elle reprend une partie du suivi d'entraînement de la 265, pour {{ecart:garmin-forerunner-265:garmin-forerunner-170}} de moins.
+{{quiz}}
 
-La 265 n'est pas non plus la dernière de sa gamme : Garmin vend aussi la **Forerunner 570**, plus récente et plus chère, que nous ne comparons pas ici.
+## Ce que tu paies en plus, concrètement
 
-## Le tableau comparatif
+Sur une fiche technique, la 265 gagne presque partout. Sur ton footing du mardi soir, c'est moins évident : les trois montres te donnent ton allure, ta distance et ton cardio. La différence se joue ailleurs.
+
+### Savoir quand lever le pied
+
+Imagine : tu as mal dormi, tes jambes sont lourdes et ton plan dit « fractionné ». Tu y vas ou pas ?
+
+La 170 et la 265 te donnent un score de **préparation à l'entraînement**, basé entre autres sur ton sommeil, ta récupération et ta charge récente. Elles affichent aussi ton **statut d'entraînement**, pour voir si tes semaines te font progresser ou te fatiguent. La 165 n'a ni l'un ni l'autre.
+
+> Si tu prépares une course, c'est cette différence qui compte. Et elle commence à la 170, pas à la 265.
+
+La 165 n'est pas démunie pour autant : temps de récupération, VO2 max estimée, séances suggérées, prédicteur de course et stratégie d'allure PacePro sont là.
+
+### Un GPS qui tient bon entre les arbres
+
+Seule la 265 reçoit le GPS multi-bandes. Sur le papier, il aide là où le signal passe mal : sous une forêt dense, au fond d'une vallée, entre des immeubles. Si tu cours surtout sur route dégagée, tu risques de payer pour un avantage que tu ne verras pas.
+
+### Partir sans téléphone, avec ta playlist
+
+La 265 embarque ta musique d'office. Sur la 165 et la 170, il faut choisir la version Music. À la date de notre relevé, la 165 Music est indisponible sur le site de Garmin France. Si la musique est ton seul critère, la **170 Music** coûte moins cher qu'une 265.
+
+### Oublier le chargeur
+
+{{barres}}
+
+Bonne nouvelle : pour un semi ou un marathon, les trois ont de la marge. L'écart ne pèse que sur les très longues sorties. Avec tous les systèmes de satellites activés, la 170 descend à 14 heures, contre 17 pour la 165. La 265 tombe aussi à 14 heures avec le multi-bandes, justement le mode pour lequel tu la paies. Et si tu laisses l'écran allumé en permanence, compte plutôt 4 jours sur ces deux modèles.
+
+### La porter toute la journée
+
+39 grammes pour la 165, 41 pour la 170, 47 pour la 265 : l'écart reste faible. La taille du boîtier joue plus. Sur un poignet fin, regarde aussi la 265S, en 42 mm. Si tu peux, essaie-les : une montre qui bouge mesure moins bien ton cardio.
+
+## Tout comparer d'un coup d'œil
 
 {{tableau}}
 
-## Ce qui change vraiment pour courir
+## Avant de sortir la carte bleue
 
-### Le GPS
+- **Tu as déjà une 165 ?** Garde-la. Rien ici ne t'empêchera de progresser avec.
+- **La 265 te tente ?** Sache que Garmin vend aussi la Forerunner 570, plus récente et plus chère. Nous ne la comparons pas ici.
+- **Tu fais beaucoup de fractionné court ?** Prévois une ceinture cardio, quelle que soit la montre : le capteur au poignet réagit en général moins vite.
+- **Le score du matin n'est pas un médecin.** C'est une estimation. Tes sensations comptent aussi.
 
-Les trois montres enregistrent ta distance et ton allure. Seule la 265 a le GPS multi-bandes et la technologie SatIQ, qui choisit le mode de réception selon l'environnement. Sur le papier, l'intérêt est surtout là où le signal passe mal : rues étroites, forêt dense, vallées. Sur route dégagée, ce n'est pas un critère décisif.
-
-### Le suivi de l'entraînement
-
-C'est l'écart qui compte le plus si tu prépares une course. La 170 et la 265 affichent la **préparation à l'entraînement**, un score qui tient compte entre autres du sommeil, de la récupération et de la charge récente, et le **statut d'entraînement**. La 165 n'a ni l'un ni l'autre.
-
-La 165 garde quand même l'essentiel : statut de variabilité cardiaque, temps de récupération, VO2 max estimée, suggestions de séances, prédicteur de course et stratégie d'allure PacePro.
-
-La 265 ajoute le seuil lactique et la condition de performance, absents des deux autres.
-
-### L'autonomie
-
-En GPS seul, Garmin annonce 19 heures pour la 165 et 20 heures pour la 170 et la 265. Avec tous les systèmes de satellites activés, la 170 descend à 14 heures, contre 17 pour la 165. Pour un semi-marathon ou un marathon, cela suffit largement. Sur un ultra, vérifie ce point. En usage montre, la 265 tient 13 jours, contre 11 pour la 165 et 10 pour la 170. Ce sont des maximums : l'écran toujours allumé les réduit nettement, à environ 4 jours sur la 165 et la 170.
-
-### Le poids et la taille
-
-La 165 pèse 39 g et la 265 en pèse 47. Si ton poignet est fin, la 265 existe aussi en version 265S de 42 mm. Essaie-les au poignet si tu peux : une montre qui bouge mesure moins bien le cardio.
-
-### La musique
-
-La 265 stocke ta musique et la lit sans téléphone. Pour la 165 et la 170, il faut prendre la version Music, vendue plus cher. À la date de ce relevé, la 165 Music n'est plus en vente sur le site de Garmin France : il faut la chercher chez un autre marchand. Si la musique est ton seul critère, la 170 Music revient moins cher que la 265.
-
-## Laquelle pour toi
-
-- **Tu débutes ou tu veux payer le moins possible :** la 165.
-- **Tu prépares un 10 km ou un semi avec plusieurs séances par semaine :** la 170, pour la préparation et le statut d'entraînement.
-- **Tu cours souvent en forêt ou en ville dense, ou tu fais du triathlon :** la 265.
-- **Tu veux surtout ta musique sans téléphone :** la 170 Music.
-- **Tu as déjà une 165 qui te convient :** garde-la. Aucune de ces différences n'empêche de progresser.
-
-## Les limites à connaître
-
-Aucune des trois ne remplace une ceinture cardio pour les fractionnés courts : le capteur au poignet réagit en général moins vite. Et un score de préparation reste une estimation, pas un avis médical.
-
-Quelle que soit la montre, tes zones doivent partir de ta propre fréquence maximale. Tu peux les obtenir avec le [calculateur de zones FC](/index.html#zones).
+Et la meilleure montre ne sert à rien avec de mauvaises zones. Commence par [calculer les tiennes](/index.html#zones), c'est gratuit.

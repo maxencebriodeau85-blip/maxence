@@ -80,5 +80,11 @@
       "merchant_id": "alltricks",
       "affiliate_url": null
     }
-  ]
+  ],
+  "newer_model": {
+    "model": "Forerunner 570 42 mm",
+    "amount_eur": 499.99,
+    "seller": "Garmin France",
+    "checked": "2026-12-31"
+  }
 }
