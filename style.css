@@ -300,6 +300,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .doc-foot { font-size: .7rem; color: var(--ink-3); }
 
 /* ---------- filtres catalogue ---------- */
+.card[hidden] { display: none; }
+html:not(.js) .filters { display: none; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
 .chip { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; font-size: .875rem; color: var(--ink-2); transition: all .2s; }
 .chip:hover { color: var(--ink); border-color: var(--ink-3); }

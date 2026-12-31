@@ -5,6 +5,7 @@
 
 // Ventes : fermées tant que le paiement n'est pas branché sur un compte Stripe dédié à RunGear.
 // Pour ouvrir : remplacer les trois liens ci-dessous par les vrais Payment Links, puis passer VENTES_OUVERTES à true.
+// Après toute modification du catalogue : node scripts/generer-pages.js
 const VENTES_OUVERTES = false;
 const STRIPE_PAYMENT_LINKS = {
   'semi-performer': 'https://buy.stripe.com/REMPLACE_PAR_TON_LIEN_STRIPE_SEMI',
@@ -15,6 +16,7 @@ const STRIPE_PAYMENT_LINKS = {
 const PRODUCTS = [
   {
     id: 'semi-performer',
+    title: 'Plan semi-marathon 16 semaines (1h45 ou 1h35) : Semi Performer',
     name: 'Semi Performer',
     category: 'plans',
     categoryLabel: "Plan d'entraînement",
@@ -37,6 +39,7 @@ const PRODUCTS = [
   },
   {
     id: 'cache-cou-rungear',
+    title: 'Cache-cou running : tour de cou, bandeau ou bonnet léger',
     name: 'Cache-cou RunGear',
     category: 'accessoires',
     categoryLabel: 'Accessoires',
@@ -57,6 +60,7 @@ const PRODUCTS = [
   },
   {
     id: 'short-2en1',
+    title: 'Short running 2-en-1 avec cuissard intégré',
     name: 'Short 2-en-1 RunGear',
     category: 'vetements',
     categoryLabel: 'Vêtements',
@@ -103,11 +107,11 @@ function media(p, cls, extra = '') {
 
 function card(p) {
   return `
-    <article class="card">
+    <article class="card" data-cat="${p.category}">
       ${media(p, 'card-media', `<span class="tag ${p.digital ? 'tag-volt' : ''}">${esc(p.tag)}</span>`)}
       <div class="card-body">
         <span class="card-cat">${esc(p.categoryLabel)}</span>
-        <h3 class="card-title"><a class="card-link" href="produit.html?id=${p.id}">${esc(p.name)}</a></h3>
+        <h3 class="card-title"><a class="card-link" href="${p.id}.html">${esc(p.name)}</a></h3>
         <p class="card-desc">${esc(p.short)}</p>
         <div class="card-foot">
           <div><span class="price">${euro(p.price)}</span><span class="price-note">Prix prévu</span></div>
@@ -156,21 +160,25 @@ const ZONES = [
   { id: 'Z5', name: 'VMA', use: 'Fractionné court, effort maximal', from: 90, to: 100, z: '#C7F36B' }
 ];
 
+function zoneList(fc) {
+  return ZONES.map((z) => {
+    const lo = Math.round(fc * z.from / 100), hi = Math.round(fc * z.to / 100);
+    return `<li class="zone" style="--z:${z.z}">
+      <span class="zone-id">${z.id}</span>
+      <span class="zone-name">${z.name}<span class="zone-use">${z.use}</span></span>
+      <span class="zone-bpm">${lo}–${hi}<small>bpm</small></span>
+      <span class="zone-bar" aria-hidden="true"><i style="--from:${(z.from - 50) * 2}%;--w:${(z.to - z.from) * 2}%"></i></span>
+    </li>`;
+  }).join('');
+}
+
 function initZones() {
   const input = document.getElementById('fcmax');
   const range = document.getElementById('fcmax-range');
   const list = document.getElementById('zone-list');
   if (!input || !list) return;
   const draw = (fc) => {
-    list.innerHTML = ZONES.map((z) => {
-      const lo = Math.round(fc * z.from / 100), hi = Math.round(fc * z.to / 100);
-      return `<li class="zone" style="--z:${z.z}">
-        <span class="zone-id">${z.id}</span>
-        <span class="zone-name">${z.name}<span class="zone-use">${z.use}</span></span>
-        <span class="zone-bpm">${lo}–${hi}<small>bpm</small></span>
-        <span class="zone-bar" aria-hidden="true"><i style="--from:${(z.from - 50) * 2}%;--w:${(z.to - z.from) * 2}%"></i></span>
-      </li>`;
-    }).join('');
+    list.innerHTML = zoneList(fc);
   };
   const set = (v, source) => {
     const n = Math.round(Number(v));
@@ -186,54 +194,35 @@ function initZones() {
   set(input.value || 190);
 }
 
-// ---------- accueil et catalogue ----------
-function initHomeProducts() {
-  const el = document.getElementById('home-products');
-  if (el) el.innerHTML = PRODUCTS.map((p) => card(p)).join('');
-}
-
+// ---------- catalogue ----------
 function initCatalog() {
   const grid = document.getElementById('catalog');
   if (!grid) return;
   const chips = document.querySelectorAll('.filters .chip');
-  const render = (cat) => {
-    const list = cat === 'tout' ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat);
-    grid.innerHTML = list.map((p) => card(p)).join('');
+  const filter = (cat) => {
+    grid.querySelectorAll('.card').forEach((c) => { c.hidden = cat !== 'tout' && c.dataset.cat !== cat; });
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
   };
   chips.forEach((c) => c.addEventListener('click', () => {
     const url = new URL(window.location.href);
     if (c.dataset.cat === 'tout') url.searchParams.delete('cat'); else url.searchParams.set('cat', c.dataset.cat);
     history.replaceState(null, '', url);
-    render(c.dataset.cat);
+    filter(c.dataset.cat);
   }));
   const depart = new URLSearchParams(window.location.search).get('cat');
-  render(['plans', 'accessoires', 'vetements'].includes(depart) ? depart : 'tout');
+  filter(['plans', 'accessoires', 'vetements'].includes(depart) ? depart : 'tout');
 }
 
 // ---------- fiche produit ----------
 function setMeta(sel, attr, val) { const m = document.querySelector(sel); if (m) m.setAttribute(attr, val); }
 
-function initProduct() {
-  const root = document.getElementById('product');
-  if (!root) return;
-  const id = new URLSearchParams(window.location.search).get('id');
-  const p = PRODUCTS.find((x) => x.id === id) || PRODUCTS[0];
-  document.title = `${p.name} — RunGear France`;
-  setMeta('meta[name="description"]', 'content', p.short);
-  setMeta('meta[property="og:title"]', 'content', `${p.name} — RunGear France`);
-  setMeta('meta[property="og:description"]', 'content', p.short);
-  setMeta('meta[property="og:url"]', 'content', `https://rungear.fr/produit.html?id=${p.id}`);
-  setMeta('link[rel="canonical"]', 'href', `https://rungear.fr/produit.html?id=${p.id}`);
-  const crumb = document.getElementById('crumb-name');
-  if (crumb) crumb.textContent = p.name;
-
+function productHTML(p) {
   const lien = STRIPE_PAYMENT_LINKS[p.id];
   const peutAcheter = VENTES_OUVERTES && lien && !lien.includes('REMPLACE_PAR_TON_LIEN');
   const options = p.options ? `<div class="opt"><span class="opt-label">${esc(p.options.label)}</span><div class="opt-row">${p.options.values.map((v, i) => `<span class="chip" aria-pressed="${i === 0 && p.options.values.length === 1}">${esc(v)}</span>`).join('')}</div></div>` : '';
   const guide = p.sizeGuide ? `<details class="sizes"><summary>Guide des tailles (indicatif, à confirmer sur échantillon)</summary><table class="size-table"><thead><tr>${p.sizeGuide.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${p.sizeGuide.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></details>` : '';
 
-  root.innerHTML = `
+  return `
     ${media(p, 'pdp-media')}
     <div>
       <span class="tag ${p.digital ? 'tag-volt' : ''}">${esc(p.categoryLabel)}</span>
@@ -250,14 +239,26 @@ function initProduct() {
       ${guide}
       <div class="advice"><strong>Bon à savoir</strong>${esc(p.advice)}</div>
     </div>`;
+}
 
-  const related = document.getElementById('related');
-  if (related) related.innerHTML = PRODUCTS.filter((x) => x.id !== p.id).map((p) => card(p)).join('');
+const relatedHTML = (p) => PRODUCTS.filter((x) => x.id !== p.id).map((x) => card(x)).join('');
+
+// Anciennes adresses produit.html?id=… : toujours affichées, l'adresse de référence est la page du produit.
+function initProduct() {
+  const root = document.getElementById('product');
+  if (!root || root.hasAttribute('data-static')) return;
+  const id = new URLSearchParams(window.location.search).get('id');
+  const p = PRODUCTS.find((x) => x.id === id) || PRODUCTS[0];
+  document.title = `${p.title} — RunGear`;
+  setMeta('meta[name="description"]', 'content', p.short);
+  setMeta('link[rel="canonical"]', 'href', `https://rungear.fr/${p.id}.html`);
+  document.getElementById('crumb-name').textContent = p.name;
+  root.innerHTML = productHTML(p);
+  document.getElementById('related').innerHTML = relatedHTML(p);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
-  initHomeProducts();
   initCatalog();
   initProduct();
   initZones();

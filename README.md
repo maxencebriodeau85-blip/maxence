@@ -32,15 +32,25 @@ Chaussettes de compression et casquette retirées du catalogue le 16/05/2026.
 ## Mettre le paiement en route
 
 1. Créer les Payment Links dans un compte Stripe dédié à RunGear.
-2. Remplacer les trois valeurs `REMPLACE_PAR_TON_LIEN_...` dans `STRIPE_PAYMENT_LINKS`, en haut de `app.js`, puis passer `VENTES_OUVERTES` à `true`.
+2. Remplacer les trois valeurs `REMPLACE_PAR_TON_LIEN_...` dans `STRIPE_PAYMENT_LINKS`, en haut de `app.js`, puis passer `VENTES_OUVERTES` à `true` et lancer `node scripts/generer-pages.js`.
 3. Tester un achat en mode test Stripe avant de passer en production.
+
+## Modifier un produit
+
+1. Modifier le catalogue `PRODUCTS` (ou `VENTES_OUVERTES`, ou un lien Stripe) dans `app.js`.
+2. Lancer `node scripts/generer-pages.js`, puis enregistrer les fichiers modifiés.
+
+`node scripts/generer-pages.js --check` signale les pages qui ne sont plus à jour.
 
 ## Structure
 
 ```
 index.html              Accueil : repères d'achat, calculateur FC, plan, FAQ
 produits.html           Catalogue
-produit.html            Fiche produit (dynamique via ?id=)
+semi-performer.html, cache-cou-rungear.html, short-2en1.html
+                        Fiches produit, générées : ne pas les modifier à la main
+produit.html            Modèle des fiches ; garde les anciennes adresses ?id= actives
+scripts/generer-pages.js  Écrit les fiches, les cartes et les zones dans le HTML
 panier.html             « Pas encore de panier » (noindex)
 cgv.html                Conditions générales de vente
 mentions-legales.html   Mentions légales + RGPD
