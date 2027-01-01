@@ -1,6 +1,6 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "genre": "guide",
   "title": "Ceinture cardio ou montre au poignet : que choisir pour courir ?",
   "h1": "Faut-il croire le cardio de ta montre ?",
@@ -127,8 +127,8 @@
       "checked": "2026-12-31"
     }
   ],
-  "published": "2026-12-31",
-  "updated": "2026-12-31"
+  "published": "2027-01-01",
+  "updated": "2027-01-01"
 }
 ---
 {{choix}}

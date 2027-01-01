@@ -1,6 +1,6 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "title": "Garmin Forerunner 170 vs COROS PACE 4 : laquelle choisir ?",
   "h1": "Garmin 170 ou COROS PACE 4 ? La moins chère en donne plus",
   "chapo": "Sur la fiche, la COROS gagne presque partout et coûte {{ecart:garmin-forerunner-170:coros-pace-4}} de moins. Alors pourquoi choisir la Garmin ? Il y a surtout une raison. Reste à savoir si c'est la tienne.",
@@ -96,8 +96,8 @@
       ]
     ]
   },
-  "published": "2026-12-31",
-  "updated": "2026-12-31"
+  "published": "2027-01-01",
+  "updated": "2027-01-01"
 }
 ---
 {{choix}}
