@@ -326,7 +326,7 @@ html:not(.js) .filters { display: none; }
 .opt-label { font-size: .84rem; color: var(--ink-3); margin-bottom: 10px; display: block; }
 .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .opt-row .chip { display: inline-flex; align-items: center; cursor: default; }
-.opt-row .chip[aria-pressed="true"] { background: var(--volt); border-color: var(--volt); color: var(--on-volt); }
+.opt-row .chip.on { background: var(--volt); border-color: var(--volt); color: var(--on-volt); }
 .notice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r-md); background: var(--s1); border: 1px solid var(--line-2); font-size: .9rem; color: var(--ink); margin: 22px 0 14px; }
 .notice svg { width: 20px; height: 20px; color: var(--ink); flex: none; margin-top: 2px; }
 .specs-h { margin-top: 34px; font-size: .84rem; color: var(--ink-3); }
@@ -404,7 +404,7 @@ details.sizes summary { cursor: pointer; font-weight: 600; }
 .disclosure { max-width: 46em; margin-top: 18px; padding: 14px 18px; border-radius: var(--r-md); background: var(--s2); font-size: .92rem; color: var(--ink-2); }
 .disclosure strong { color: var(--ink); }
 .disclosure a, .prose a:not(.btn), .criterion .soon a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.disclosure a { color: var(--ink); }
+.disclosure a, .prose .disclosure a:not(.btn) { color: var(--ink); }
 .prose { padding-top: 36px; padding-bottom: clamp(56px, 7vw, 96px); }
 .prose > * { max-width: 46em; }
 .prose h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 1.9rem); letter-spacing: -.025em; line-height: 1.2; margin: 52px 0 16px; }
@@ -465,7 +465,7 @@ details.sizes summary { cursor: pointer; font-weight: 600; }
 .footer { border-top: 1px solid var(--line); padding: 64px 0 30px; background: var(--bg); overflow: hidden; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
 .footer p { color: var(--ink-3); font-size: .9rem; max-width: 30em; margin-top: 16px; }
-.footer h4 { font-size: .84rem; color: var(--ink-3); margin-bottom: 16px; font-weight: 400; }
+.foot-t { font-size: .84rem; color: var(--ink-3); margin-bottom: 16px; font-weight: 400; }
 .footer li { margin-bottom: 10px; }
 .footer li a { color: var(--ink-2); font-size: .92rem; transition: color .2s; }
 .footer li a:hover { color: var(--volt); }

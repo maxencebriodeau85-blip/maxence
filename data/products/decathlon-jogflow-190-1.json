@@ -1,0 +1,50 @@
+{
+  "product_id": "decathlon-jogflow-190-1",
+  "brand": "Decathlon",
+  "model": "Jogflow 190.1",
+  "category": "chaussures",
+  "specifications": {
+    "weight_men_g": 243,
+    "weight_women_g": null,
+    "drop_mm": 4,
+    "cushion": "Moelleux",
+    "support": "Foulée neutre",
+    "use": "Débutant, route et chemin, 10 à 20 km par semaine"
+  },
+  "labels": {
+    "Poids homme": "243 g (pointure 43)",
+    "Poids femme": "Non trouvé"
+  },
+  "price": {
+    "amount_eur": 29.99,
+    "seller": "Decathlon",
+    "url": "https://www.decathlon.fr/p/chaussures-de-running-homme-jogflow-190-1-gris/339940/c312c382c76m8757334",
+    "checked": "2027-01-01"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "Prix",
+      "Usage annoncé clair"
+    ],
+    "limitations": [
+      "Prévue pour 10 à 20 km par semaine",
+      "Poids femme non trouvé"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Decathlon, Jogflow 190.1 homme",
+      "url": "https://www.decathlon.fr/p/chaussures-de-running-homme-jogflow-190-1-gris/339940/c312c382c76m8757334",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Decathlon, Jogflow 190.1 femme",
+      "url": "https://www.decathlon.fr/p/chaussures-de-running-femme-kiprun-jogflow-190-1-bleu/339950/c143c98c183m8958604",
+      "checked": "2027-01-01"
+    }
+  ],
+  "last_verified": "2027-01-01",
+  "merchants": []
+}

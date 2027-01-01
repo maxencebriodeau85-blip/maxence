@@ -162,7 +162,7 @@ function setMeta(sel, attr, val) { const m = document.querySelector(sel); if (m)
 function productHTML(p) {
   const lien = STRIPE_PAYMENT_LINKS[p.id];
   const peutAcheter = VENTES_OUVERTES && lien && !lien.includes('REMPLACE_PAR_TON_LIEN');
-  const options = p.options ? `<div class="opt"><span class="opt-label">${esc(p.options.label)}</span><div class="opt-row">${p.options.values.map((v, i) => `<span class="chip" aria-pressed="${i === 0 && p.options.values.length === 1}">${esc(v)}</span>`).join('')}</div></div>` : '';
+  const options = p.options ? `<div class="opt"><span class="opt-label">${esc(p.options.label)}</span><div class="opt-row">${p.options.values.map((v, i) => `<span class="chip${i === 0 && p.options.values.length === 1 ? ' on' : ''}">${esc(v)}</span>`).join('')}</div></div>` : '';
 
   return `
     <div class="pdp-media plan-visual">${planDoc()}</div>
