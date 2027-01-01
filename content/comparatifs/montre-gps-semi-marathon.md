@@ -1,6 +1,6 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "genre": "guide",
   "title": "Quelle montre GPS pour préparer un semi-marathon ?",
   "h1": "Pour un semi, pas besoin de la montre la plus chère",
