@@ -1,0 +1,39 @@
+{
+  "product_id": "salomon-pulse",
+  "brand": "Salomon",
+  "model": "Pulse",
+  "category": "accessoires",
+  "specifications": {
+    "carry": "Effets personnels et eau",
+    "pockets": "0,79 l, dont 2 poches extensibles et un zip",
+    "fit": "Par taille, mesure à vérifier",
+    "belt_weight": "62 g",
+    "bottles": "Jusqu'à 0,5 l annoncé"
+  },
+  "labels": {},
+  "price": {
+    "amount_eur": 35.0,
+    "seller": "Salomon",
+    "url": "https://www.salomon.com/fr-fr/product/pulse-lc13079",
+    "checked": "2027-01-01"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "Légère"
+    ],
+    "limitations": [
+      "La plus chère des quatre"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Salomon, ceinture Pulse",
+      "url": "https://www.salomon.com/fr-fr/product/pulse-lc13079",
+      "checked": "2027-01-01"
+    }
+  ],
+  "last_verified": "2027-01-01",
+  "merchants": []
+}

@@ -7,7 +7,7 @@
   "chapo": "Pas besoin d'une paire de champion pour tes premiers footings. Voici trois paires, trois budgets, et la seule question qui compte vraiment avant de payer : combien vas-tu courir ?",
   "accroche": "Trois paires, trois budgets, et la question qui compte avant de payer : combien vas-tu courir ?",
   "description": "Quelles chaussures de running pour débuter ? Trois paires de 30 à 150 €, ce que disent les études sur les blessures et trois questions pour choisir.",
-  "image": "cat-guides",
+  "image": "cat-paire",
   "category": "chaussures",
   "rang": 4,
   "methode": "Nous n'avons pas couru avec ces chaussures : nous avons comparé les fiches des marques et une synthèse d'études, citées en bas de page.",

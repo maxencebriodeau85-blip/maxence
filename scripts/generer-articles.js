@@ -49,9 +49,10 @@ const WATCH = [
 const spec = (label, key) => [label, (x) => esc(x.specifications[key] ?? 'Non précisé')];
 const CARDIO = [['Prix constaté', (x) => euro(x.price.amount_eur)], spec('Où ça se porte', 'position'), spec('Mesure', 'measure'), ['Tour de poitrine', (x) => (x.specifications.strap_cm ? `${x.specifications.strap_cm} cm` : 'Sans objet')], spec('Connexion', 'connectivity'), spec('Alimentation', 'power'), spec('Poids du capteur', 'weight'), spec('Eau', 'water'), spec('Entretien', 'care')];
 const SHOES = [['Prix constaté', (x) => euro(x.price.amount_eur)], ['Poids homme', (x) => `${x.specifications.weight_men_g} g`], ['Poids femme', (x) => `${x.specifications.weight_women_g} g`], ['Drop', (x) => `${x.specifications.drop_mm} mm`], spec('Amorti, selon la marque', 'cushion'), spec('Soutien', 'support'), spec('Usage annoncé', 'use')];
+const BELTS = [['Prix constaté', (x) => euro(x.price.amount_eur)], spec('Ce qu\'elle porte', 'carry'), spec('Rangement', 'pockets'), spec('Boisson', 'bottles'), spec('Réglage', 'fit'), ['Poids', (x) => esc(x.specifications.belt_weight ?? 'Non trouvé')]];
 const EXTRA = ['Cartes', 'Capteurs externes', 'Paiement sans contact'];
 const rows = (items) => {
-  const base = { 'montres-gps': WATCH, chaussures: SHOES }[items[0].category] || CARDIO;
+  const base = { 'montres-gps': WATCH, chaussures: SHOES }[items[0].category] || (items[0].specifications.pockets ? BELTS : CARDIO);
   return [...base, ...EXTRA.filter((n) => items.every((x) => x.labels && x.labels[n])).map((n) => [n, () => 'Non précisé'])]
     .map(([n, f]) => [n, (x) => (x.labels && x.labels[n] ? esc(x.labels[n]) : f(x))]);
 };
@@ -86,6 +87,8 @@ const bars = (items, key = 'battery_watch_days', unit = 'jours', label = 'en usa
 const out = {};
 const published = [];
 const template = read('404.html');
+// image de partage propre à l'article, créée par scripts/generer-partage.js
+const partage = (f) => { const i = `images/partage/${f.replace('.md', '.jpg')}`; return `https://rungear.fr/${fs.existsSync(p(i)) ? i : 'images/og-rungear.jpg'}`; };
 for (const f of fs.readdirSync(p('content/comparatifs')).filter((x) => x.endsWith('.md'))) {
   const [, meta, body] = read(`content/comparatifs/${f}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const a = JSON.parse(meta);
@@ -131,6 +134,8 @@ for (const f of fs.readdirSync(p('content/comparatifs')).filter((x) => x.endsWit
     .replaceAll("Cette page n'existe pas ou a été déplacée.", () => esc(a.description))
     .replaceAll('https://rungear.fr/404.html', full)
     .replace('content="website"', 'content="article"')
+    .replace(/((?:og|twitter):title" content=")[^"]*/g, (_, x) => x + esc(a.h1 || a.title))
+    .replaceAll('https://rungear.fr/images/og-rungear.jpg', () => partage(f))
     .replace(/<main[\s\S]*<\/main>/, () => main)
     .replace('</head>', () => `${ld.map((x) => `  <script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}\n</head>`);
   if (a.statut === 'publie') { h = h.replace('  <meta name="robots" content="noindex">\n', ''); published.push({ ...a, url }); }

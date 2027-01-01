@@ -70,6 +70,7 @@ Les photos d'ambiance ne doivent jamais illustrer un produit réel.
 - `comparatifs/index.html` regroupe les pages publiées (générée).
 - `node scripts/generer-articles.js` crée les pages de `comparatifs/`, les liens de l'accueil et le sitemap. L'habillage vient de `404.html`.
 - Un article `a-valider` est en `noindex` et n'est lié nulle part. Seul `publie` le rend visible.
+- `node scripts/generer-partage.js` crée l'image affichée quand un article est partagé (`images/partage/`). À lancer avant `generer-articles.js` si un titre ou une photo change. Demande Playwright.
 - `node scripts/verifier.js` contrôle liens, SEO, données et mentions. `--externe` teste aussi les liens sortants.
 - Nouvelles adresses : `/comparatifs/<slug>.html` et `/politique-affiliation.html`.
 - Agents : voir `pilotage/README.md`.

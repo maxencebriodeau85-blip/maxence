@@ -31,6 +31,7 @@ for (const f of pages) {
     if (!fs.existsSync(path.join(root, target))) err(`lien cassé ${u}`);
     else if (hash && ids[target] && !ids[target].has(hash)) err(`ancre absente ${u}`);
   }
+  for (const [, u] of h.matchAll(/(?:og|twitter):image" content="https:\/\/rungear\.fr\/([^"]+)"/g)) if (!fs.existsSync(path.join(root, u))) err(`image de partage absente ${u}`);
   const text = h.replace(/<[^>]+>/g, ' ');
   for (const bad of [/testé par nos/i, /nos tests/i, /notre test\b/i, /avis de nos experts/i, /meilleur prix garanti/i]) if (bad.test(text)) err(`formulation interdite : ${text.match(bad)[0]}`);
 }
