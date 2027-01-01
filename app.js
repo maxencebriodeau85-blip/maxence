@@ -138,6 +138,22 @@ function initZones() {
   input.addEventListener('blur', () => set(input.value));
   if (range) range.addEventListener('input', () => set(range.value, range));
   set(input.value || 190);
+  // estimation par l'âge : 208 − 0,7 × âge (Tanaka et al., 2001, pubmed 11153730)
+  const age = document.getElementById('age');
+  if (!age) return;
+  document.getElementById('fc-age').hidden = false;
+  const note = document.getElementById('age-note');
+  const base = note.textContent;
+  age.addEventListener('input', () => {
+    const a = Number(age.value);
+    if (!(a >= 18 && a <= 90)) { note.textContent = age.value.length > 1 ? 'Entre un âge de 18 à 90 ans. Les zones affichées n\'ont pas changé.' : base; return; }
+    const fc = Math.round(208 - 0.7 * a);
+    set(fc);
+    note.textContent = `Estimation : ${fc} bpm, d'après la formule 208 − 0,7 × âge. La tienne peut être plus haute ou plus basse. Formule établie chez des adultes en bonne santé (Tanaka, 2001).`;
+  });
+  const reset = () => { age.value = ''; note.textContent = base; };
+  input.addEventListener('input', reset);
+  if (range) range.addEventListener('input', reset);
 }
 
 // ---------- fiche produit ----------

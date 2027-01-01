@@ -253,6 +253,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fc-unit { color: var(--ink-3); }
 .fc-range { width: 100%; margin: 22px 0 8px; accent-color: var(--volt); }
 .fc-help { font-size: .85rem; color: var(--ink-3); }
+.fc-age { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.fc-age label { display: block; font-size: .95rem; margin-bottom: 8px; }
+.fc-age .fc-input { font-size: 1.6rem; width: 90px; }
+.fc-age .fc-help { margin-top: 10px; }
+.rayon { margin: 64px 0 24px; scroll-margin-top: 96px; }
+.rayon:first-child { margin-top: 0; }
 .zone-list { display: grid; gap: 10px; }
 .zone { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 6px 16px; padding: 14px 18px; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-md); }
 .zone-id { font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1; color: var(--volt); }
@@ -412,6 +418,7 @@ details.sizes summary { cursor: pointer; font-weight: 600; }
 .prose ul + p { margin-top: 20px; }
 .prose > .disclosure { margin: 0 0 32px; }
 .prose > .picks, .prose > .quiz { max-width: none; }
+.picks[style*="--n:4"] { --n: 2 !important; }
 .picks { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; align-items: stretch; }
 .pick { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--s1); }
 .pick-top { border: 2px solid var(--navy); }

@@ -3,6 +3,7 @@
 Mis à jour le 1er janvier 2027.
 
 ## En attente de Maxence
+- Valider la mise en ligne du guide montre et semi, du calculateur par âge et de la page Comparatifs par rayon.
 - Decathlon : demande envoyée, réponse attendue.
 - Demander l'accès aux programmes i-Run (Kwanko) et Alltricks (Effinity).
 - Vérifier l'accès à Google Search Console pour rungear.fr.
@@ -11,7 +12,7 @@ Mis à jour le 1er janvier 2027.
 | Sujet | Priorité | Statut |
 | --- | --- | --- |
 | Garmin Forerunner 165 vs 265 | Très haute | Publié |
-| Meilleures montres GPS pour préparer un semi-marathon | Très haute | À faire |
+| Quelle montre GPS pour préparer un semi-marathon | Très haute | À valider |
 | Montre GPS running selon son budget | Très haute | À faire |
 | Meilleures chaussures running pour débuter | Très haute | À faire |
 | Garmin Forerunner 170 vs COROS PACE 4 | Haute | Publié |

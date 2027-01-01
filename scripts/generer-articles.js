@@ -52,7 +52,7 @@ const SHOES = [['Prix constaté', (x) => euro(x.price.amount_eur)], ['Poids homm
 const EXTRA = ['Cartes', 'Capteurs externes', 'Paiement sans contact'];
 const rows = (items) => {
   const base = { 'montres-gps': WATCH, chaussures: SHOES }[items[0].category] || CARDIO;
-  return [...base, ...EXTRA.filter((n) => items.some((x) => x.labels && x.labels[n])).map((n) => [n, () => 'Non précisé'])]
+  return [...base, ...EXTRA.filter((n) => items.every((x) => x.labels && x.labels[n])).map((n) => [n, () => 'Non précisé'])]
     .map(([n, f]) => [n, (x) => (x.labels && x.labels[n] ? esc(x.labels[n]) : f(x))]);
 };
 const list = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} et ${l.at(-1)}` : l[0]);
@@ -174,8 +174,8 @@ if (recent.length) out['comparatifs/index.html'] = template
   .replaceAll('<a href="/comparatifs/index.html">Comparatifs</a>', '<a href="/comparatifs/index.html" aria-current="page">Comparatifs</a>')
   .replace(/<main[\s\S]*<\/main>/, () => `<main id="main">
     <section class="page-head"><div class="wrap"><h1>Bien choisir, sans payer pour rien</h1><p class="lead">Chaque page répond à une vraie hésitation. On te dit quoi prendre, et quand garder ton argent. Les photos sont des images d'ambiance générées par IA.</p></div></section>
-    <section class="section" style="padding-top:40px"><div class="wrap"><div class="unes">${recent.map((x) => carte(x, 'h2')).join('')}
-        </div></div></section>
+    <section class="section" style="padding-top:40px"><div class="wrap">${[['montres-gps', 'Montres GPS'], ['chaussures', 'Chaussures'], ['accessoires', 'Accessoires']].map(([id, t]) => [id, t, recent.filter((x) => x.category === id)]).filter(([, , l]) => l.length).map(([id, t, l]) => `<h2 class="h-section rayon" id="${id}">${t}</h2><div class="unes">${l.map((x) => carte(x, 'h3')).join('')}
+        </div>`).join('\n        ')}</div></section>
   </main>`);
 // sitemap
 const map = read('sitemap.xml').replace(/  <url>\n    <loc>https:\/\/rungear\.fr\/comparatifs\/[\s\S]*?<\/url>\n/g, '');

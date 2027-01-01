@@ -11,7 +11,7 @@
   "products": ["garmin-forerunner-165", "garmin-forerunner-170", "garmin-forerunner-265"],
   "choix": [
     { "produit": "garmin-forerunner-165", "pour": "Tu veux courir, pas analyser", "texte": "Allure, cardio, séances guidées. L'essentiel, au prix le plus bas." },
-    { "produit": "garmin-forerunner-170", "pour": "Tu prépares une course", "texte": "Elle t'aide à savoir quand forcer et quand lever le pied.", "phare": "Notre choix pour une course" },
+    { "produit": "garmin-forerunner-170", "pour": "Tu prépares une course", "texte": "Elle t'aide à savoir quand forcer et quand lever le pied.", "phare": "Notre choix pour enchaîner les séances" },
     { "produit": "garmin-forerunner-265", "pour": "Tu veux le GPS le plus poussé", "texte": "Multi-bandes, triathlon et musique incluse. À condition de t'en servir." }
   ],
   "quiz": {
@@ -28,7 +28,7 @@
     ]
   },
   "published": "2026-12-31",
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
 ---
 {{choix}}
@@ -45,7 +45,7 @@ Imagine : tu as mal dormi, tes jambes sont lourdes et ton plan dit « fractionn�
 
 La 170 et la 265 te donnent un score de **préparation à l'entraînement**, basé entre autres sur ton sommeil, ta récupération et ta charge récente. Elles affichent aussi ton **statut d'entraînement**, pour voir si tes semaines te font progresser ou te fatiguent. La 165 n'a ni l'un ni l'autre.
 
-> Si tu prépares une course, c'est cette différence qui compte. Et elle commence à la 170, pas à la 265.
+> Si tu prépares une course avec plusieurs séances par semaine, c'est cette différence qui compte. Et elle commence à la 170, pas à la 265.
 
 La 165 n'est pas démunie pour autant : temps de récupération, VO2 max estimée, séances suggérées, prédicteur de course et stratégie d'allure PacePro sont là.
 
@@ -74,6 +74,7 @@ Bonne nouvelle : pour un semi ou un marathon, les trois ont de la marge. L'écar
 ## Avant de sortir la carte bleue
 
 - **Tu as déjà une 165 ?** Garde-la. Rien ici ne t'empêchera de progresser avec.
+- **C'est ton premier semi ?** La 165 peut suffire : on t'explique pourquoi dans notre [guide montre et semi](/comparatifs/montre-gps-semi-marathon.html).
 - **La 265 te tente ?** Sache que Garmin vend aussi la Forerunner 570, plus récente et plus chère. Nous ne la comparons pas ici.
 - **Tu fais beaucoup de fractionné court ?** Prévois une ceinture cardio, quelle que soit la montre : le capteur au poignet réagit en général moins vite.
 - **Le score du matin n'est pas un médecin.** C'est une estimation. Tes sensations comptent aussi.
