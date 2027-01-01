@@ -1,6 +1,6 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "title": "Brooks Ghost 18 vs Glycerin 23 : laquelle choisir ?",
   "h1": "Ghost 18 ou Glycerin 23 ? Ton poids ne suffit pas pour choisir",
   "chapo": "« Tu es lourd, prends plus d'amorti. » Tu l'as sûrement déjà entendu. Une étude sur 848 coureurs raconte autre chose. De quoi y réfléchir avant de payer {{ecart:brooks-glycerin-23:brooks-ghost-18}} de plus, hors promotion.",
