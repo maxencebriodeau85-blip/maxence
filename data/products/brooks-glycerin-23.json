@@ -1,0 +1,50 @@
+{
+  "product_id": "brooks-glycerin-23",
+  "brand": "Brooks",
+  "model": "Glycerin 23",
+  "category": "chaussures",
+  "specifications": {
+    "weight_men_g": 301,
+    "weight_women_g": 269,
+    "drop_mm": 8,
+    "cushion": "Ultradoux",
+    "support": "Équilibré",
+    "use": "Route, sorties du quotidien, longues distances"
+  },
+  "labels": {
+    "Prix constaté": "180,00 € ; 126,00 € en promotion sur le coloris consulté"
+  },
+  "price": {
+    "amount_eur": 180.0,
+    "seller": "Brooks France",
+    "url": "https://www.brooksrunning.com/fr_fr/homme/chaussures-de-course-sur-route/glycerin-23/110476.html",
+    "checked": "2027-01-01",
+    "promo_eur": 126.0
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "Amorti ultradoux annoncé",
+      "Longues sorties"
+    ],
+    "limitations": [
+      "Plus chère hors promotion",
+      "Un peu plus lourde"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Brooks France, Glycerin 23 homme",
+      "url": "https://www.brooksrunning.com/fr_fr/homme/chaussures-de-course-sur-route/glycerin-23/110476.html",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Brooks France, Glycerin 23 femme",
+      "url": "https://www.brooksrunning.com/fr_fr/femme/chaussures-de-course-sur-route/glycerin-23/120465.html",
+      "checked": "2027-01-01"
+    }
+  ],
+  "last_verified": "2027-01-01",
+  "merchants": []
+}

@@ -8,7 +8,7 @@ const p = (f) => path.join(root, f);
 const read = (f) => fs.readFileSync(p(f), 'utf8');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const euro = (n) => `${n.toFixed(2).replace('.', ',')}\u00a0€`;
-const date = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const date = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^1 /, '1er ');
 const merchants = Object.fromEntries(JSON.parse(read('data/merchants.json')).map((m) => [m.merchant_id, m]));
 const product = (id) => JSON.parse(read(`data/products/${id}.json`));
 
@@ -48,9 +48,10 @@ const WATCH = [
 ];
 const spec = (label, key) => [label, (x) => esc(x.specifications[key] ?? 'Non précisé')];
 const CARDIO = [['Prix constaté', (x) => euro(x.price.amount_eur)], spec('Où ça se porte', 'position'), spec('Mesure', 'measure'), ['Tour de poitrine', (x) => (x.specifications.strap_cm ? `${x.specifications.strap_cm} cm` : 'Sans objet')], spec('Connexion', 'connectivity'), spec('Alimentation', 'power'), spec('Poids du capteur', 'weight'), spec('Eau', 'water'), spec('Entretien', 'care')];
+const SHOES = [['Prix constaté', (x) => euro(x.price.amount_eur)], ['Poids homme', (x) => `${x.specifications.weight_men_g} g`], ['Poids femme', (x) => `${x.specifications.weight_women_g} g`], ['Drop', (x) => `${x.specifications.drop_mm} mm`], spec('Amorti, selon la marque', 'cushion'), spec('Soutien', 'support'), spec('Usage annoncé', 'use')];
 const EXTRA = ['Cartes', 'Capteurs externes', 'Paiement sans contact'];
 const rows = (items) => {
-  const base = items[0].category === 'montres-gps' ? WATCH : CARDIO;
+  const base = { 'montres-gps': WATCH, chaussures: SHOES }[items[0].category] || CARDIO;
   return [...base, ...EXTRA.filter((n) => items.some((x) => x.labels && x.labels[n])).map((n) => [n, () => 'Non précisé'])]
     .map(([n, f]) => [n, (x) => (x.labels && x.labels[n] ? esc(x.labels[n]) : f(x))]);
 };
