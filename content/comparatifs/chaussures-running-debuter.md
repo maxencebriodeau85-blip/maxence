@@ -1,6 +1,6 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "genre": "guide",
   "title": "Quelles chaussures de running pour débuter ?",
   "h1": "Tu débutes ? Ta première paire peut coûter 30 €",
