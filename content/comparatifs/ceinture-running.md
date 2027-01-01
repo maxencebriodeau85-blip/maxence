@@ -1,6 +1,6 @@
 ---
 {
-  "statut": "a-valider",
+  "statut": "publie",
   "genre": "guide",
   "title": "Quelle ceinture de running choisir pour courir léger ?",
   "h1": "Moins d'une heure de course ? Tu peux souvent laisser la gourde",

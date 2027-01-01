@@ -3,7 +3,6 @@
 Mis à jour le 1er janvier 2027.
 
 ## En attente de Maxence
-- Valider la mise en ligne du guide ceintures et des images de partage.
 - Compléter les mentions légales : adresse, SIREN et téléphone.
 - Decathlon : demande envoyée, réponse attendue.
 - Demander l'accès aux programmes i-Run (Kwanko) et Alltricks (Effinity).
@@ -18,7 +17,7 @@ Mis à jour le 1er janvier 2027.
 | Quelles chaussures de running pour débuter | Très haute | Publié |
 | Garmin Forerunner 170 vs COROS PACE 4 | Haute | Publié |
 | Chaussures de running pour préparer un semi | Haute | À faire |
-| Ceintures de running : comparatif et guide | Haute | À valider |
+| Ceintures de running : comparatif et guide | Haute | Publié |
 | Garmin Forerunner : tous les modèles | Haute | À faire |
 | Brooks Ghost 18 vs Glycerin 23 | Haute | Publié |
 | Ceinture cardio ou capteur au poignet | Moyenne | Publié |
