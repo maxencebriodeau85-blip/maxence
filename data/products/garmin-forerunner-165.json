@@ -32,7 +32,7 @@
     "amount_eur": 229.99,
     "seller": "Garmin France",
     "url": "https://www.garmin.com/fr-FR/p/1055469/",
-    "checked": "2026-12-31"
+    "checked": "2027-01-02"
   },
   "editorial": {
     "tested": false,
@@ -68,7 +68,7 @@
       "checked": "2026-12-31"
     }
   ],
-  "last_verified": "2026-12-31",
+  "last_verified": "2027-01-02",
   "merchants": [
     {
       "merchant_id": "decathlon",

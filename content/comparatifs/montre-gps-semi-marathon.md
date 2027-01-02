@@ -12,8 +12,8 @@
   "rang": 3,
   "products": [
     "garmin-forerunner-165",
+    "garmin-forerunner-70",
     "coros-pace-4",
-    "garmin-forerunner-170",
     "garmin-forerunner-265"
   ],
   "choix": [
@@ -35,7 +35,7 @@
       "texte": "Musique, cartes et grosse autonomie dans le modèle de base."
     },
     {
-      "produit": "garmin-forerunner-170",
+      "produit": "garmin-forerunner-70",
       "pour": "Tu as tendance à trop en faire",
       "texte": "Un score chaque matin pour t'aider à savoir si tu peux forcer."
     }
@@ -94,7 +94,7 @@
       ],
       [
         "Garde ta montre",
-        "Note chaque matin ton sommeil et ta fatigue sur 10 : c'est gratuit. Si tu veux vraiment un score automatique, regarde la Forerunner 170."
+        "Note chaque matin ton sommeil et ta fatigue sur 10 : c'est gratuit. Si tu veux vraiment un score automatique, regarde la Forerunner 70."
       ],
       [
         "Garde ta montre",
@@ -106,15 +106,15 @@
       ],
       [
         "COROS PACE 4",
-        "Musique et cartes sont comprises, et elle coûte moins cher que la Forerunner 170."
+        "Musique et cartes sont comprises, sans payer une version à part."
       ],
       [
-        "Forerunner 170",
+        "Forerunner 70",
         "Son score du matin peut t'aider à lever le pied quand tu en fais trop."
       ],
       [
         "Forerunner 170 Music",
-        "Elle réunit le score et la musique. Si ce sont les cartes que tu veux, regarde plutôt la COROS PACE 4, sans ce score."
+        "Elle réunit le score et la musique, pour 349,99 € chez Garmin au 31 décembre 2026. Si ce sont les cartes que tu veux, regarde plutôt la COROS PACE 4, sans ce score."
       ]
     ]
   },
@@ -126,7 +126,7 @@
     }
   ],
   "published": "2027-01-01",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }
 ---
 {{choix}}
@@ -143,13 +143,13 @@ La 165 propose des séances suggérées chaque jour et un temps de récupératio
 
 ### La semaine où tu en fais trop
 
-Imagine : sixième semaine, tu te sens fort, tu ajoutes une séance. Deux jours plus tard, tu traînes les pieds. C'est là que la 170 a un argument : son score de **préparation à l'entraînement** réunit notamment ton sommeil, ta récupération et ta charge. La 165 ne l'a pas. La COROS suit ta charge, ta fatigue et ta récupération, mais nous n'avons pas trouvé de score équivalent sur sa fiche.
+Imagine : sixième semaine, tu te sens fort, tu ajoutes une séance. Deux jours plus tard, tu traînes les pieds. C'est là que la Forerunner 70 a un argument : son score de **préparation à l'entraînement** réunit notamment ton sommeil, ta récupération et ta charge. La 165 ne l'a pas. La COROS suit ta charge, ta fatigue et ta récupération, mais nous n'avons pas trouvé de score équivalent sur sa fiche.
 
-Pour un premier semi, avec deux ou trois sorties par semaine, la 165 nous paraît suffire. Si tu enchaînes les séances et que tu as du mal à lever le pied, la 170 se défend mieux. Dans les deux cas, le score reste une estimation, pas un avis médical.
+Pour un premier semi, avec deux ou trois sorties par semaine, la 165 nous paraît suffire. Si tu enchaînes les séances et que tu as du mal à lever le pied, la 70 se défend mieux. Dans les deux cas, le score reste une estimation, pas un avis médical.
 
 ### La sortie longue
 
-Imagine deux heures de course, un dimanche. Avec tous les satellites activés, les Forerunner 165 et 170 annoncent 17 et 14 heures, la PACE 4 encore plus. Tu as de la marge.
+Imagine deux heures de course, un dimanche. Avec tous les satellites activés, les Forerunner 165 et 70 annoncent 17 et 16 heures, la PACE 4 encore plus. Tu as de la marge.
 
 L'autonomie devient un critère si tu vises plus long après le semi : un trail, un ultra. Là, la COROS PACE 4 prend le large : 41 heures annoncées, 31 en double fréquence, 30 avec l'écran toujours allumé. Avec de la musique, elle retombe à 14 heures.
 
@@ -165,7 +165,7 @@ Conséquence : l'allure affichée est un peu flatteuse. Si tu vises un temps pr�
 
 ## Et la Forerunner 265 ?
 
-C'est la plus chère des quatre. Elle a le GPS multi-bandes, la musique et le triathlon. La COROS PACE 4 annonce aussi ces trois fonctions pour {{ecart:garmin-forerunner-265:coros-pace-4}} de moins. Face à elle, la 265 garde le score de préparation de Garmin, mais la 170 l'a aussi.
+C'est la plus chère des quatre. Elle a le GPS multi-bandes, la musique et le triathlon. La COROS PACE 4 annonce aussi ces trois fonctions pour {{ecart:garmin-forerunner-265:coros-pace-4}} de moins. Face à elle, la 265 garde le score de préparation de Garmin, mais la 70 l'a aussi.
 
 Pour un semi seul, nous ne voyons pas de raison de commencer par elle.
 
@@ -175,10 +175,11 @@ Pour un semi seul, nous ne voyons pas de raison de commencer par elle.
 
 ## Avant de sortir la carte bleue
 
+- **Budget plus serré ?** On descend bien plus bas dans notre [guide par budget](/comparatifs/montre-gps-budget.html).
 - **Achète-la tôt.** Le jour de la course, tu dois connaître tes écrans par cœur.
 - **Prépare un écran simple.** Chrono, allure du kilomètre, cardio. Trois chiffres suffisent.
 - **Recharge la veille.** La meilleure autonomie ne sauve pas une montre oubliée.
-- **Tu hésites entre deux modèles ?** Lis [Garmin 165, 170 ou 265](/comparatifs/garmin-forerunner-165-vs-265.html) ou [Garmin 170 ou COROS PACE 4](/comparatifs/garmin-forerunner-170-vs-coros-pace-4.html).
+- **Tu hésites entre deux modèles ?** Lis [Garmin 165, 70 ou 265](/comparatifs/garmin-forerunner-165-vs-265.html) ou [Garmin 170 ou COROS PACE 4](/comparatifs/garmin-forerunner-170-vs-coros-pace-4.html).
 - **Le cardio te paraît bizarre ?** Notre guide t'explique [quand une ceinture est utile](/comparatifs/ceinture-cardio-ou-poignet.html). Avec la PACE 4, prends un modèle Bluetooth.
 
 Montre choisie ou pas, commence par [calculer tes zones](/index.html#zones). C'est gratuit, et ça te servira dès demain.

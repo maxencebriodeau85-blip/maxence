@@ -1,0 +1,58 @@
+{
+  "product_id": "garmin-forerunner-970",
+  "brand": "Garmin",
+  "model": "Forerunner 970",
+  "category": "montres-gps",
+  "specifications": {
+    "weight_g": 56,
+    "display": "AMOLED",
+    "battery_watch_days": 15,
+    "multiband_gps": true,
+    "music_storage": true,
+    "maps": true,
+    "training_readiness": true,
+    "training_status": true,
+    "race_predictor": true,
+    "triathlon": true
+  },
+  "labels": {},
+  "price": {
+    "amount_eur": 749.99,
+    "seller": "Garmin France",
+    "url": "https://www.garmin.com/fr-FR/p/1462801/",
+    "checked": "2027-01-02"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "Cartes, musique, triathlon",
+      "Titane et verre saphir"
+    ],
+    "limitations": [
+      "Prix"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Garmin France, Forerunner 970",
+      "url": "https://www.garmin.com/fr-FR/p/1462801/",
+      "checked": "2027-01-02"
+    }
+  ],
+  "last_verified": "2027-01-02",
+  "merchants": [
+    {
+      "merchant_id": "decathlon",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "i-run",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "alltricks",
+      "affiliate_url": null
+    }
+  ]
+}

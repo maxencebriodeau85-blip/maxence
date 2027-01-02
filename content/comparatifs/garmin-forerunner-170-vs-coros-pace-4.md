@@ -22,7 +22,7 @@
     },
     {
       "produit": "garmin-forerunner-170",
-      "pour": "Tu veux qu'on te dise quand forcer",
+      "pour": "Tu veux le score et le paiement",
       "texte": "Un score chaque matin, et le paiement au poignet pour rentrer avec du pain."
     }
   ],
@@ -51,7 +51,7 @@
           ],
           [
             "J'en ai vraiment besoin",
-            2
+            4
           ]
         ]
       },
@@ -79,12 +79,20 @@
         "Ta musique est comprise dans le prix. Chez Garmin, il faut passer à la version Music."
       ],
       [
-        "Forerunner 170",
-        "Ce que tu cherches est chez Garmin. Accepte juste une autonomie GPS plus courte."
+        "Forerunner 70",
+        "Surprise : pour le score seul, une troisième montre fait l'affaire, et elle coûte moins cher que les deux autres."
       ],
       [
         "Forerunner 170 Music",
         "Il te faut la version Music, plus chère. Regarde bien l'écart avec la COROS avant de valider."
+      ],
+      [
+        "Forerunner 170",
+        "Le paiement au poignet est chez Garmin. Accepte juste une autonomie GPS plus courte."
+      ],
+      [
+        "Forerunner 170 Music",
+        "Paiement et musique demandent la version Music, plus chère. Regarde bien l'écart avec la COROS avant de valider."
       ],
       [
         "Forerunner 170",
@@ -97,7 +105,7 @@
     ]
   },
   "published": "2027-01-01",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }
 ---
 {{choix}}
@@ -130,6 +138,8 @@ Voilà la raison principale de choisir la Garmin. Elle réunit ton sommeil, ta r
 
 La COROS suit aussi ta charge, ta fatigue et ta récupération. Mais sur sa fiche, nous n'avons pas trouvé de score qui rassemble tout ça avec ton sommeil. C'est davantage à toi de lire les données et de trancher.
 
+Et si c'est tout ce que tu cherches, la **Forerunner 70** donne le même score, pour {{ecart:garmin-forerunner-170:garmin-forerunner-70}} de moins que la 170.
+
 > La COROS te donne plus de matériel. La Garmin te mâche davantage la décision.
 
 ### Partir les mains vides
@@ -145,6 +155,7 @@ La musique est comprise dans la PACE 4. Chez Garmin, il faut acheter la 170 Musi
 - **Tu as déjà une ceinture cardio ?** Vérifie sa connexion. La PACE 4 ne se connecte aux capteurs qu'en Bluetooth. Une vieille ceinture uniquement ANT+ ne marchera pas avec elle.
 - **Tu fais du triathlon ?** La PACE 4 a un mode dédié. La 170 n'en a pas.
 - **Tes amis sont tous sur Garmin Connect ?** Ce n'est pas une caractéristique, mais tu ouvriras l'application tous les jours. Regarde les deux avant de choisir.
-- **Tu hésites entre plusieurs Garmin ?** Va plutôt lire notre [comparatif Forerunner 165, 170 et 265](/comparatifs/garmin-forerunner-165-vs-265.html).
+- **Seul le score du matin t'intéresse ?** La Forerunner 70 l'a aussi, pour {{ecart:garmin-forerunner-170:garmin-forerunner-70}} de moins que la 170. Elle coûte même moins cher que la PACE 4. Tu perds notamment le paiement sans contact.
+- **Tu hésites entre plusieurs Garmin ?** Va plutôt lire notre [comparatif Forerunner 165, 70 et 265](/comparatifs/garmin-forerunner-165-vs-265.html).
 
 Quelle que soit la montre, elle a besoin de bonnes zones pour te servir. [Calcule les tiennes](/index.html#zones), c'est gratuit.

@@ -417,7 +417,7 @@ details.sizes summary { cursor: pointer; font-weight: 600; }
 .story figcaption { margin-top: 8px; font-size: .82rem; color: var(--ink-3); }
 .prose ul + p { margin-top: 20px; }
 .prose > .disclosure { margin: 0 0 32px; }
-.prose > .picks, .prose > .quiz { max-width: none; }
+.prose > .picks, .prose > .quiz, .prose > .budget { max-width: none; }
 .picks[style*="--n:4"] { --n: 2 !important; }
 .picks { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; align-items: stretch; }
 .pick { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--s1); }
@@ -427,6 +427,21 @@ details.sizes summary { cursor: pointer; font-weight: 600; }
 .prose .pick p { margin: 0; }
 .prose .pick .pick-name { margin-bottom: 12px; font-weight: 600; color: var(--ink); }
 .prose .pick .pick-price { margin-top: auto; padding-top: 18px; font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--ink); }
+.budget { margin-top: 40px; padding: clamp(24px, 4vw, 40px); border-radius: var(--r-lg); }
+.prose .budget h2 { margin: 0 0 20px; }
+.budget label { display: block; }
+.budget output { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.budget input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 8px 0 20px; background: none; cursor: pointer; }
+.budget input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--volt) var(--p, 19%), var(--line-2) var(--p, 19%)); }
+.budget input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--volt) var(--p, 19%), var(--line-2) var(--p, 19%)); }
+.budget input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border: 4px solid var(--navy); border-radius: 50%; background: var(--volt); box-shadow: 0 0 0 2px var(--volt); }
+.budget input::-moz-range-thumb { width: 26px; height: 26px; border: 4px solid var(--navy); border-radius: 50%; background: var(--volt); box-shadow: 0 0 0 2px var(--volt); }
+.budget input:focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; border-radius: 8px; }
+.budget-out { min-height: 300px; padding-top: 22px; border-top: 1px solid var(--line); }
+.prose .budget .quiz-name { font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: -.025em; color: var(--accent); }
+.prose .budget .budget-txt { margin-top: 4px; }
+.prose .budget .budget-reste { margin-top: 12px; font-weight: 600; }
+@media (min-width: 720px) { .budget-out { min-height: 150px; } }
 .quiz { margin-top: 40px; padding: clamp(24px, 4vw, 40px); border-radius: var(--r-lg); }
 .prose .quiz h2 { margin: 0 0 24px; }
 .quiz fieldset { border: 0; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }

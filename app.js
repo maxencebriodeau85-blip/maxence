@@ -83,6 +83,22 @@ function initChart() {
 
 // ---------- comparatifs : questionnaire de choix ----------
 function initQuiz() {
+  document.querySelectorAll('[data-budget]').forEach((bloc) => {
+    bloc.hidden = false;
+    const paliers = JSON.parse(bloc.dataset.budget), range = bloc.querySelector('input'), out = bloc.querySelector('output');
+    const [nom, texte, reste] = bloc.querySelector('.budget-out').children;
+    const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+    const show = () => {
+      const v = Number(range.value), s = paliers.filter((x) => x.min <= v).pop(), r = Math.floor(v - s.prix);
+      out.textContent = `${v}\u00a0€`;
+      range.setAttribute('aria-valuetext', `${v} euros`);
+      range.style.setProperty('--p', `${v / 8}%`);
+      set(nom, s.nom); set(texte, s.texte);
+      set(reste, s.prix && r >= 30 ? `Il te reste ${r}\u00a0€ pour tes chaussures ou un dossard.` : '');
+    };
+    range.addEventListener('input', show);
+    show();
+  });
   document.querySelectorAll('[data-quiz]').forEach((quiz) => {
     quiz.hidden = false;
     const total = quiz.querySelectorAll('fieldset').length;

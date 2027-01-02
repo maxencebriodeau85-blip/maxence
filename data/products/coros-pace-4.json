@@ -39,7 +39,7 @@
     "amount_eur": 269.0,
     "seller": "COROS France",
     "url": "https://coros.com/fr/buy/pace4",
-    "checked": "2026-12-31"
+    "checked": "2027-01-02"
   },
   "editorial": {
     "tested": false,
@@ -63,7 +63,7 @@
     {
       "title": "COROS France, page d'achat de la PACE 4",
       "url": "https://coros.com/fr/buy/pace4",
-      "checked": "2026-12-31"
+      "checked": "2027-01-02"
     },
     {
       "title": "Assistance COROS, activités et modes GPS de la PACE 4",
@@ -71,6 +71,6 @@
       "checked": "2026-12-31"
     }
   ],
-  "last_verified": "2026-12-31",
+  "last_verified": "2027-01-02",
   "merchants": []
 }

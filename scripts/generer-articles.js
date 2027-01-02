@@ -63,7 +63,7 @@ const standard = (items) => (items[0].category === 'montres-gps' ? 'Versions sta
 function links(x) {
   const aff = x.merchants.filter((m) => m.affiliate_url)
     .map((m) => `<a class="btn btn-volt" rel="sponsored nofollow noopener" href="${esc(m.affiliate_url)}">Voir chez ${esc(merchants[m.merchant_id].name)}</a>`).join('');
-  return `${aff}<a class="fiche" rel="noopener" href="${esc(x.price.url)}">Fiche ${esc(x.brand)}</a>`;
+  return `${aff}<a class="fiche" rel="noopener" href="${esc(x.price.url)}">Fiche ${esc(x.brand === 'Garmin' && x.price.seller === 'Decathlon' ? 'Decathlon' : x.brand)}</a>`;
 }
 function table(items) {
   const oldest = items.map((x) => x.price.checked).sort()[0];
@@ -84,6 +84,12 @@ const choices = (a, items) => `<div class="picks" style="--n:${a.choix.length}">
 const quiz = (a) => `<section class="quiz on-navy" data-quiz="${a.quiz.mode || 'max'}" hidden aria-labelledby="quiz-t"><h2 id="quiz-t">${esc(a.quiz.titre || 'Trois questions, une montre')}</h2>${a.quiz.questions.map((q, i) => `<fieldset><legend>${esc(q.q)}</legend>${q.r.map(([t, n]) => `<label><input type="radio" name="q${i}" value="${n}"><span>${esc(t)}</span></label>`).join('')}</fieldset>`).join('')}<div class="quiz-out" aria-live="polite"><p class="quiz-wait">Réponds aux trois questions pour voir le résultat.</p>${a.quiz.resultats.map(([t, d]) => `<div hidden><p class="quiz-name">${esc(t)}</p><p>${esc(d)}</p></div>`).join('')}</div></section>`;
 const bars = (items, key = 'battery_watch_days', unit = 'jours', label = 'en usage montre') => { const m = Math.max(...items.map((x) => x.specifications[key])); return `<div class="bars">${items.map((x) => `<div><span>${name(x)}</span><i style="--w:${Math.round(x.specifications[key] / m * 100)}%"></i><b>${x.specifications[key]} ${unit}</b></div>`).join('')}<p>Autonomie maximale ${label}, selon ${list(uniq(items.map((x) => x.brand)))}.</p></div>`; };
 
+// Curseur de budget. Chaque palier s'ouvre au prix de son produit, ou à celui du produit "des". Sans JavaScript, le bloc reste masqué.
+const budget = (a) => {
+  const l = a.budget.map((s) => { const x = s.produit && product(s.produit), d = s.des ? product(s.des) : x; return { min: d ? d.price.amount_eur : 0, prix: x ? x.price.amount_eur : 0, nom: x ? x.model : s.nom, texte: s.texte }; });
+  return `<section class="budget on-navy" data-budget="${esc(JSON.stringify(l))}" hidden aria-labelledby="budget-t"><h2 id="budget-t">Ton budget, notre réponse</h2><label for="budget-r">Je peux mettre <output for="budget-r">150\u00a0€</output></label><input type="range" id="budget-r" min="0" max="800" step="10" value="150"><div class="budget-out" aria-live="polite"><p class="quiz-name"></p><p class="budget-txt"></p><p class="budget-reste"></p></div></section>`;
+};
+
 const out = {};
 const published = [];
 const template = read('404.html');
@@ -99,7 +105,7 @@ for (const f of fs.readdirSync(p('content/comparatifs')).filter((x) => x.endsWit
   const affiliated = items.some((x) => x.merchants.some((m) => m.affiliate_url));
   const gap = (t) => t.replace(/\{\{ecart:([\w-]+):([\w-]+)\}\}/g, (_, x, y) => `${Math.round(product(x).price.amount_eur - product(y).price.amount_eur)}\u00a0€`);
   const { html } = markdown(gap(body));
-  const filled = html.replace('{{tableau}}', () => table(items)).replace('{{choix}}', () => choices(a, items)).replace('{{quiz}}', () => quiz(a)).replace('{{barres}}', () => bars(items)).replace('{{barres-gps}}', () => bars(items, 'battery_all_systems_h', 'h', 'en GPS, tous systèmes de satellites activés'));
+  const filled = html.replace('{{tableau}}', () => table(items)).replace('{{choix}}', () => choices(a, items)).replace('{{quiz}}', () => quiz(a)).replace('{{budget}}', () => budget(a)).replace('{{barres}}', () => bars(items)).replace('{{barres-gps}}', () => bars(items, 'battery_all_systems_h', 'h', 'en GPS, tous systèmes de satellites activés'));
   if (/\{\{/.test(filled)) throw new Error(`${f} : balise {{…}} non remplacée`);
   const sources = [...new Map([...(a.sources || []), ...items.flatMap((x) => x.sources)].map((s) => [s.url, s])).values()];
   const ld = [

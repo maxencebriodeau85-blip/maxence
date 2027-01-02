@@ -1,0 +1,79 @@
+{
+  "product_id": "garmin-forerunner-70",
+  "brand": "Garmin",
+  "model": "Forerunner 70",
+  "category": "montres-gps",
+  "specifications": {
+    "case_mm": 42.6,
+    "weight_g": 40,
+    "display": "AMOLED tactile 1,2 pouce",
+    "wrist_mm": "126 à 203",
+    "battery_watch_days": 13,
+    "battery_always_on_days": 5,
+    "battery_gps_only_h": 23,
+    "battery_all_systems_h": 16,
+    "battery_multiband_h": null,
+    "multiband_gps": false,
+    "music_storage": false,
+    "hrv_status": true,
+    "training_readiness": true,
+    "training_status": true,
+    "race_predictor": true,
+    "pacepro": true,
+    "triathlon": false,
+    "barometer": false,
+    "daily_suggested_workouts": true,
+    "released": "2026-05"
+  },
+  "labels": {},
+  "price": {
+    "amount_eur": 249.99,
+    "seller": "Garmin France",
+    "url": "https://www.garmin.com/fr-FR/p/1941179/",
+    "checked": "2027-01-02"
+  },
+  "editorial": {
+    "tested": false,
+    "test_status": "analyse_documentaire",
+    "advantages": [
+      "Préparation et statut d'entraînement",
+      "Autonomie"
+    ],
+    "limitations": [
+      "Pas d'altimètre barométrique ni de Garmin Pay",
+      "Pas de musique embarquée"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Garmin France, Forerunner 70",
+      "url": "https://www.garmin.com/fr-FR/p/1941179/",
+      "checked": "2027-01-02"
+    },
+    {
+      "title": "Garmin France, comparaison Forerunner 165 et 70",
+      "url": "https://www.garmin.com/fr-FR/compare/?compareProduct=1055469&compareProduct=1941179",
+      "checked": "2027-01-02"
+    },
+    {
+      "title": "Garmin France, différences entre Forerunner 70 et 55",
+      "url": "https://www.garmin.com/fr-FR/blog/quelles-sont-les-differences-entre-la-forerunner-70-et-la-forerunner-55/",
+      "checked": "2027-01-02"
+    }
+  ],
+  "last_verified": "2027-01-02",
+  "merchants": [
+    {
+      "merchant_id": "decathlon",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "i-run",
+      "affiliate_url": null
+    },
+    {
+      "merchant_id": "alltricks",
+      "affiliate_url": null
+    }
+  ]
+}
